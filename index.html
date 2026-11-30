@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Misi Koordinat 3D | Matematik Tingkatan 2 (Bab 7.1.1 - 7.1.3)</title>
+    <title>Misi Koordinat 3D Pastel | Matematik Tingkatan 2 (7.1.1 – 7.1.3)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #0b1120;
-            color: #f8fafc;
+            background: linear-gradient(135deg, #fdf2f8 0%, #eff6ff 50%, #f0fdf4 100%);
+            color: #334155;
             overflow-x: hidden;
         }
         h1, h2, h3, .font-cartoon {
             font-family: 'Fredoka', sans-serif;
         }
-        /* 3D Flashcard Flip Animation */
+        /* 3D Flashcard Flip */
         .perspective-1000 {
             perspective: 1000px;
         }
@@ -34,30 +34,46 @@
         .is-flipped {
             transform: rotateY(180deg);
         }
-        /* Cartoon 3D Button Styling */
-        .btn-3d {
-            box-shadow: 0 5px 0 #1e3a8a;
+        /* Pastel 3D Buttons */
+        .btn-pastel-sky {
+            background-color: #7dd3fc;
+            color: #0c4a6e;
+            box-shadow: 0 5px 0 #0284c7;
             transition: all 0.1s ease;
         }
-        .btn-3d:active {
+        .btn-pastel-sky:active {
             transform: translateY(4px);
-            box-shadow: 0 1px 0 #1e3a8a;
+            box-shadow: 0 1px 0 #0284c7;
         }
-        .btn-3d-emerald {
-            box-shadow: 0 5px 0 #065f46;
+        .btn-pastel-mint {
+            background-color: #6ee7b7;
+            color: #064e3b;
+            box-shadow: 0 5px 0 #059669;
             transition: all 0.1s ease;
         }
-        .btn-3d-emerald:active {
+        .btn-pastel-mint:active {
             transform: translateY(4px);
-            box-shadow: 0 1px 0 #065f46;
+            box-shadow: 0 1px 0 #059669;
         }
-        .btn-3d-amber {
-            box-shadow: 0 5px 0 #92400e;
+        .btn-pastel-pink {
+            background-color: #f9a8d4;
+            color: #831843;
+            box-shadow: 0 5px 0 #db2777;
             transition: all 0.1s ease;
         }
-        .btn-3d-amber:active {
+        .btn-pastel-pink:active {
             transform: translateY(4px);
-            box-shadow: 0 1px 0 #92400e;
+            box-shadow: 0 1px 0 #db2777;
+        }
+        .btn-pastel-amber {
+            background-color: #fcd34d;
+            color: #78350f;
+            box-shadow: 0 5px 0 #d97706;
+            transition: all 0.1s ease;
+        }
+        .btn-pastel-amber:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #d97706;
         }
         #canvas-container canvas {
             border-radius: 1.5rem;
@@ -65,34 +81,73 @@
             width: 100% !important;
             height: 100% !important;
         }
+        @keyframes popBounce {
+            0% { transform: scale(0.7); opacity: 0; }
+            70% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
     <!-- Top Navigation Bar -->
-    <header class="bg-slate-900/90 border-b border-slate-800 sticky top-0 z-50 backdrop-blur-md">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+    <header class="bg-white/85 border-b-2 border-pink-100 sticky top-0 z-40 backdrop-blur-md shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-white font-cartoon font-bold text-xl shadow-lg">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-300 via-purple-300 to-sky-300 flex items-center justify-center text-slate-800 font-cartoon font-bold text-xl shadow">
                     3D
                 </div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-bold text-white leading-none">Misi Koordinat 3D</h1>
-                    <p class="text-xs text-sky-400 font-medium mt-0.5">Matematik Tingkatan 2 • Bab 7 (7.1.1 – 7.1.3)</p>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-800 leading-none">Misi Koordinat 3D Pastel</h1>
+                    <p class="text-xs text-purple-600 font-semibold mt-0.5">Matematik Tingkatan 2 • Bab 7 (7.1.1 – 7.1.3)</p>
                 </div>
             </div>
 
-            <!-- Mode Switcher -->
-            <div class="flex bg-slate-800 p-1 rounded-2xl border border-slate-700">
-                <button id="tab-recap" onclick="switchMode('recap')" class="px-4 py-2 rounded-xl font-cartoon font-semibold text-sm bg-sky-500 text-white shadow transition">
-                    🗂️ Flashcard Recap (7.1.1 - 7.1.3)
+            <!-- Controls & Mode Switcher -->
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Audio Toggle -->
+                <button id="bgm-toggle" onclick="toggleAudio()" class="px-3 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-900 font-cartoon font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition" title="Muzik Latar & Kesan Bunyi">
+                    <span id="audio-icon">🔇</span> <span id="audio-label" class="hidden sm:inline">Muzik: OFF</span>
                 </button>
-                <button id="tab-game" onclick="switchMode('game')" class="px-4 py-2 rounded-xl font-cartoon font-semibold text-sm text-slate-300 hover:text-white transition">
-                    🎮 Main Game 3D
+
+                <!-- Teacher Google Sheet Settings -->
+                <button onclick="openSheetModal()" class="px-3 py-2 rounded-2xl bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-300 text-emerald-900 font-cartoon font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition" title="Tetapan Google Sheet Guru">
+                    📊 <span class="hidden sm:inline">Google Sheet Guru</span>
                 </button>
+
+                <!-- Mode Tabs -->
+                <div class="flex bg-purple-100/80 p-1 rounded-2xl border-2 border-purple-200">
+                    <button id="tab-recap" onclick="playClick(); switchMode('recap')" class="px-3.5 py-1.5 rounded-xl font-cartoon font-semibold text-xs sm:text-sm bg-purple-500 text-white shadow transition">
+                        🗂️ Flashcard Recap
+                    </button>
+                    <button id="tab-game" onclick="playClick(); switchMode('game')" class="px-3.5 py-1.5 rounded-xl font-cartoon font-semibold text-xs sm:text-sm text-purple-800 hover:bg-purple-200/60 transition">
+                        🎮 Main Game 3D
+                    </button>
+                </div>
             </div>
         </div>
     </header>
+
+    <!-- STUDENT INFO BAR -->
+    <div class="max-w-6xl w-full mx-auto px-4 pt-4">
+        <div class="bg-white/90 border-2 border-sky-200 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700">
+                <span>🎒 Profil Murid:</span>
+                <span id="student-badge" class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 font-bold">Tetamu (Belum diisi)</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="sheet-status-pill" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-medium">
+                    ⚪ Rekod Sheet: Belum Disambung
+                </span>
+                <button onclick="playClick(); openStudentModal()" class="text-xs font-cartoon font-bold text-purple-600 hover:text-purple-800 underline">
+                    Isi Nama & Kelas ✎
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- MAIN CONTENT -->
     <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6">
@@ -102,19 +157,19 @@
         <!-- ========================================== -->
         <section id="section-recap" class="space-y-6">
             <div class="text-center max-w-2xl mx-auto">
-                <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold uppercase tracking-wider mb-2">
-                    Ulang Kaji Pantas Sebelum Misi
+                <span class="inline-block px-3.5 py-1 rounded-full bg-pink-100 text-pink-700 border border-pink-300 text-xs font-bold uppercase tracking-wider mb-2">
+                    ✨ Ulang Kaji Pantas 7.1.1 – 7.1.3
                 </span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-white">Kad Imbasan Interaktif: Jarak dalam Sistem Koordinat Cartes</h2>
-                <p class="text-slate-400 text-sm mt-1">Klik pada kad untuk menterbalikkan jawapan dan formula penting.</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Kad Imbasan Pastel: Jarak dalam Sistem Koordinat Cartes</h2>
+                <p class="text-slate-600 text-sm mt-1">Klik pada kad untuk menterbalikkan jawapan berserta kesan bunyi!</p>
             </div>
 
             <!-- Filter Standard Pembelajaran -->
             <div class="flex flex-wrap justify-center gap-2">
-                <button onclick="filterCards('all')" id="filter-all" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white">Semua (6 Kad)</button>
-                <button onclick="filterCards('7.1.1')" id="filter-7.1.1" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">7.1.1 Maksud Jarak</button>
-                <button onclick="filterCards('7.1.2')" id="filter-7.1.2" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">7.1.2 Rumus Jarak</button>
-                <button onclick="filterCards('7.1.3')" id="filter-7.1.3" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">7.1.3 Menentukan Jarak</button>
+                <button onclick="playClick(); filterCards('all')" id="filter-all" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-purple-500 text-white shadow-sm">Semua (6 Kad)</button>
+                <button onclick="playClick(); filterCards('7.1.1')" id="filter-7.1.1" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-sky-200 text-sky-700 hover:bg-sky-50">7.1.1 Maksud Jarak</button>
+                <button onclick="playClick(); filterCards('7.1.2')" id="filter-7.1.2" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-purple-200 text-purple-700 hover:bg-purple-50">7.1.2 Rumus Jarak</button>
+                <button onclick="playClick(); filterCards('7.1.3')" id="filter-7.1.3" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-emerald-200 text-emerald-700 hover:bg-emerald-50">7.1.3 Menentukan Jarak</button>
             </div>
 
             <!-- Flashcard Grid -->
@@ -123,74 +178,76 @@
             </div>
 
             <!-- CTA to Game -->
-            <div class="bg-gradient-to-r from-indigo-900/60 to-sky-900/60 border border-sky-500/30 rounded-3xl p-6 text-center mt-8">
-                <h3 class="text-xl font-bold text-white mb-2">Sudah bersedia menguji kemahiran 7.1.1 – 7.1.3 anda?</h3>
-                <p class="text-slate-300 text-sm mb-4">Gerakkan robot 3D di atas satah Cartes dengan mengira jarak antara dua titik koordinat!</p>
-                <button onclick="switchMode('game')" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-cartoon font-bold text-base btn-3d-emerald">
+            <div class="bg-gradient-to-r from-pink-100 via-purple-100 to-sky-100 border-2 border-purple-200 rounded-3xl p-6 text-center mt-8 shadow-sm">
+                <h3 class="text-xl font-bold text-slate-800 mb-2">Sudah bersedia menguji kemahiran 7.1.1 – 7.1.3 anda?</h3>
+                <p class="text-slate-600 text-sm mb-4">Bantu Robot Pastel mengumpul Permata di atas Satah Cartes 3D bergrid jelas dan hantar markah terus ke Google Sheet guru!</p>
+                <button onclick="playClick(); switchMode('game')" class="px-7 py-3.5 rounded-2xl btn-pastel-mint font-cartoon font-bold text-base">
                     Mula Misi Game 3D Sekarang 🚀
                 </button>
             </div>
         </section>
 
         <!-- ========================================== -->
-        <!-- SECTION 2: 3D CARTOON COORDINATE GAME      -->
+        <!-- SECTION 2: 3D PASTEL CARTOON GAME           -->
         <!-- ========================================== -->
         <section id="section-game" class="hidden">
             <div class="grid lg:grid-cols-12 gap-6 items-start">
                 
                 <!-- Left Column: 3D Cartoon Viewport (7 cols) -->
                 <div class="lg:col-span-7 space-y-3">
-                    <div class="relative w-full h-[380px] sm:h-[460px] bg-slate-900 rounded-3xl border-2 border-slate-700/80 shadow-2xl overflow-hidden" id="canvas-container">
+                    <div class="relative w-full h-[400px] sm:h-[480px] bg-sky-50 rounded-3xl border-4 border-white shadow-xl overflow-hidden" id="canvas-container">
                         <!-- HUD Overlay inside 3D Canvas -->
-                        <div class="absolute top-4 left-4 right-4 flex justify-between items-center pointer-events-none z-10">
-                            <div class="bg-slate-950/80 backdrop-blur-md px-3.5 py-1.5 rounded-2xl border border-slate-700 flex items-center gap-2">
-                                <span class="text-amber-400 text-lg">⭐</span>
-                                <span class="font-cartoon font-bold text-white text-sm">Markah: <span id="score-display" class="text-amber-400">0</span></span>
+                        <div class="absolute top-3 left-3 right-3 flex justify-between items-center pointer-events-none z-10">
+                            <div class="bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-2xl border-2 border-amber-200 flex items-center gap-2 shadow-sm">
+                                <span class="text-amber-500 text-lg">⭐</span>
+                                <span class="font-cartoon font-bold text-slate-800 text-sm">Markah: <span id="score-display" class="text-amber-600">0</span></span>
                             </div>
-                            <div class="bg-slate-950/80 backdrop-blur-md px-3.5 py-1.5 rounded-2xl border border-slate-700">
-                                <span class="font-cartoon font-bold text-sky-400 text-sm">Soalan <span id="level-display">1</span> / 6</span>
+                            <div class="bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-2xl border-2 border-purple-200 shadow-sm">
+                                <span class="font-cartoon font-bold text-purple-700 text-sm">Soalan <span id="level-display">1</span> / 6</span>
                             </div>
                         </div>
 
                         <!-- Legend Overlay Bottom -->
-                        <div class="absolute bottom-3 left-3 right-3 flex flex-wrap justify-between items-center gap-2 bg-slate-950/75 backdrop-blur-md px-4 py-2 rounded-2xl border border-slate-800 text-xs pointer-events-none z-10">
-                            <div class="flex items-center gap-3">
-                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span> Robot (Titik A)</span>
-                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> Permata (Titik B)</span>
+                        <div class="absolute bottom-3 left-3 right-3 flex flex-wrap justify-between items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl border-2 border-sky-100 text-xs pointer-events-none z-10 shadow-sm">
+                            <div class="flex items-center gap-3 font-semibold text-slate-700">
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block border border-sky-600"></span> Robot (A)</span>
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-pink-400 inline-block border border-pink-600"></span> Permata (B)</span>
+                                <span class="text-rose-500 font-bold">― Paksi-x</span>
+                                <span class="text-blue-500 font-bold">― Paksi-y</span>
                             </div>
-                            <span class="text-slate-400">Seret skrin untuk pusing kamera 3D</span>
+                            <span class="text-slate-500">Seret untuk pusing 3D 🔄</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Right Column: Mission Control & Question Panel (5 cols) -->
-                <div class="lg:col-span-5 bg-slate-900/90 border-2 border-slate-800 rounded-3xl p-6 shadow-xl space-y-5">
+                <div class="lg:col-span-5 bg-white/95 border-4 border-pink-100 rounded-3xl p-6 shadow-xl space-y-5">
                     <div class="flex items-center justify-between">
-                        <span id="question-badge" class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/30 text-xs font-bold">
+                        <span id="question-badge" class="px-3.5 py-1 rounded-full bg-purple-100 text-purple-700 border border-purple-300 text-xs font-bold">
                             Standard 7.1.1
                         </span>
-                        <button onclick="resetCamera()" class="text-xs text-slate-400 hover:text-white underline">
+                        <button onclick="playClick(); resetCamera()" class="text-xs font-semibold text-sky-600 hover:text-sky-800 underline">
                             Reset Kamera 3D
                         </button>
                     </div>
 
                     <div>
-                        <h3 id="question-title" class="text-xl font-bold text-white mb-2">Misi 1: Jarak Mengufuk</h3>
-                        <p id="question-desc" class="text-slate-300 text-sm leading-relaxed">
-                            Robot berada di titik <strong class="text-sky-400">A(1, 2)</strong> dan permata berada di titik <strong class="text-amber-400">B(5, 2)</strong>. Berapakah unit jarak antara A dan B?
+                        <h3 id="question-title" class="text-xl font-bold text-slate-800 mb-2">Misi 1: Laluan Mengufuk</h3>
+                        <p id="question-desc" class="text-slate-600 text-sm leading-relaxed">
+                            Robot berada di titik A(-3, 2) dan Permata berada di titik B(4, 2). Berapakah unit jarak antara A dan B?
                         </p>
                     </div>
 
                     <!-- Coordinate Visual Box -->
-                    <div class="bg-slate-950 rounded-2xl p-4 border border-slate-800 flex items-center justify-around text-center">
+                    <div class="bg-gradient-to-r from-sky-50 to-pink-50 rounded-2xl p-4 border-2 border-sky-100 flex items-center justify-around text-center">
                         <div>
-                            <div class="text-xs text-slate-400 mb-1">🤖 Robot (A)</div>
-                            <div id="coord-a" class="font-cartoon font-bold text-lg text-sky-400">(1, 2)</div>
+                            <div class="text-xs font-bold text-sky-700 mb-1">🤖 Robot (Titik A)</div>
+                            <div id="coord-a" class="font-cartoon font-bold text-xl text-sky-600">(-3, 2)</div>
                         </div>
-                        <div class="text-slate-600 font-bold">➔</div>
+                        <div class="text-purple-400 font-bold text-xl">➔</div>
                         <div>
-                            <div class="text-xs text-slate-400 mb-1">💎 Permata (B)</div>
-                            <div id="coord-b" class="font-cartoon font-bold text-lg text-amber-400">(5, 2)</div>
+                            <div class="text-xs font-bold text-pink-700 mb-1">💎 Permata (Titik B)</div>
+                            <div id="coord-b" class="font-cartoon font-bold text-xl text-pink-600">(4, 2)</div>
                         </div>
                     </div>
 
@@ -199,14 +256,14 @@
                         <!-- Buttons injected via JS -->
                     </div>
 
-                    <!-- Feedback Box -->
+                    <!-- Feedback Box (For Wrong Answers or Extra Info) -->
                     <div id="feedback-box" class="hidden rounded-2xl p-4 text-sm">
-                        <p id="feedback-text" class="font-semibold mb-1"></p>
+                        <p id="feedback-text" class="font-bold mb-1"></p>
                         <p id="feedback-explanation" class="text-xs opacity-90"></p>
                     </div>
 
                     <!-- Next Button -->
-                    <button id="next-btn" onclick="nextQuestion()" class="hidden w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-cartoon font-bold text-base btn-3d">
+                    <button id="next-btn" onclick="playClick(); nextQuestion()" class="hidden w-full py-3.5 rounded-2xl btn-pastel-sky font-cartoon font-bold text-base">
                         Soalan Seterusnya ➔
                     </button>
                 </div>
@@ -216,7 +273,216 @@
 
     </main>
 
+    <!-- ========================================== -->
+    <!-- POP-UP MODAL: TAHNIAH (BERJAYA JAWAB)      -->
+    <!-- ========================================== -->
+    <div id="congrats-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white border-4 border-emerald-300 rounded-3xl max-w-md w-full p-6 text-center shadow-2xl animate-pop space-y-4">
+            <div class="w-20 h-20 mx-auto rounded-full bg-emerald-100 border-4 border-emerald-300 flex items-center justify-center text-4xl shadow-inner">
+                🎉
+            </div>
+            <div>
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">+100 Markah!</span>
+                <h3 class="text-2xl sm:text-3xl font-bold text-emerald-700 mt-2">Tahniah! Jawapan Tepat!</h3>
+            </div>
+            <p id="modal-explanation" class="text-slate-600 text-sm bg-emerald-50/80 p-3.5 rounded-2xl border border-emerald-200 leading-relaxed">
+                Robot telah bergerak ke Permata!
+            </p>
+            <button onclick="playClick(); closeCongratsModal()" class="w-full py-3.5 rounded-2xl btn-pastel-mint font-cartoon font-bold text-base">
+                Teruskan Misi 🚀
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: PROFIL MURID (UNTUK REKOD SHEET)    -->
+    <!-- ========================================== -->
+    <div id="student-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white border-4 border-purple-200 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="text-xl font-bold text-slate-800">🎒 Maklumat Murid</h3>
+                <button onclick="closeStudentModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+            </div>
+            <p class="text-xs text-slate-500">Masukkan nama dan kelas anda supaya markah dapat direkodkan ke dalam Google Sheet guru.</p>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Penuh Murid</label>
+                    <input id="input-student-name" type="text" placeholder="Contoh: Ahmad Danial bin Rosli" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-purple-200 focus:border-purple-400 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Kelas</label>
+                    <input id="input-student-class" type="text" placeholder="Contoh: 2 Cekal" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-purple-200 focus:border-purple-400 outline-none text-sm">
+                </div>
+            </div>
+            <button onclick="saveStudentInfo()" class="w-full py-3 rounded-2xl btn-pastel-pink font-cartoon font-bold text-sm">
+                Simpan Profil Murid ✓
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: TETAPAN GOOGLE SHEET GURU           -->
+    <!-- ========================================== -->
+    <div id="sheet-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white border-4 border-emerald-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-pop space-y-4 my-8">
+            <div class="flex justify-between items-center">
+                <h3 class="text-xl font-bold text-slate-800">📊 Sambungan Google Sheet Guru</h3>
+                <button onclick="closeSheetModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Tampal <strong>URL Web App Google Apps Script</strong> anda di bawah supaya setiap markah murid dihantar secara automatik ke Google Sheet.
+            </p>
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">URL Web App Google Apps Script</label>
+                <input id="input-sheet-url" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:border-emerald-400 outline-none text-xs">
+            </div>
+
+            <details class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-xs text-slate-600">
+                <summary class="font-bold text-emerald-700 cursor-pointer">Lihat Kod Apps Script untuk Google Sheet Guru (Klik Sini)</summary>
+                <pre class="mt-2 p-2.5 bg-slate-900 text-emerald-300 rounded-xl overflow-x-auto text-[11px] leading-normal">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    new Date(),
+    data.nama,
+    data.kelas,
+    data.markah,
+    data.soalanBetul + "/" + data.jumlahSoalan
+  ]);
+  return ContentService.createTextOutput("Berjaya");
+}</pre>
+                <p class="mt-2 text-[11px] text-slate-500">
+                    Langkah: Buka Google Sheet ➔ <strong>Extensions > Apps Script</strong> ➔ Tampal kod di atas ➔ <strong>Deploy > New deployment > Web app</strong> (Akses: <em>Anyone</em>) ➔ Salin URL dan tampal di atas.
+                </p>
+            </details>
+
+            <div class="flex gap-2">
+                <button onclick="saveSheetUrl()" class="flex-1 py-3 rounded-2xl btn-pastel-mint font-cartoon font-bold text-sm">
+                    Simpan Pautan Sheet ✓
+                </button>
+                <button onclick="exportLocalCSV()" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-cartoon font-bold text-xs" title="Muat turun rekod CSV">
+                    ⬇ CSV
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
+        // ==========================================
+        // 0. WEB AUDIO API (BGM & SOUND EFFECTS)
+        // ==========================================
+        let audioCtx = null;
+        let audioEnabled = false;
+        let bgmInterval = null;
+        let bgmStep = 0;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleAudio() {
+            initAudio();
+            audioEnabled = !audioEnabled;
+            const icon = document.getElementById('audio-icon');
+            const label = document.getElementById('audio-label');
+
+            if (audioEnabled) {
+                icon.textContent = '🔊';
+                label.textContent = 'Muzik: ON';
+                playTone(523.25, 'sine', 0.12, 0.15);
+                startBGM();
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'Muzik: OFF';
+                stopBGM();
+            }
+        }
+
+        function playTone(freq, type = 'sine', duration = 0.15, vol = 0.15, delay = 0) {
+            if (!audioEnabled) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(audioCtx.currentTime + delay);
+            osc.stop(audioCtx.currentTime + delay + duration);
+        }
+
+        // Bunyi klik & pergerakan UI
+        function playClick() {
+            if (!audioEnabled) return;
+            playTone(660, 'sine', 0.08, 0.12);
+        }
+
+        // Bunyi pusing kad (whoosh / chime lembut)
+        function playFlipSound() {
+            if (!audioEnabled) return;
+            playTone(440, 'triangle', 0.1, 0.1, 0);
+            playTone(587.33, 'triangle', 0.12, 0.1, 0.06);
+        }
+
+        // Bunyi pergerakan Robot 3D melompat ke permata
+        function playMoveSound() {
+            if (!audioEnabled) return;
+            const notes = [330, 392, 493.88, 587.33, 659.25];
+            notes.forEach((n, idx) => {
+                playTone(n, 'triangle', 0.14, 0.14, idx * 0.09);
+            });
+        }
+
+        // Bunyi Pop-up Tahniah (Fanfare ceria)
+        function playCongratsSound() {
+            if (!audioEnabled) return;
+            playTone(523.25, 'triangle', 0.18, 0.2, 0.05); // C5
+            playTone(659.25, 'triangle', 0.18, 0.2, 0.18); // E5
+            playTone(783.99, 'triangle', 0.18, 0.2, 0.31); // G5
+            playTone(1046.50, 'sine', 0.45, 0.25, 0.44);   // C6
+        }
+
+        // Bunyi jawapan kurang tepat
+        function playWrongSound() {
+            if (!audioEnabled) return;
+            playTone(300, 'sawtooth', 0.18, 0.1, 0);
+            playTone(240, 'sawtooth', 0.25, 0.1, 0.15);
+        }
+
+        // Muzik Latar Pastel (Melodi marimba lembut)
+        function startBGM() {
+            if (bgmInterval) clearInterval(bgmInterval);
+            const melody = [
+                523.25, 659.25, 783.99, 659.25,
+                587.33, 698.46, 880.00, 698.46,
+                523.25, 659.25, 783.99, 987.77,
+                1046.50, 783.99, 659.25, 587.33
+            ];
+            bgmStep = 0;
+            bgmInterval = setInterval(() => {
+                if (!audioEnabled) return;
+                const freq = melody[bgmStep % melody.length];
+                playTone(freq, 'sine', 0.35, 0.045);
+                bgmStep++;
+            }, 450);
+        }
+
+        function stopBGM() {
+            if (bgmInterval) {
+                clearInterval(bgmInterval);
+                bgmInterval = null;
+            }
+        }
+
         // ==========================================
         // 1. DATA FLASHCARD RECAP (7.1.1 - 7.1.3)
         // ==========================================
@@ -224,7 +490,8 @@
             {
                 id: 1,
                 topic: "7.1.1",
-                badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+                badgeColor: "bg-sky-100 text-sky-800 border-sky-300",
+                cardBg: "from-white to-sky-50 border-sky-200",
                 title: "Maksud Jarak (Koordinat-y Sama)",
                 front: "Bagaimanakah cara menentukan jarak mengufuk jika dua titik mempunyai koordinat-y yang sama, contohnya A(x₁, y₁) dan B(x₂, y₁)?",
                 back: "Tolak koordinat-x yang lebih kecil daripada koordinat-x yang lebih besar:\n\nJarak = x₂ − x₁\n\nContoh: A(2, 3) dan B(7, 3)\nJarak = 7 − 2 = 5 unit."
@@ -232,7 +499,8 @@
             {
                 id: 2,
                 topic: "7.1.1",
-                badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+                badgeColor: "bg-sky-100 text-sky-800 border-sky-300",
+                cardBg: "from-white to-sky-50 border-sky-200",
                 title: "Maksud Jarak (Koordinat-x Sama)",
                 front: "Bagaimanakah cara menentukan jarak mencancang jika dua titik mempunyai koordinat-x yang sama, contohnya C(x₁, y₁) dan D(x₁, y₂)?",
                 back: "Tolak koordinat-y yang lebih kecil daripada koordinat-y yang lebih besar:\n\nJarak = y₂ − y₁\n\nContoh: C(4, -1) dan D(4, 5)\nJarak = 5 − (-1) = 6 unit."
@@ -240,7 +508,8 @@
             {
                 id: 3,
                 topic: "7.1.2",
-                badgeColor: "bg-indigo-500/20 text-indigo-400 border-indigo-500/30",
+                badgeColor: "bg-purple-100 text-purple-800 border-purple-300",
+                cardBg: "from-white to-purple-50 border-purple-200",
                 title: "Terbitan Rumus Jarak (Teorem Pythagoras)",
                 front: "Bagaimanakah rumus jarak antara dua titik A(x₁, y₁) dan B(x₂, y₂) diterbitkan pada satah Cartes?",
                 back: "Dengan membentuk segi tiga bersudut tegak!\n• Jarak mengufuk = (x₂ − x₁)\n• Jarak mencancang = (y₂ − y₁)\n• Menggunakan Teorem Pythagoras:\n\nJarak AB = √[(x₂ − x₁)² + (y₂ − y₁)²]"
@@ -248,7 +517,8 @@
             {
                 id: 4,
                 topic: "7.1.2",
-                badgeColor: "bg-indigo-500/20 text-indigo-400 border-indigo-500/30",
+                badgeColor: "bg-purple-100 text-purple-800 border-purple-300",
+                cardBg: "from-white to-purple-50 border-purple-200",
                 title: "Rumus Jarak Dua Titik",
                 front: "Nyatakan rumus rasmi untuk mengira jarak antara titik P(x₁, y₁) dan Q(x₂, y₂).",
                 back: "Jarak PQ = √[(x₂ − x₁)² + (y₂ − y₁)²]\n\nTip: Kuasa dua sentiasa menghasilkan nilai positif, jadi tertib tolakan tidak mengubah jawapan akhir."
@@ -256,7 +526,8 @@
             {
                 id: 5,
                 topic: "7.1.3",
-                badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+                badgeColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
+                cardBg: "from-white to-emerald-50 border-emerald-200",
                 title: "Contoh Pengiraan Jarak (7.1.3)",
                 front: "Hitung jarak di antara titik P(1, 2) dan Q(4, 6).",
                 back: "Langkah penyelesaian:\nJarak = √[(4 − 1)² + (6 − 2)²]\n= √[(3)² + (4)²]\n= √[9 + 16]\n= √25 = 5 unit."
@@ -264,7 +535,8 @@
             {
                 id: 6,
                 topic: "7.1.3",
-                badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+                badgeColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
+                cardBg: "from-white to-emerald-50 border-emerald-200",
                 title: "Jarak Melibatkan Koordinat Negatif",
                 front: "Hitung jarak di antara titik M(-2, 1) dan N(4, -7).",
                 back: "Langkah penyelesaian:\nJarak = √[(4 − (-2))² + (-7 − 1)²]\n= √[(6)² + (-8)²]\n= √[36 + 64]\n= √100 = 10 unit."
@@ -283,36 +555,37 @@
                 const wrapper = document.createElement('div');
                 wrapper.className = 'perspective-1000 h-64 cursor-pointer group';
                 wrapper.onclick = () => {
+                    playFlipSound();
                     wrapper.querySelector('.card-inner').classList.toggle('is-flipped');
                 };
 
                 wrapper.innerHTML = `
                     <div class="card-inner relative w-full h-full transform-style-3d">
                         <!-- Front -->
-                        <div class="absolute inset-0 backface-hidden bg-slate-900 border-2 border-slate-800 group-hover:border-sky-500/50 rounded-3xl p-6 flex flex-col justify-between shadow-lg">
+                        <div class="absolute inset-0 backface-hidden bg-gradient-to-br ${card.cardBg} border-2 rounded-3xl p-6 flex flex-col justify-between shadow-md group-hover:shadow-lg transition">
                             <div class="flex justify-between items-center">
-                                <span class="px-2.5 py-1 rounded-full border text-xs font-bold ${card.badgeColor}">
+                                <span class="px-3 py-1 rounded-full border text-xs font-bold ${card.badgeColor}">
                                     SK ${card.topic}
                                 </span>
-                                <span class="text-xs text-slate-500">Klik pusing ↻</span>
+                                <span class="text-xs text-slate-400 font-semibold">Klik pusing ↻</span>
                             </div>
                             <div>
-                                <h4 class="font-cartoon font-bold text-sky-300 text-sm mb-2">${card.title}</h4>
-                                <p class="text-white font-medium text-sm sm:text-base leading-snug">${card.front}</p>
+                                <h4 class="font-cartoon font-bold text-purple-700 text-sm mb-2">${card.title}</h4>
+                                <p class="text-slate-800 font-semibold text-sm sm:text-base leading-snug">${card.front}</p>
                             </div>
-                            <div class="text-right text-xs text-sky-400 font-semibold">Lihat Jawapan →</div>
+                            <div class="text-right text-xs text-sky-600 font-bold">Lihat Jawapan →</div>
                         </div>
 
                         <!-- Back -->
-                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-slate-800 to-indigo-950 border-2 border-indigo-500/50 rounded-3xl p-6 flex flex-col justify-between shadow-xl">
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-pink-100 via-purple-100 to-sky-100 border-2 border-purple-300 rounded-3xl p-6 flex flex-col justify-between shadow-lg">
                             <div class="flex justify-between items-center">
-                                <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Nota & Rumus</span>
-                                <span class="text-xs text-slate-400">Klik kembali ↺</span>
+                                <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider">✨ Nota & Rumus</span>
+                                <span class="text-xs text-slate-500">Klik kembali ↺</span>
                             </div>
-                            <div class="text-slate-100 text-xs sm:text-sm whitespace-pre-line leading-relaxed font-medium">
+                            <div class="text-slate-800 text-xs sm:text-sm whitespace-pre-line leading-relaxed font-semibold">
                                 ${card.back}
                             </div>
-                            <div class="text-right text-xs text-indigo-300">Bab 7 • Matematik T2</div>
+                            <div class="text-right text-xs text-purple-700 font-bold">Bab 7 • Matematik T2</div>
                         </div>
                     </div>
                 `;
@@ -322,12 +595,12 @@
 
         function filterCards(topic) {
             document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.classList.remove('bg-indigo-600', 'text-white');
-                btn.classList.add('bg-slate-800', 'text-slate-300');
+                btn.classList.remove('bg-purple-500', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-700');
             });
             const activeBtn = document.getElementById(`filter-${topic}`);
-            activeBtn.classList.remove('bg-slate-800', 'text-slate-300');
-            activeBtn.classList.add('bg-indigo-600', 'text-white');
+            activeBtn.classList.remove('bg-white', 'text-slate-700');
+            activeBtn.classList.add('bg-purple-500', 'text-white');
             renderFlashcards(topic);
         }
 
@@ -399,25 +672,50 @@
 
         let currentQIndex = 0;
         let score = 0;
+        let correctCount = 0;
         let answered = false;
 
         // ==========================================
-        // 3. THREE.JS 3D CARTOON SCENE SETUP
+        // 3. THREE.JS 3D PASTEL SCENE WITH CLEAR GRID
         // ==========================================
-        let scene, camera, renderer, robotGroup, gemMesh, pathLine, triangleLines;
+        let scene, camera, renderer, robotGroup, gemMesh, pathLine, triangleLines, gridMarkersGroup;
         let isDragging = false;
         let prevMouse = { x: 0, y: 0 };
-        let cameraAngle = { theta: 0.4, phi: 0.85, radius: 18 };
+        let cameraAngle = { theta: 0.35, phi: 0.82, radius: 18 };
         let robotTargetPos = new THREE.Vector3(0, 0, 0);
         let isMovingRobot = false;
+
+        function createNumberSprite(text, color = '#1e293b') {
+            const canvas = document.createElement('canvas');
+            canvas.width = 128;
+            canvas.height = 128;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.beginPath();
+            ctx.arc(64, 64, 44, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.font = 'bold 52px Fredoka, sans-serif';
+            ctx.fillStyle = color;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, 64, 66);
+
+            const texture = new THREE.CanvasTexture(canvas);
+            const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true });
+            const sprite = new THREE.Sprite(spriteMat);
+            sprite.scale.set(0.75, 0.75, 1);
+            return sprite;
+        }
 
         function init3D() {
             const container = document.getElementById('canvas-container');
             if (!container || renderer) return;
 
             scene = new THREE.Scene();
-            scene.background = new THREE.Color(0x0f172a);
-            scene.fog = new THREE.Fog(0x0f172a, 18, 42);
+            scene.background = new THREE.Color(0xe0f2fe);
+            scene.fog = new THREE.Fog(0xe0f2fe, 22, 48);
 
             camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
             updateCameraPosition();
@@ -427,49 +725,86 @@
             renderer.shadowMap.enabled = true;
             container.appendChild(renderer.domElement);
 
-            // Lights (Vibrant Cartoon Lighting)
-            const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
+            // Soft Pastel Lights
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
             scene.add(ambientLight);
 
-            const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
-            dirLight.position.set(10, 18, 12);
+            const dirLight = new THREE.DirectionalLight(0xfffbeb, 0.75);
+            dirLight.position.set(10, 20, 12);
             dirLight.castShadow = true;
             scene.add(dirLight);
 
-            const rimLight = new THREE.PointLight(0x38bdf8, 0.8, 30);
-            rimLight.position.set(-10, 8, -10);
-            scene.add(rimLight);
-
-            // 3D Cartoon Island Board (Satah Cartes -8 hingga +8)
-            const boardGeo = new THREE.BoxGeometry(17, 0.8, 17);
-            const boardMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+            // Papan Pulau Satah Cartes Pastel (-8 hingga +8)
+            const boardGeo = new THREE.BoxGeometry(17.5, 0.9, 17.5);
+            const boardMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
             const board = new THREE.Mesh(boardGeo, boardMat);
-            board.position.y = -0.45;
+            board.position.y = -0.46;
             board.receiveShadow = true;
             scene.add(board);
 
-            // Grid Helper
-            const gridHelper = new THREE.GridHelper(16, 16, 0x475569, 0x334155);
-            gridHelper.position.y = 0.01;
+            // Bingkai Pastel Pink
+            const borderGeo = new THREE.BoxGeometry(18.1, 0.7, 18.1);
+            const borderMat = new THREE.MeshStandardMaterial({ color: 0xfbcfe8, roughness: 0.5 });
+            const border = new THREE.Mesh(borderGeo, borderMat);
+            border.position.y = -0.52;
+            scene.add(border);
+
+            // Jubin Selang-Seli (Checkerboard Pastel) supaya setiap petak 1x1 unit SANGAT JELAS
+            const tileGroup = new THREE.Group();
+            for (let x = -8; x < 8; x++) {
+                for (let z = -8; z < 8; z++) {
+                    const isEven = (x + z) % 2 === 0;
+                    const tileGeo = new THREE.PlaneGeometry(0.98, 0.98);
+                    const tileMat = new THREE.MeshBasicMaterial({
+                        color: isEven ? 0xf8fafc : 0xe0e7ff,
+                        side: THREE.DoubleSide
+                    });
+                    const tile = new THREE.Mesh(tileGeo, tileMat);
+                    tile.rotation.x = -Math.PI / 2;
+                    tile.position.set(x + 0.5, 0.005, z + 0.5);
+                    tileGroup.add(tile);
+                }
+            }
+            scene.add(tileGroup);
+
+            // Garisan Grid Utama yang Kontras & Jelas
+            const gridHelper = new THREE.GridHelper(16, 16, 0x64748b, 0x94a3b8);
+            gridHelper.position.y = 0.015;
             scene.add(gridHelper);
 
-            // Paksi-X (Merah/Jambu) & Paksi-Y (Biru) dalam 3D (X = x, Z = -y)
-            const axisXGeo = new THREE.BoxGeometry(16.2, 0.08, 0.12);
+            // Paksi-X & Paksi-Y
+            const axisXGeo = new THREE.BoxGeometry(16.4, 0.06, 0.14);
             const axisXMat = new THREE.MeshBasicMaterial({ color: 0xf43f5e });
             const axisX = new THREE.Mesh(axisXGeo, axisXMat);
             axisX.position.y = 0.03;
             scene.add(axisX);
 
-            const axisYGeo = new THREE.BoxGeometry(0.12, 0.08, 16.2);
-            const axisYMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+            const axisYGeo = new THREE.BoxGeometry(0.14, 0.06, 16.4);
+            const axisYMat = new THREE.MeshBasicMaterial({ color: 0x0284c7 });
             const axisY = new THREE.Mesh(axisYGeo, axisYMat);
             axisY.position.y = 0.03;
             scene.add(axisY);
 
-            // Build 3D Cute Cartoon Robot (Point A)
+            // Label Nombor pada Paksi-X dan Paksi-Y
+            for (let i = -6; i <= 6; i += 2) {
+                if (i === 0) continue;
+                const labelX = createNumberSprite(i.toString(), '#e11d48');
+                labelX.position.set(i, 0.25, 0.45);
+                scene.add(labelX);
+
+                const labelY = createNumberSprite(i.toString(), '#0284c7');
+                labelY.position.set(-0.45, 0.25, -i);
+                scene.add(labelY);
+            }
+            const originLabel = createNumberSprite('0', '#475569');
+            originLabel.position.set(-0.35, 0.25, 0.35);
+            scene.add(originLabel);
+
+            gridMarkersGroup = new THREE.Group();
+            scene.add(gridMarkersGroup);
+
+            // Watak Robot Pastel Comel (Titik A)
             robotGroup = new THREE.Group();
-            
-            // Body
             const bodyMesh = new THREE.Mesh(
                 new THREE.CylinderGeometry(0.45, 0.55, 0.8, 16),
                 new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 })
@@ -478,26 +813,24 @@
             bodyMesh.castShadow = true;
             robotGroup.add(bodyMesh);
 
-            // Head
             const headMesh = new THREE.Mesh(
                 new THREE.BoxGeometry(0.75, 0.6, 0.65),
-                new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.2 })
+                new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2 })
             );
             headMesh.position.y = 1.25;
             headMesh.castShadow = true;
             robotGroup.add(headMesh);
 
-            // Visor / Eyes
             const visorMesh = new THREE.Mesh(
                 new THREE.BoxGeometry(0.6, 0.22, 0.1),
-                new THREE.MeshBasicMaterial({ color: 0x0f172a })
+                new THREE.MeshBasicMaterial({ color: 0x1e293b })
             );
             visorMesh.position.set(0, 1.25, 0.32);
             robotGroup.add(visorMesh);
 
             const eyeLeft = new THREE.Mesh(
-                new THREE.SphereGeometry(0.06, 8, 8),
-                new THREE.MeshBasicMaterial({ color: 0x34d399 })
+                new THREE.SphereGeometry(0.065, 8, 8),
+                new THREE.MeshBasicMaterial({ color: 0x6ee7b7 })
             );
             eyeLeft.position.set(-0.15, 1.25, 0.37);
             robotGroup.add(eyeLeft);
@@ -506,31 +839,29 @@
             eyeRight.position.set(0.15, 1.25, 0.37);
             robotGroup.add(eyeRight);
 
-            // Antenna
             const antenna = new THREE.Mesh(
-                new THREE.SphereGeometry(0.12, 12, 12),
-                new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 0.5 })
+                new THREE.SphereGeometry(0.13, 12, 12),
+                new THREE.MeshStandardMaterial({ color: 0xf472b6, emissive: 0xec4899, emissiveIntensity: 0.3 })
             );
             antenna.position.y = 1.75;
             robotGroup.add(antenna);
 
             scene.add(robotGroup);
 
-            // Build 3D Spinning Gem (Point B)
+            // Permata Pastel Pink-Gold (Titik B)
             const gemGeo = new THREE.OctahedronGeometry(0.55, 0);
             const gemMat = new THREE.MeshStandardMaterial({
-                color: 0xfbbf24,
-                emissive: 0xd97706,
-                emissiveIntensity: 0.4,
-                roughness: 0.15,
-                metalness: 0.3
+                color: 0xf472b6,
+                emissive: 0xdb2777,
+                emissiveIntensity: 0.25,
+                roughness: 0.15
             });
             gemMesh = new THREE.Mesh(gemGeo, gemMat);
-            gemMesh.position.y = 0.8;
+            gemMesh.position.y = 0.85;
             gemMesh.castShadow = true;
             scene.add(gemMesh);
 
-            // Mouse/Touch Camera Orbit Controls
+            // Kawalan Orbit Tetikus & Sentuhan
             const dom = renderer.domElement;
             dom.addEventListener('mousedown', e => { isDragging = true; prevMouse = { x: e.clientX, y: e.clientY }; });
             window.addEventListener('mouseup', () => { isDragging = false; });
@@ -539,12 +870,11 @@
                 const dx = e.clientX - prevMouse.x;
                 const dy = e.clientY - prevMouse.y;
                 cameraAngle.theta -= dx * 0.01;
-                cameraAngle.phi = Math.max(0.35, Math.min(1.4, cameraAngle.phi - dy * 0.01));
+                cameraAngle.phi = Math.max(0.25, Math.min(1.35, cameraAngle.phi - dy * 0.01));
                 prevMouse = { x: e.clientX, y: e.clientY };
                 updateCameraPosition();
             });
 
-            // Touch support
             dom.addEventListener('touchstart', e => {
                 if (e.touches.length === 1) {
                     isDragging = true;
@@ -557,7 +887,7 @@
                 const dx = e.touches[0].clientX - prevMouse.x;
                 const dy = e.touches[0].clientY - prevMouse.y;
                 cameraAngle.theta -= dx * 0.01;
-                cameraAngle.phi = Math.max(0.35, Math.min(1.4, cameraAngle.phi - dy * 0.01));
+                cameraAngle.phi = Math.max(0.25, Math.min(1.35, cameraAngle.phi - dy * 0.01));
                 prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
                 updateCameraPosition();
             });
@@ -578,53 +908,68 @@
             camera.position.x = cameraAngle.radius * Math.sin(cameraAngle.phi) * Math.sin(cameraAngle.theta);
             camera.position.y = cameraAngle.radius * Math.cos(cameraAngle.phi);
             camera.position.z = cameraAngle.radius * Math.sin(cameraAngle.phi) * Math.cos(cameraAngle.theta);
-            camera.lookAt(0, 0.5, 0);
+            camera.lookAt(0, 0.3, 0);
         }
 
         function resetCamera() {
-            cameraAngle = { theta: 0.4, phi: 0.85, radius: 18 };
+            cameraAngle = { theta: 0.35, phi: 0.82, radius: 18 };
             updateCameraPosition();
         }
 
         function update3DObjects(ax, ay, bx, by) {
             if (!scene) return;
-            // In 3D space: Cartes X -> Three X, Cartes Y -> Three -Z
             const posA = new THREE.Vector3(ax, 0, -ay);
             const posB = new THREE.Vector3(bx, 0, -by);
 
             robotGroup.position.copy(posA);
             robotTargetPos.copy(posA);
             isMovingRobot = false;
-
-            // Face the gem
             robotGroup.lookAt(posB.x, 0, posB.z);
 
             gemMesh.position.set(posB.x, 0.85, posB.z);
 
-            // Remove old lines
+            while (gridMarkersGroup.children.length > 0) {
+                gridMarkersGroup.remove(gridMarkersGroup.children[0]);
+            }
+
+            // Bulatan Penanda pada grid di bawah Titik A & Titik B
+            const ringA = new THREE.Mesh(
+                new THREE.RingGeometry(0.35, 0.55, 24),
+                new THREE.MeshBasicMaterial({ color: 0x0284c7, side: THREE.DoubleSide })
+            );
+            ringA.rotation.x = -Math.PI / 2;
+            ringA.position.set(posA.x, 0.04, posA.z);
+            gridMarkersGroup.add(ringA);
+
+            const ringB = new THREE.Mesh(
+                new THREE.RingGeometry(0.35, 0.55, 24),
+                new THREE.MeshBasicMaterial({ color: 0xdb2777, side: THREE.DoubleSide })
+            );
+            ringB.rotation.x = -Math.PI / 2;
+            ringB.position.set(posB.x, 0.04, posB.z);
+            gridMarkersGroup.add(ringB);
+
             if (pathLine) scene.remove(pathLine);
             if (triangleLines) scene.remove(triangleLines);
 
-            // Direct Path Line (Hypotenuse / Distance)
             const points = [
-                new THREE.Vector3(posA.x, 0.15, posA.z),
-                new THREE.Vector3(posB.x, 0.15, posB.z)
+                new THREE.Vector3(posA.x, 0.12, posA.z),
+                new THREE.Vector3(posB.x, 0.12, posB.z)
             ];
             const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
-            const lineMat = new THREE.LineBasicMaterial({ color: 0xfbbf24, linewidth: 3 });
+            const lineMat = new THREE.LineBasicMaterial({ color: 0xd97706, linewidth: 3 });
             pathLine = new THREE.Line(lineGeo, lineMat);
             scene.add(pathLine);
 
-            // Right-Angle Helper Lines (Mengufuk & Mencancang) if diagonal
             if (ax !== bx && ay !== by) {
-                const corner = new THREE.Vector3(posB.x, 0.12, posA.z);
+                const corner = new THREE.Vector3(posB.x, 0.1, posA.z);
                 const triPoints = [
-                    new THREE.Vector3(posA.x, 0.12, posA.z),
+                    new THREE.Vector3(posA.x, 0.1, posA.z),
                     corner,
-                    new THREE.Vector3(posB.x, 0.12, posB.z)
+                    new THREE.Vector3(posB.x, 0.1, posB.z)
                 ];
                 const triGeo = new THREE.BufferGeometry().setFromPoints(triPoints);
-                const triMat = new THREE.LineDashedMaterial({ color: 0x38bdf8, dashSize: 0.3, gapSize: 0.2 });
+                const triMat = new THREE.LineDashedMaterial({ color: 0x7c3aed, dashSize: 0.35, gapSize: 0.2 });
                 triangleLines = new THREE.Line(triGeo, triMat);
                 triangleLines.computeLineDistances();
                 scene.add(triangleLines);
@@ -644,7 +989,7 @@
             if (robotGroup) {
                 if (isMovingRobot) {
                     robotGroup.position.lerp(robotTargetPos, 0.08);
-                    robotGroup.position.y = Math.abs(Math.sin(elapsed * 12)) * 0.3;
+                    robotGroup.position.y = Math.abs(Math.sin(elapsed * 14)) * 0.35;
                 } else {
                     robotGroup.position.y = Math.abs(Math.sin(elapsed * 3)) * 0.08;
                 }
@@ -656,7 +1001,7 @@
         }
 
         // ==========================================
-        // 4. GAME LOGIC & UI INTERACTION
+        // 4. GAME LOGIC & POP-UP TAHNIAH
         // ==========================================
         function loadQuestion(index) {
             answered = false;
@@ -678,7 +1023,7 @@
 
             q.options.forEach(opt => {
                 const btn = document.createElement('button');
-                btn.className = 'p-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border-2 border-slate-700 text-white font-cartoon font-semibold text-sm sm:text-base transition text-center';
+                btn.className = 'p-3.5 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 text-slate-800 font-cartoon font-bold text-sm sm:text-base transition text-center shadow-sm';
                 btn.textContent = opt;
                 btn.onclick = () => checkAnswer(opt, btn);
                 optionsContainer.appendChild(btn);
@@ -697,33 +1042,42 @@
             const feedbackText = document.getElementById('feedback-text');
             const feedbackExp = document.getElementById('feedback-explanation');
 
-            feedbackBox.classList.remove('hidden', 'bg-emerald-950/80', 'border-emerald-500', 'text-emerald-200', 'bg-rose-950/80', 'border-rose-500', 'text-rose-200');
-
             if (isCorrect) {
                 score += 100;
+                correctCount++;
                 document.getElementById('score-display').textContent = score;
-                btnElement.classList.remove('bg-slate-800', 'border-slate-700');
-                btnElement.classList.add('bg-emerald-600', 'border-emerald-400');
+                btnElement.classList.remove('bg-sky-50', 'border-sky-200');
+                btnElement.classList.add('bg-emerald-200', 'border-emerald-500', 'text-emerald-900');
 
-                feedbackBox.classList.add('bg-emerald-950/80', 'border', 'border-emerald-500', 'text-emerald-200');
-                feedbackText.textContent = "🎉 Tepat Sekali! Robot berjaya mencapai Permata!";
-                
-                // Animate robot moving to Gem B
+                playMoveSound();
                 robotTargetPos.set(q.bx, 0, -q.by);
                 isMovingRobot = true;
+
+                setTimeout(() => {
+                    playCongratsSound();
+                    document.getElementById('modal-explanation').textContent = q.explanation;
+                    document.getElementById('congrats-modal').classList.remove('hidden');
+                }, 650);
+
             } else {
-                btnElement.classList.remove('bg-slate-800', 'border-slate-700');
-                btnElement.classList.add('bg-rose-600', 'border-rose-400');
+                playWrongSound();
+                btnElement.classList.remove('bg-sky-50', 'border-sky-200');
+                btnElement.classList.add('bg-rose-200', 'border-rose-500', 'text-rose-900');
 
-                feedbackBox.classList.add('bg-rose-950/80', 'border', 'border-rose-500', 'text-rose-200');
+                feedbackBox.classList.remove('hidden');
+                feedbackBox.className = 'rounded-2xl p-4 text-sm bg-rose-50 border-2 border-rose-200 text-rose-800';
                 feedbackText.textContent = `❌ Kurang Tepat! Jawapan sebenar ialah ${q.correct}.`;
+                feedbackExp.textContent = q.explanation;
+
+                const nextBtn = document.getElementById('next-btn');
+                nextBtn.classList.remove('hidden');
+                nextBtn.textContent = currentQIndex < questions.length - 1 ? "Soalan Seterusnya ➔" : "Lihat Keputusan & Hantar Ke Sheet 🏆";
             }
+        }
 
-            feedbackExp.textContent = q.explanation;
-
-            const nextBtn = document.getElementById('next-btn');
-            nextBtn.classList.remove('hidden');
-            nextBtn.textContent = currentQIndex < questions.length - 1 ? "Soalan Seterusnya ➔" : "Lihat Keputusan Akhir 🏆";
+        function closeCongratsModal() {
+            document.getElementById('congrats-modal').classList.add('hidden');
+            nextQuestion();
         }
 
         function nextQuestion() {
@@ -731,12 +1085,14 @@
                 currentQIndex++;
                 loadQuestion(currentQIndex);
             } else {
-                // End of Game Summary
+                playCongratsSound();
+                submitScoreToGoogleSheet();
+
                 const container = document.getElementById('options-container');
-                document.getElementById('question-title').textContent = "Tahniah! Semua Misi Selesai!";
-                document.getElementById('question-desc').textContent = `Anda telah menamatkan semua cabaran jarak koordinat 7.1.1 – 7.1.3 dengan jumlah markah ${score} / ${questions.length * 100}!`;
+                document.getElementById('question-title').textContent = "🏆 Tahniah! Semua Misi Selesai!";
+                document.getElementById('question-desc').textContent = `Anda menjawab ${correctCount} daripada ${questions.length} soalan dengan betul. Jumlah markah akhir anda ialah ${score}!`;
                 container.innerHTML = `
-                    <button onclick="restartGame()" class="col-span-2 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-cartoon font-bold text-base btn-3d-amber">
+                    <button onclick="playClick(); restartGame()" class="col-span-2 py-3.5 rounded-2xl btn-pastel-amber font-cartoon font-bold text-base">
                         🔄 Main Semula Misi
                     </button>
                 `;
@@ -748,12 +1104,126 @@
         function restartGame() {
             currentQIndex = 0;
             score = 0;
+            correctCount = 0;
             document.getElementById('score-display').textContent = score;
             loadQuestion(0);
         }
 
         // ==========================================
-        // 5. TAB SWITCHER (RECAP vs 3D GAME)
+        // 5. INTEGRASI GOOGLE SHEET GURU & PROFIL MURID
+        // ==========================================
+        let studentName = localStorage.getItem('k3d_student_name') || '';
+        let studentClass = localStorage.getItem('k3d_student_class') || '';
+        let teacherSheetUrl = localStorage.getItem('k3d_sheet_url') || '';
+        let localRecords = JSON.parse(localStorage.getItem('k3d_records') || '[]');
+
+        function updateProfileUI() {
+            const badge = document.getElementById('student-badge');
+            if (studentName) {
+                badge.textContent = `${studentName} (${studentClass || 'Tiada Kelas'})`;
+            } else {
+                badge.textContent = 'Tetamu (Klik Isi Nama)';
+            }
+
+            const pill = document.getElementById('sheet-status-pill');
+            if (teacherSheetUrl) {
+                pill.textContent = '🟢 Google Sheet Guru: Aktif';
+                pill.className = 'text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold';
+            } else {
+                pill.textContent = '⚪ Google Sheet: Mod Tempatan';
+                pill.className = 'text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-medium';
+            }
+        }
+
+        function openStudentModal() {
+            document.getElementById('input-student-name').value = studentName;
+            document.getElementById('input-student-class').value = studentClass;
+            document.getElementById('student-modal').classList.remove('hidden');
+        }
+        function closeStudentModal() {
+            document.getElementById('student-modal').classList.add('hidden');
+        }
+        function saveStudentInfo() {
+            playClick();
+            studentName = document.getElementById('input-student-name').value.trim();
+            studentClass = document.getElementById('input-student-class').value.trim();
+            localStorage.setItem('k3d_student_name', studentName);
+            localStorage.setItem('k3d_student_class', studentClass);
+            updateProfileUI();
+            closeStudentModal();
+        }
+
+        function openSheetModal() {
+            playClick();
+            document.getElementById('input-sheet-url').value = teacherSheetUrl;
+            document.getElementById('sheet-modal').classList.remove('hidden');
+        }
+        function closeSheetModal() {
+            document.getElementById('sheet-modal').classList.add('hidden');
+        }
+        function saveSheetUrl() {
+            playClick();
+            teacherSheetUrl = document.getElementById('input-sheet-url').value.trim();
+            localStorage.setItem('k3d_sheet_url', teacherSheetUrl);
+            updateProfileUI();
+            closeSheetModal();
+        }
+
+        function submitScoreToGoogleSheet() {
+            const payload = {
+                tarikh: new Date().toLocaleString('ms-MY'),
+                nama: studentName || 'Murid Tetamu',
+                kelas: studentClass || '-',
+                markah: score,
+                soalanBetul: correctCount,
+                jumlahSoalan: questions.length
+            };
+
+            localRecords.push(payload);
+            localStorage.setItem('k3d_records', JSON.stringify(localRecords));
+
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackText = document.getElementById('feedback-text');
+            const feedbackExp = document.getElementById('feedback-explanation');
+
+            if (teacherSheetUrl) {
+                fetch(teacherSheetUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }).then(() => {
+                    feedbackBox.classList.remove('hidden');
+                    feedbackBox.className = 'rounded-2xl p-4 text-sm bg-emerald-50 border-2 border-emerald-300 text-emerald-800';
+                    feedbackText.textContent = "✅ Markah Berjaya Dihantar ke Google Sheet Guru!";
+                    feedbackExp.textContent = `Nama: ${payload.nama} | Kelas: ${payload.kelas} | Markah: ${payload.markah}`;
+                }).catch(() => {
+                    feedbackBox.classList.remove('hidden');
+                    feedbackBox.className = 'rounded-2xl p-4 text-sm bg-amber-50 border-2 border-amber-300 text-amber-800';
+                    feedbackText.textContent = "⚠️ Rekod disimpan secara tempatan (Semak sambungan internet/URL Sheet).";
+                });
+            }
+        }
+
+        function exportLocalCSV() {
+            if (localRecords.length === 0) {
+                alert("Belum ada rekod markah murid lagi.");
+                return;
+            }
+            let csv = "Tarikh,Nama Murid,Kelas,Markah,Soalan Betul\n";
+            localRecords.forEach(r => {
+                csv += `"${r.tarikh}","${r.nama}","${r.kelas}",${r.markah},"${r.soalanBetul}/${r.jumlahSoalan}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "Rekod_Markah_Koordinat_3D.csv";
+            a.click();
+        }
+
+        // ==========================================
+        // 6. TAB SWITCHER
         // ==========================================
         function switchMode(mode) {
             const secRecap = document.getElementById('section-recap');
@@ -764,19 +1234,22 @@
             if (mode === 'recap') {
                 secRecap.classList.remove('hidden');
                 secGame.classList.add('hidden');
-                tabRecap.classList.add('bg-sky-500', 'text-white', 'shadow');
-                tabRecap.classList.remove('text-slate-300');
-                tabGame.classList.remove('bg-sky-500', 'text-white', 'shadow');
-                tabGame.classList.add('text-slate-300');
+                tabRecap.classList.add('bg-purple-500', 'text-white', 'shadow');
+                tabRecap.classList.remove('text-purple-800');
+                tabGame.classList.remove('bg-purple-500', 'text-white', 'shadow');
+                tabGame.classList.add('text-purple-800');
             } else {
                 secRecap.classList.add('hidden');
                 secGame.classList.remove('hidden');
-                tabGame.classList.add('bg-sky-500', 'text-white', 'shadow');
-                tabGame.classList.remove('text-slate-300');
-                tabRecap.classList.remove('bg-sky-500', 'text-white', 'shadow');
-                tabRecap.classList.add('text-slate-300');
+                tabGame.classList.add('bg-purple-500', 'text-white', 'shadow');
+                tabGame.classList.remove('text-purple-800');
+                tabRecap.classList.remove('bg-purple-500', 'text-white', 'shadow');
+                tabRecap.classList.add('text-purple-800');
 
-                // Initialize 3D canvas after container becomes visible
+                if (!studentName) {
+                    openStudentModal();
+                }
+
                 setTimeout(() => {
                     if (!renderer) {
                         init3D();
@@ -790,8 +1263,9 @@
             }
         }
 
-        // Initialize Flashcards on load
+        // Initialize on page load
         renderFlashcards('all');
+        updateProfileUI();
     </script>
 </body>
 </html>
