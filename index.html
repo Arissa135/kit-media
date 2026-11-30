@@ -1,2920 +1,359 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="ms" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Escape Room Digital: Misi Menyelamat Grid — Matematik Tingkatan 2</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light;
-      /* Palet Tema Pastel Mesra Pelajar */
-      --bg-cream: #fdfbf7;
-      --bg-mint-soft: #eefaf6;
-      --bg-lavender-soft: #f4f1fe;
-      --surface-card: #ffffff;
-      --surface-muted: #f7f5fb;
-      --surface-grid: #fcfbfe;
-
-      --text-main: #2b2d42;
-      --text-muted: #646a87;
-      --border-soft: #e2dff0;
-      --border-strong: #c9c3e6;
-
-      --pastel-pink: #ff7aa2;
-      --pastel-pink-bg: #fff0f5;
-      --pastel-pink-dark: #d64572;
-
-      --pastel-mint: #38b298;
-      --pastel-mint-bg: #e6f8f3;
-      --pastel-mint-dark: #1f7a67;
-
-      --pastel-lavender: #8b78e6;
-      --pastel-lavender-bg: #f0edff;
-      --pastel-lavender-dark: #5b46c2;
-
-      --pastel-yellow: #f4a236;
-      --pastel-yellow-bg: #fff8e7;
-      --pastel-yellow-dark: #b86f0e;
-
-      --pastel-sky: #4aa3df;
-      --pastel-sky-bg: #ebf6ff;
-
-      --error-coral: #e85d75;
-      --error-bg: #fff1f3;
-
-      --font-display: 'Fredoka', sans-serif;
-      --font-body: 'Plus Jakarta Sans', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 22px;
-      --radius-pill: 999px;
-
-      --shadow-soft: 0 8px 24px rgba(100, 92, 145, 0.08);
-      --shadow-card: 0 6px 0 #e6e2f5, 0 12px 24px rgba(100, 92, 145, 0.07);
-      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html, body {
-      overflow-x: clip;
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg-cream);
-      background-image:
-        radial-gradient(circle at 10% 10%, rgba(255, 182, 193, 0.25) 0%, transparent 35%),
-        radial-gradient(circle at 90% 15%, rgba(167, 243, 208, 0.3) 0%, transparent 38%),
-        radial-gradient(circle at 50% 90%, rgba(196, 181, 253, 0.25) 0%, transparent 45%);
-      color: var(--text-main);
-      font-family: var(--font-body);
-      font-size: 15.5px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    button, input, select { font-family: inherit; }
-    :focus-visible { outline: 3px solid var(--pastel-lavender); outline-offset: 2px; }
-
-    .page-grid {
-      display: grid;
-      gap: 1.25rem;
-      padding: 1.25rem;
-      max-width: 1260px;
-      margin: 0 auto;
-    }
-
-    /* Header Bertema Pastel Quest */
-    .mission-header {
-      background: linear-gradient(135deg, #ffffff 0%, #f6f2ff 55%, #eefaf6 100%);
-      border: 2px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 1.35rem 1.5rem;
-      box-shadow: var(--shadow-soft);
-      display: grid;
-      gap: 0.5rem;
-    }
-
-    .header-top-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .kicker-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--pastel-lavender-dark);
-      background: var(--pastel-lavender-bg);
-      border: 1.5px solid #d8d0ff;
-      padding: 0.3rem 0.85rem;
-      border-radius: var(--radius-pill);
-      margin: 0;
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    .mission-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.55rem, 1.3rem + 1.1vw, 2.15rem);
-      font-weight: 700;
-      line-height: 1.2;
-      color: var(--text-main);
-      margin: 0.15rem 0 0 0;
-    }
-    .mission-title span {
-      color: var(--pastel-pink-dark);
-    }
-
-    .mission-subtitle {
-      color: var(--text-muted);
-      max-width: 78ch;
-      margin: 0;
-      font-size: 0.95rem;
-    }
-
-    /* Kad Profil Murid */
-    .student-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      background: var(--surface-card);
-      border: 2px solid var(--border-soft);
-      border-left: 6px solid var(--pastel-mint);
-      border-radius: var(--radius-md);
-      padding: 0.75rem 1.15rem;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .student-profile-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
-
-    .cadet-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--pastel-mint-bg), var(--pastel-lavender-bg));
-      border: 2px solid #bce8dc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      flex-shrink: 0;
-    }
-
-    .student-info-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem 1.25rem;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-    .student-info-item strong {
-      color: var(--text-main);
-      font-weight: 700;
-    }
-
-    /* HUD Metrik */
-    .hud-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.9rem;
-    }
-
-    .hud-tile {
-      background: var(--surface-card);
-      border: 2px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 0.9rem 1.05rem;
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-    .hud-tile.is-mint { background: linear-gradient(180deg, #ffffff 0%, var(--pastel-mint-bg) 100%); border-color: #bfe9de; }
-    .hud-tile.is-pink { background: linear-gradient(180deg, #ffffff 0%, var(--pastel-pink-bg) 100%); border-color: #ffd1e0; }
-    .hud-tile.is-lavender { background: linear-gradient(180deg, #ffffff 0%, var(--pastel-lavender-bg) 100%); border-color: #dcd4ff; }
-    .hud-tile.is-yellow { background: linear-gradient(180deg, #ffffff 0%, var(--pastel-yellow-bg) 100%); border-color: #ffe3b0; }
-
-    .hud-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-
-    .hud-value {
-      font-family: var(--font-display);
-      font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.65rem);
-      font-weight: 700;
-      line-height: 1.15;
-      color: var(--text-main);
-      font-variant-numeric: tabular-nums;
-    }
-    .hud-value.is-mint { color: var(--pastel-mint-dark); }
-    .hud-value.is-pink { color: var(--pastel-pink-dark); }
-    .hud-value.is-lavender { color: var(--pastel-lavender-dark); }
-    .hud-value.is-yellow { color: var(--pastel-yellow-dark); }
-    .hud-caption { font-size: 0.78rem; color: var(--text-muted); }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: #ece9f7;
-      border-radius: var(--radius-pill);
-      overflow: hidden;
-      margin: 2px 0;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--pastel-mint), var(--pastel-lavender));
-      border-radius: var(--radius-pill);
-      transition: width 0.4s var(--ease-out);
-    }
-
-    /* Pemilih Aras & Node PIN */
-    .sector-bar {
-      display: grid;
-      gap: 0.95rem;
-      background: var(--surface-card);
-      border: 2px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 1.15rem;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .level-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.75rem;
-    }
-
-    .level-btn {
-      background: var(--surface-muted);
-      color: var(--text-muted);
-      border: 2px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 0.75rem 0.95rem;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-      transition: all 0.2s var(--ease-out);
-    }
-    .level-btn:hover {
-      border-color: var(--pastel-lavender);
-      transform: translateY(-2px);
-      background: #ffffff;
-    }
-    .level-btn.is-active {
-      background: var(--pastel-lavender-bg);
-      border-color: var(--pastel-lavender);
-      color: var(--text-main);
-      box-shadow: 0 4px 0 #d5ccff;
-    }
-    .level-btn.is-completed {
-      border-left: 5px solid var(--pastel-mint);
-    }
-
-    .level-btn-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 4px;
-    }
-    .level-btn-code {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--pastel-lavender-dark);
-    }
-    .level-done-tag {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--pastel-mint-dark);
-      background: var(--pastel-mint-bg);
-      border: 1px solid #9be0cf;
-      padding: 1px 8px;
-      border-radius: var(--radius-pill);
-    }
-    .level-btn-title { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--text-main); }
-    .level-btn-meta { font-size: 0.78rem; color: var(--text-muted); }
-
-    .pin-strip-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      border-top: 1.5px dashed var(--border-soft);
-      padding-top: 0.85rem;
-    }
-
-    .pin-nodes { display: flex; flex-wrap: wrap; gap: 6px; }
-
-    .pin-node {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      min-height: 36px;
-      min-width: 72px;
-      padding: 0.25rem 0.55rem;
-      background: var(--surface-muted);
-      color: var(--text-muted);
-      border: 1.5px solid var(--border-soft);
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      transition: all 0.18s var(--ease-out);
-    }
-    .pin-node:hover { border-color: var(--pastel-lavender); color: var(--text-main); background: #fff; }
-    .pin-node.is-current {
-      background: var(--pastel-pink-bg);
-      border-color: var(--pastel-pink);
-      color: var(--pastel-pink-dark);
-      box-shadow: 0 3px 0 #ffc2d4;
-    }
-    .pin-node.is-solved {
-      background: var(--pastel-mint-bg);
-      border-color: var(--pastel-mint);
-      color: var(--pastel-mint-dark);
-    }
-
-    /* Bar Muat Turun Laporan PDF */
-    .pdf-export-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      background: linear-gradient(135deg, var(--pastel-mint-bg) 0%, var(--pastel-sky-bg) 100%);
-      border: 2px solid #b8e6da;
-      border-radius: var(--radius-md);
-      padding: 0.85rem 1.1rem;
-    }
-
-    /* Ruang Kerja Utama */
-    .workspace-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: 1.25rem;
-      align-items: start;
-    }
-
-    .pastel-panel {
-      background: var(--surface-card);
-      border: 2px solid var(--border-soft);
-      box-shadow: var(--shadow-card);
-      border-radius: var(--radius-lg);
-      padding: 1.35rem;
-      display: grid;
-      gap: 1rem;
-    }
-
-    .panel-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .panel-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; margin: 0; color: var(--text-main); }
-
-    .badge-tag {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.28rem 0.7rem;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid #9be0cf;
-      color: var(--pastel-mint-dark);
-      background: var(--pastel-mint-bg);
-      white-space: nowrap;
-    }
-    .badge-tag.is-pink { border-color: #ffc2d4; color: var(--pastel-pink-dark); background: var(--pastel-pink-bg); }
-    .badge-tag.is-yellow { border-color: #ffd996; color: var(--pastel-yellow-dark); background: var(--pastel-yellow-bg); }
-    .badge-tag.is-lavender { border-color: #d2c8ff; color: var(--pastel-lavender-dark); background: var(--pastel-lavender-bg); }
-
-    /* Papan Satah Cartes Interaktif */
-    .cartesian-frame {
-      background: var(--surface-grid);
-      border: 2px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 0.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .scanner-readout {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      padding: 0.4rem 0.65rem;
-      background: var(--surface-muted);
-      border-radius: var(--radius-sm);
-    }
-    .scanner-coords { color: var(--pastel-lavender-dark); font-weight: 700; }
-
-    .cartesian-svg {
-      width: 100%;
-      height: auto;
-      min-height: 375px;
-      display: block;
-      cursor: crosshair;
-      touch-action: manipulation;
-      user-select: none;
-    }
-
-    .grid-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      padding-top: 0.5rem;
-      border-top: 1.5px dashed var(--border-soft);
-    }
-    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
-    .legend-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-    .legend-dot.is-mint { background: var(--pastel-mint); }
-    .legend-dot.is-pink { background: var(--pastel-pink); }
-    .legend-dot.is-yellow { background: var(--pastel-yellow); }
-    .legend-dot.is-hazard { background: var(--error-coral); border-radius: 3px; }
-
-    .formula-toggle-wrap {
-      border-top: 1.5px dashed var(--border-soft);
-      padding-top: 0.75rem;
-      display: grid;
-      gap: 0.65rem;
-    }
-
-    .formula-box {
-      background: var(--pastel-sky-bg);
-      border: 1.5px solid #bfe2fa;
-      border-left: 5px solid var(--pastel-sky);
-      border-radius: var(--radius-sm);
-      padding: 0.85rem 1rem;
-      display: grid;
-      gap: 0.3rem;
-    }
-    .formula-math { font-family: var(--font-mono); font-size: 0.85rem; color: #1b5e8a; font-weight: 600; }
-
-    .question-scenario {
-      color: var(--text-main);
-      margin: 0;
-      font-size: 0.97rem;
-      background: var(--surface-muted);
-      padding: 0.85rem 1rem;
-      border-radius: var(--radius-sm);
-      border-left: 5px solid var(--pastel-pink);
-    }
-    .coords-pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .coord-chip {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.3rem 0.65rem;
-      background: var(--pastel-lavender-bg);
-      border: 1.5px solid #d5ccff;
-      border-radius: var(--radius-sm);
-      color: var(--text-main);
-    }
-    .coord-chip strong { color: var(--pastel-lavender-dark); }
-
-    /* Butang Pastel Tactile */
-    .btn-pastel {
-      background: #ffffff;
-      color: var(--text-main);
-      border: 2px solid var(--border-strong);
-      box-shadow: 0 3px 0 var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 0.55rem 1rem;
-      min-height: 42px;
-      font-family: var(--font-body);
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      transition: all 0.14s var(--ease-out);
-    }
-    .btn-pastel:hover:not(:disabled) { transform: translateY(-2px); background: var(--surface-muted); }
-    .btn-pastel:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--border-strong); }
-    .btn-pastel:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-pastel.is-mint {
-      background: var(--pastel-mint);
-      color: #ffffff;
-      border-color: var(--pastel-mint-dark);
-      box-shadow: 0 3px 0 var(--pastel-mint-dark);
-    }
-    .btn-pastel.is-mint:hover:not(:disabled) { background: #2fa38a; }
-
-    .btn-pastel.is-pink {
-      background: var(--pastel-pink);
-      color: #ffffff;
-      border-color: var(--pastel-pink-dark);
-      box-shadow: 0 3px 0 var(--pastel-pink-dark);
-    }
-    .btn-pastel.is-pink:hover:not(:disabled) { background: #f26892; }
-
-    .btn-pastel.is-lavender {
-      background: var(--pastel-lavender);
-      color: #ffffff;
-      border-color: var(--pastel-lavender-dark);
-      box-shadow: 0 3px 0 var(--pastel-lavender-dark);
-    }
-    .btn-pastel.is-lavender:hover:not(:disabled) { background: #7a66d9; }
-
-    .btn-pastel.is-yellow {
-      background: var(--pastel-yellow-bg);
-      color: var(--pastel-yellow-dark);
-      border-color: #f3c677;
-      box-shadow: 0 3px 0 #e5b35c;
-    }
-    .btn-pastel.is-yellow:hover:not(:disabled) { background: #ffefc9; }
-
-    .btn-pastel.is-sm { min-height: 36px; padding: 0.35rem 0.75rem; font-size: 0.8rem; }
-
-    .hint-box {
-      background: var(--pastel-yellow-bg);
-      border: 1.5px solid #f7cf86;
-      border-radius: var(--radius-sm);
-      padding: 0.85rem 1rem;
-      display: grid;
-      gap: 0.25rem;
-      animation: fadeSlide 0.22s var(--ease-out);
-    }
-    .hint-title { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--pastel-yellow-dark); margin: 0; }
-    .hint-text { color: var(--text-main); margin: 0; font-size: 0.92rem; }
-
-    /* Pad Kekunci Digital */
-    .pin-form { display: grid; gap: 0.85rem; }
-    .input-group { display: grid; gap: 0.3rem; }
-    .input-label { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
-    .pin-input-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.55rem; align-items: end; }
-
-    .pin-input, .text-input {
-      width: 100%;
-      min-height: 46px;
-      padding: 0.55rem 0.85rem;
-      background: var(--surface-muted);
-      color: var(--text-main);
-      border: 2px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 1rem;
-      font-weight: 700;
-      transition: all 0.18s var(--ease-out);
-    }
-    .pin-input { font-size: 1.15rem; letter-spacing: 0.06em; background: #ffffff; }
-    .pin-input:focus, .text-input:focus { outline: none; border-color: var(--pastel-lavender); background: #ffffff; box-shadow: 0 0 0 3px rgba(139, 120, 230, 0.18); }
-
-    .keypad-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
-    .key-btn {
-      min-height: 46px;
-      background: #ffffff;
-      color: var(--text-main);
-      border: 2px solid var(--border-soft);
-      box-shadow: 0 3px 0 var(--border-soft);
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.12s var(--ease-out);
-    }
-    .key-btn:hover { border-color: var(--pastel-lavender); background: var(--pastel-lavender-bg); color: var(--pastel-lavender-dark); }
-    .key-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border-soft); }
-    .key-btn.is-action { font-size: 0.76rem; text-transform: uppercase; color: var(--pastel-pink-dark); background: var(--pastel-pink-bg); border-color: #ffc8d9; box-shadow: 0 3px 0 #f5b3c7; }
-    .key-btn.is-submit { grid-column: span 2; background: var(--pastel-mint); color: #ffffff; border-color: var(--pastel-mint-dark); box-shadow: 0 3px 0 var(--pastel-mint-dark); font-size: 0.85rem; }
-    .key-btn.is-submit:hover { background: #2fa38a; color: #ffffff; }
-
-    .feedback-banner {
-      padding: 0.85rem 1rem;
-      border-radius: var(--radius-sm);
-      border: 2px solid var(--border-soft);
-      background: var(--surface-muted);
-      display: grid;
-      gap: 0.25rem;
-      animation: fadeSlide 0.22s var(--ease-out);
-    }
-    .feedback-banner.is-success { border-color: var(--pastel-mint); background: var(--pastel-mint-bg); }
-    .feedback-banner.is-error { border-color: var(--error-coral); background: var(--error-bg); animation: shakeError 0.35s ease; }
-    .feedback-heading { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; margin: 0; }
-    .feedback-banner.is-success .feedback-heading { color: var(--pastel-mint-dark); }
-    .feedback-banner.is-error .feedback-heading { color: #b82942; }
-
-    .solution-card {
-      background: var(--pastel-lavender-bg);
-      border: 1.5px solid #d2c8ff;
-      border-radius: var(--radius-sm);
-      padding: 0.9rem 1rem;
-      display: grid;
-      gap: 0.4rem;
-      animation: fadeSlide 0.22s var(--ease-out);
-    }
-    .solution-title { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--pastel-lavender-dark); margin: 0; }
-    .solution-steps { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.3rem; font-size: 0.9rem; color: var(--text-main); }
-    .solution-steps code { font-family: var(--font-mono); color: var(--pastel-pink-dark); background: #ffffff; padding: 0.1rem 0.35rem; border-radius: 6px; border: 1px solid #f0d9e2; }
-
-    .nav-actions-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding-top: 0.25rem; }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(43, 45, 66, 0.55);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 1000;
-      overflow-y: auto;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 520px;
-      background: #ffffff;
-      border: 2px solid var(--border-soft);
-      box-shadow: 0 20px 50px rgba(43, 45, 66, 0.22);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      display: grid;
-      gap: 1rem;
-      animation: fadeSlide 0.24s var(--ease-out);
-    }
-
-    .report-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-
-    .mission-footer {
-      border-top: 1.5px dashed var(--border-soft);
-      padding-top: 0.9rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.75rem;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .hidden { display: none !important; }
-
-    /* Animasi SVG */
-    @keyframes svgTargetPulse {
-      0% { r: 9; opacity: 0.85; }
-      70% { r: 21; opacity: 0; }
-      100% { r: 21; opacity: 0; }
-    }
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -24; }
-    }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes shakeError {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
-    }
-    .svg-pulse-ring { animation: svgTargetPulse 1.9s infinite ease-out; transform-box: fill-box; transform-origin: center; }
-    .svg-dash-flow { animation: dashFlow 1.2s linear infinite; }
-
-    /* Paparan Khas Cetakan / Muat Turun PDF */
-    #pdf-print-sheet { display: none; }
-
-    @media print {
-      body { background: #ffffff !important; color: #111827 !important; }
-      #student-workspace-root, .modal-backdrop { display: none !important; }
-      #pdf-print-sheet {
-        display: block !important;
-        padding: 18px 24px;
-        font-family: 'Plus Jakarta Sans', Arial, sans-serif;
-        color: #111827;
-      }
-      .pdf-header-box {
-        border: 2px solid #8b78e6;
-        background: #f6f4ff;
-        border-radius: 12px;
-        padding: 14px 18px;
-        margin-bottom: 14px;
-      }
-      .pdf-header-box h1 { margin: 0 0 4px 0; font-size: 18pt; color: #3b2d8a; }
-      .pdf-header-box p { margin: 0; font-size: 10pt; color: #4b5563; }
-      .pdf-meta-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px 16px;
-        border: 1px solid #d1d5db;
-        border-radius: 10px;
-        padding: 12px 16px;
-        margin-bottom: 14px;
-        font-size: 10.5pt;
-      }
-      .pdf-summary-row {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
-        margin-bottom: 16px;
-      }
-      .pdf-kpi {
-        border: 1.5px solid #cbd5e1;
-        border-radius: 10px;
-        padding: 10px;
-        text-align: center;
-      }
-      .pdf-kpi span { display: block; font-size: 8.5pt; color: #64748b; text-transform: uppercase; }
-      .pdf-kpi strong { display: block; font-size: 14pt; color: #1e293b; margin-top: 2px; }
-      .pdf-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 9.5pt;
-      }
-      .pdf-table th {
-        background: #eef2ff;
-        color: #312e81;
-        border: 1px solid #c7d2fe;
-        padding: 7px 8px;
-        text-align: left;
-      }
-      .pdf-table td {
-        border: 1px solid #e2e8f0;
-        padding: 6px 8px;
-      }
-      .pdf-footer-note {
-        margin-top: 16px;
-        font-size: 9pt;
-        color: #64748b;
-        border-top: 1px dashed #cbd5e1;
-        padding-top: 8px;
-        display: flex;
-        justify-content: space-between;
-      }
-    }
-
-    @media (max-width: 960px) {
-      .workspace-grid { grid-template-columns: 1fr; }
-      .hud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 640px) {
-      .page-grid { padding: 0.85rem; gap: 0.85rem; }
-      .level-tabs { grid-template-columns: 1fr; }
-      .cartesian-svg { min-height: 300px; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kit Media | Kartun 3D, Recap & Game T2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #090d16;
+            color: #f8fafc;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.15);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glow-button {
+            background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+            box-shadow: 0 4px 20px -2px rgba(56, 189, 248, 0.4);
+        }
+        .glow-button:hover {
+            box-shadow: 0 6px 25px -2px rgba(99, 102, 241, 0.6);
+        }
+    </style>
 </head>
-<body>
-  <main class="page-grid" id="student-workspace-root">
-    <!-- Header -->
-    <header class="mission-header">
-      <div class="header-top-row">
-        <p class="kicker-pill">
-          🌸 AKADEMI GRID PASTEL // MATEMATIK TINGKATAN 2 (BAB 7: KOORDINAT)
-        </p>
-        <div class="header-actions">
-          <button type="button" class="btn-pastel is-yellow is-sm" id="btn-toggle-sound" onclick="toggleSoundMute()">
-            🔊 Bunyi: AKTIF
-          </button>
-          <button type="button" class="btn-pastel is-sm" id="btn-reset-mission" onclick="handleResetClick(this)">
-            🔄 Mula Semula
-          </button>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 glass-card border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center font-extrabold text-white">K3D</span>
+                <span class="font-bold text-lg tracking-tight text-white">Kartun 3D, Recap & Game T2</span>
+            </div>
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#tentang" class="hover:text-sky-400 transition">Tentang Saluran</a>
+                <a href="#statistik" class="hover:text-sky-400 transition">Statistik</a>
+                <a href="#demografi" class="hover:text-sky-400 transition">Audiens</a>
+                <a href="#pakej" class="hover:text-sky-400 transition">Pakej Tajaan</a>
+                <a href="#hubungi" class="px-4 py-2 rounded-lg glow-button text-white font-semibold transition">Hubungi Kami</a>
+            </div>
         </div>
-      </div>
-      <h1 class="mission-title">Escape Room Digital: <span>Misi Menyelamat Grid</span></h1>
-      <p class="mission-subtitle">
-        Selamat datang, Penjelajah Grid! Perhatikan halangan dan laluan pada satah Cartes, kira jarak atau koordinat yang tepat, dan buka semua 10 kunci PIN. Selepas selesai, muat turun <strong>Laporan PDF Penuh</strong> untuk dihantar kepada guru anda!
-      </p>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden pt-16 pb-24 lg:pt-24 lg:pb-32">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/30 via-slate-950 to-slate-950 -z-10"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-semibold uppercase tracking-wider mb-6">
+                Kit Media Rasmi • Edisi 2026
+            </span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                Hiburan Kreatif dalam <br class="hidden sm:inline" />
+                <span class="gradient-text">Kartun 3D, Recap & Game T2</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-lg text-slate-400 mb-10 leading-relaxed">
+                Menghubungkan jenama anda dengan komuniti peminat animasi 3D, ulasan ringkas (recap) filem/siri popular, serta kandungan permainan video (gaming) berimpak tinggi di Malaysia dan Nusantara.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#pakej" class="px-8 py-3.5 rounded-xl glow-button text-white font-bold text-sm sm:text-base transition transform hover:-translate-y-0.5">
+                    Lihat Pakej Kolaborasi
+                </a>
+                <a href="#statistik" class="px-8 py-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm sm:text-base transition">
+                    Semak Prestasi Saluran
+                </a>
+            </div>
+        </div>
     </header>
 
-    <!-- Kad Profil Murid -->
-    <section class="student-bar" aria-label="Maklumat Calon Murid">
-      <div class="student-profile-wrap">
-        <div class="cadet-avatar" aria-hidden="true">🦊</div>
-        <div class="student-info-group">
-          <span class="student-info-item">NAMA MURID: <strong id="display-student-name">Belum Ditetapkan</strong></span>
-          <span class="student-info-item">KELAS: <strong id="display-student-class">—</strong></span>
-          <span class="student-info-item">NAMA GURU: <strong id="display-teacher-name">—</strong></span>
-        </div>
-      </div>
-      <div class="header-actions">
-        <button type="button" class="btn-pastel is-lavender is-sm" onclick="openStudentModal(true)">
-          ✏️ Tukar Profil
-        </button>
-      </div>
-    </section>
-
-    <!-- HUD Metrik Status -->
-    <section class="hud-grid" aria-label="Status Misi Semasa">
-      <div class="hud-tile is-mint">
-        <span class="hud-label">⏱️ Masa Misi</span>
-        <span class="hud-value is-mint" id="hud-timer">00:00</span>
-        <span class="hud-caption">Pemasa aktif</span>
-      </div>
-      <div class="hud-tile is-pink">
-        <span class="hud-label">⭐ Skor Bintang</span>
-        <span class="hud-value is-pink" id="hud-score">0</span>
-        <span class="hud-caption">+100 mata setiap PIN tepat</span>
-      </div>
-      <div class="hud-tile is-lavender">
-        <span class="hud-label">🔓 Kemajuan Aras</span>
-        <span class="hud-value is-lavender" id="hud-level-progress">0 / 10</span>
-        <div class="progress-track"><div class="progress-fill" id="hud-progress-bar"></div></div>
-        <span class="hud-caption" id="hud-progress">Jumlah semua aras: 0 / 30</span>
-      </div>
-      <div class="hud-tile is-yellow">
-        <span class="hud-label">📄 Status Laporan PDF</span>
-        <span class="hud-value is-yellow" id="hud-door-status">SEDIA</span>
-        <span class="hud-caption" id="hud-door-caption">Boleh muat turun PDF bila-bila masa</span>
-      </div>
-    </section>
-
-    <!-- Pemilih Aras & Node PIN -->
-    <section class="sector-bar" aria-label="Pemilih Aras dan Soalan">
-      <div class="level-tabs" role="tablist" aria-label="Tiga Aras Kesukaran">
-        <button type="button" role="tab" aria-selected="true" class="level-btn is-active" id="tab-level-0" onclick="selectLevel(0)">
-          <div class="level-btn-header">
-            <span class="level-btn-code">Sektor 01 // Aras Asas</span>
-            <span class="level-done-tag hidden" id="badge-done-0">✓ LENGKAP</span>
-          </div>
-          <span class="level-btn-title">🌿 Taman Kuantum (Asas)</span>
-          <span class="level-btn-meta" id="meta-level-0">0/10 PIN — Jarak & Pythagoras asas</span>
-        </button>
-
-        <button type="button" role="tab" aria-selected="false" class="level-btn" id="tab-level-1" onclick="selectLevel(1)">
-          <div class="level-btn-header">
-            <span class="level-btn-code">Sektor 02 // Aras Sederhana</span>
-            <span class="level-done-tag hidden" id="badge-done-1">✓ LENGKAP</span>
-          </div>
-          <span class="level-btn-title">🌸 Lembah Vektor (Sederhana)</span>
-          <span class="level-btn-meta" id="meta-level-1">0/10 PIN — Nilai perpuluhan & laluan</span>
-        </button>
-
-        <button type="button" role="tab" aria-selected="false" class="level-btn" id="tab-level-2" onclick="selectLevel(2)">
-          <div class="level-btn-header">
-            <span class="level-btn-code">Sektor 03 // Aras Tinggi</span>
-            <span class="level-done-tag hidden" id="badge-done-2">✓ LENGKAP</span>
-          </div>
-          <span class="level-btn-title">🔮 Menara Matriks (Tinggi)</span>
-          <span class="level-btn-meta" id="meta-level-2">0/10 PIN — 4 sukuan & koordinat</span>
-        </button>
-      </div>
-
-      <div class="pin-strip-row">
-        <span class="hud-label" id="sector-label">NOD KUNCI TAMAN KUANTUM (1–10):</span>
-        <div class="pin-nodes" id="pin-nodes-container"></div>
-      </div>
-
-      <!-- Bar Auto Simpan & Muat Turun PDF Untuk Dihantar Kepada Guru -->
-      <div class="pdf-export-bar">
-        <div>
-          <strong style="color: var(--pastel-mint-dark); font-size: 0.92rem;" id="pdf-bar-title">
-            📑 LAPORAN KEPUTUSAN MURID (AUTO-SIMPAN KE PDF)
-          </strong>
-          <p class="hud-caption" style="margin: 2px 0 0 0;" id="pdf-bar-desc">
-            Kemajuan anda disimpan secara automatik. Klik butang di sebelah kanan untuk menjana & menyimpan fail PDF penuh bagi dihantar kepada guru.
-          </p>
-        </div>
-        <button type="button" class="btn-pastel is-mint" onclick="openPdfPreviewAndSave()">
-          📥 Simpan Keputusan dalam PDF
-        </button>
-      </div>
-    </section>
-
-    <!-- Ruang Kerja Interaktif Utama -->
-    <section class="workspace-grid" aria-label="Ruang Kerja Interaktif">
-      <!-- Kiri: Papan Satah Cartes & Visual Halangan -->
-      <div class="pastel-panel">
-        <div class="panel-header">
-          <h2 class="panel-title">🗺️ Peta Satah Cartes & Visual Halangan</h2>
-          <span class="badge-tag is-lavender" id="grid-range-badge">SUKUAN I (0 HINGGA 14)</span>
-        </div>
-
-        <div class="cartesian-frame">
-          <div class="scanner-readout">
-            <span>PENGIMBAS KOORDINAT (KLIK / SENTUH GRID):</span>
-            <span class="scanner-coords" id="scanner-coords">(x, y) = —</span>
-          </div>
-          <svg id="cartesian-svg" class="cartesian-svg" viewBox="0 0 560 440" role="img" aria-label="Papan satah Cartes interaktif memaparkan koordinat titik dan halangan misi">
-            <defs>
-              <pattern id="pastel-hazard-stripe" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-                <rect width="12" height="12" fill="#ffe4ea" />
-                <line x1="0" y1="0" x2="0" y2="12" stroke="#ff7aa2" stroke-width="4" />
-              </pattern>
-            </defs>
-            <g id="svg-grid-layer"></g>
-            <g id="svg-axes-layer"></g>
-            <g id="svg-obstacle-layer"></g>
-            <g id="svg-hint-layer"></g>
-            <g id="svg-solution-layer"></g>
-            <g id="svg-points-layer"></g>
-            <g id="svg-cursor-layer"></g>
-          </svg>
-          <div class="grid-legend">
-            <span class="legend-item"><span class="legend-dot is-mint"></span> Titik Mula</span>
-            <span class="legend-item"><span class="legend-dot is-pink"></span> Sasaran / Isyarat</span>
-            <span class="legend-item"><span class="legend-dot is-hazard"></span> Zon Halangan / Laluan</span>
-            <span class="legend-item"><span class="legend-dot is-yellow"></span> Garis Petunjuk</span>
-          </div>
-        </div>
-
-        <div class="formula-toggle-wrap">
-          <button type="button" class="btn-pastel is-lavender" id="btn-toggle-formula" onclick="toggleFormulaDrawer()">
-            📘 Buka / Tutup Kad Rumus Rujukan
-          </button>
-          <div class="formula-box hidden" id="formula-drawer">
-            <span class="hud-label" style="color: #1b5e8a;">Rumus Jarak & Teorem Pythagoras (Bab 7.1)</span>
-            <div class="formula-math">1. Selari paksi-x (y sama): Jarak = |x₂ − x₁|</div>
-            <div class="formula-math">2. Selari paksi-y (x sama): Jarak = |y₂ − y₁|</div>
-            <div class="formula-math">3. Jarak condong: d = √[(x₂ − x₁)² + (y₂ − y₁)²]</div>
-            <div class="formula-math">4. Teorem Pythagoras: c = √(a² + b²)</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Kanan: Misi Soalan & Pad Kekunci Digital -->
-      <div class="pastel-panel">
-        <div class="panel-header">
-          <span class="badge-tag is-pink" id="question-code-badge">KUANTUM // PIN 01</span>
-          <span class="badge-tag is-yellow" id="question-status-badge">🔒 TERKUNCI</span>
-        </div>
-
-        <h2 class="panel-title" id="question-title">Isyarat Mengufuk Stesen Kawalan</h2>
-        <p class="question-scenario" id="question-text"></p>
-
-        <div class="coords-pill-row" id="coords-chips"></div>
-
-        <div>
-          <button type="button" class="btn-pastel is-yellow" id="btn-hint" onclick="toggleHint()">
-            💡 <span id="btn-hint-label">Tunjuk Petunjuk (Hint)</span>
-          </button>
-        </div>
-
-        <div class="hint-box hidden" id="hint-panel">
-          <p class="hint-title">💡 Panduan Pengiraan & Unjuran Grid</p>
-          <p class="hint-text" id="hint-text"></p>
-        </div>
-
-        <form class="pin-form" id="pin-form" onsubmit="submitPinForm(event)">
-          <div class="input-group">
-            <label class="input-label" for="pin-input">
-              MASUKKAN KOD PIN / NILAI JAWAPAN
-            </label>
-            <div class="pin-input-row">
-              <input
-                type="text"
-                inputmode="decimal"
-                id="pin-input"
-                class="pin-input"
-                autocomplete="off"
-                placeholder="Taip atau tekan pad..."
-              >
-              <button type="submit" class="btn-pastel is-mint" id="btn-verify-pin">
-                Semak
-              </button>
+    <!-- Tentang Saluran & 3 Teras Kandungan -->
+    <section id="tentang" class="py-16 border-t border-slate-800/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="text-3xl font-bold text-white mb-3">3 Teras Utama Kandungan</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Gabungan visual menarik, penceritaan pantas, dan interaksi komuniti yang aktif.</p>
             </div>
-            <span class="hud-caption" id="input-format-note">
-              Gunakan pad kekunci digital di bawah atau papan kekunci anda.
-            </span>
-          </div>
 
-          <div class="keypad-grid" aria-label="Pad PIN Digital">
-            <button type="button" class="key-btn" onclick="pressKey('7')">7</button>
-            <button type="button" class="key-btn" onclick="pressKey('8')">8</button>
-            <button type="button" class="key-btn" onclick="pressKey('9')">9</button>
-            <button type="button" class="key-btn is-action" onclick="backspacePin()">Padam</button>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-card rounded-2xl p-6 hover:border-sky-500/40 transition">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center mb-5 text-2xl font-bold">
+                        3D
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Animasi & Kartun 3D</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Klip animasi 3D pendek berkonsepkan komedi situasi, parodi semasa, dan penceritaan visual kreatif yang mudah tular (viral) di pelbagai platform.
+                    </p>
+                </div>
 
-            <button type="button" class="key-btn" onclick="pressKey('4')">4</button>
-            <button type="button" class="key-btn" onclick="pressKey('5')">5</button>
-            <button type="button" class="key-btn" onclick="pressKey('6')">6</button>
-            <button type="button" class="key-btn is-action" onclick="clearPinInput()">Kosong</button>
+                <!-- Card 2 -->
+                <div class="glass-card rounded-2xl p-6 hover:border-indigo-500/40 transition">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-5 text-2xl font-bold">
+                        ▶
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Recap Filem & Siri</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Rumusan plot cerita yang padat, ulasan penceritaan (storytelling), dan kupasan terperinci dengan kadar pengekalan tontonan (retention rate) yang tinggi.
+                    </p>
+                </div>
 
-            <button type="button" class="key-btn" onclick="pressKey('1')">1</button>
-            <button type="button" class="key-btn" onclick="pressKey('2')">2</button>
-            <button type="button" class="key-btn" onclick="pressKey('3')">3</button>
-            <button type="button" class="key-btn" onclick="pressKey('-')">−</button>
-
-            <button type="button" class="key-btn" onclick="pressKey('0')">0</button>
-            <button type="button" class="key-btn" onclick="pressKey('.')">.</button>
-            <button type="button" class="key-btn is-submit" onclick="verifyCurrentPin()">🔓 Buka Kunci PIN</button>
-          </div>
-        </form>
-
-        <div class="feedback-banner hidden" id="feedback-banner" role="status" aria-live="polite">
-          <p class="feedback-heading" id="feedback-heading"></p>
-          <p class="hint-text" id="feedback-message"></p>
+                <!-- Card 3 -->
+                <div class="glass-card rounded-2xl p-6 hover:border-pink-500/40 transition">
+                    <div class="w-12 h-12 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center mb-5 text-2xl font-bold">
+                        T2
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Game T2 & Interaktif</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Sesi permainan video Tier-2 / kasual & kompetitif, cabaran bersama penonton, serta ulasan peranti dan aplikasi mudah alih.
+                    </p>
+                </div>
+            </div>
         </div>
-
-        <div class="solution-card hidden" id="solution-card">
-          <p class="solution-title">✨ Langkah Penyelesaian Lengkap</p>
-          <ol class="solution-steps" id="solution-steps"></ol>
-        </div>
-
-        <div class="nav-actions-row">
-          <button type="button" class="btn-pastel" id="btn-prev-q" onclick="navigateQuestion(-1)">
-            ← PIN Sebelumnya
-          </button>
-          <button type="button" class="btn-pastel is-lavender" id="btn-next-q" onclick="navigateQuestion(1)">
-            PIN Seterusnya →
-          </button>
-        </div>
-      </div>
     </section>
 
-    <footer class="mission-footer">
-      <span>Kurikulum: DSKP KSSM Matematik Tingkatan 2 (Bab 7: Koordinat, SP 7.1.1–7.1.4).</span>
-      <span>Kemajuan disimpan automatik pada peranti ini.</span>
+    <!-- Statistik Utama -->
+    <section id="statistik" class="py-16 bg-slate-900/40 border-t border-slate-800/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-white mb-2">Statistik & Jangkauan</h2>
+                    <p class="text-slate-400 text-sm">Prestasi keseluruhan merentasi YouTube, TikTok, dan Reels (Kemas kini 2026).</p>
+                </div>
+                <span class="text-xs text-slate-500 bg-slate-800/70 px-3 py-1.5 rounded-lg border border-slate-700/60">
+                    *Sila kemas kini angka di bawah mengikut analitik semasa anda
+                </span>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="glass-card rounded-2xl p-6 text-center">
+                    <div class="text-3xl sm:text-4xl font-extrabold gradient-text mb-1">250K+</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-400">Jumlah Pengikut</div>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-white mb-1">3.8M+</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-400">Tontonan Bulanan</div>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-sky-400 mb-1">8.4%</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-400">Kadar Interaksi (ER)</div>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-indigo-400 mb-1">68%</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-400">Purata Pengekalan Video</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demografi Audiens -->
+    <section id="demografi" class="py-16 border-t border-slate-800/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white mb-10 text-center">Profil Demografi Audiens</h2>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Umur -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-white mb-5">Pecahan Umur</h3>
+                    <div class="space-y-4 text-sm">
+                        <div>
+                            <div class="flex justify-between text-slate-300 mb-1">
+                                <span>18 – 24 Tahun</span>
+                                <span class="font-bold text-sky-400">48%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-2">
+                                <div class="bg-sky-400 h-2 rounded-full" style="width: 48%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-slate-300 mb-1">
+                                <span>25 – 34 Tahun</span>
+                                <span class="font-bold text-indigo-400">34%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-2">
+                                <div class="bg-indigo-400 h-2 rounded-full" style="width: 34%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-slate-300 mb-1">
+                                <span>13 – 17 Tahun</span>
+                                <span class="font-bold text-pink-400">12%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-2">
+                                <div class="bg-pink-400 h-2 rounded-full" style="width: 12%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-slate-300 mb-1">
+                                <span>35+ Tahun</span>
+                                <span class="font-bold text-slate-400">6%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-2">
+                                <div class="bg-slate-400 h-2 rounded-full" style="width: 6%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jantina -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-5">Taburan Jantina</h3>
+                        <div class="space-y-5 text-sm">
+                            <div>
+                                <div class="flex justify-between text-slate-300 mb-1.5">
+                                    <span>Lelaki</span>
+                                    <span class="font-bold text-sky-400">64%</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-3">
+                                    <div class="bg-gradient-to-r from-sky-500 to-indigo-500 h-3 rounded-full" style="width: 64%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-slate-300 mb-1.5">
+                                    <span>Perempuan</span>
+                                    <span class="font-bold text-pink-400">36%</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-3">
+                                    <div class="bg-gradient-to-r from-pink-500 to-rose-400 h-3 rounded-full" style="width: 36%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-6 pt-4 border-t border-slate-800">
+                        Audiens utama terdiri daripada golongan belia dan dewasa muda yang celik digital serta gemar membeli-belah secara dalam talian.
+                    </p>
+                </div>
+
+                <!-- Lokasi -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-white mb-5">Lokasi Utama</h3>
+                    <ul class="space-y-3.5 text-sm">
+                        <li class="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/50">
+                            <span class="font-medium text-slate-200">🇲🇾 Malaysia</span>
+                            <span class="font-bold text-sky-400">78%</span>
+                        </li>
+                        <li class="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/50">
+                            <span class="font-medium text-slate-200">🇮🇩 Indonesia</span>
+                            <span class="font-bold text-indigo-400">12%</span>
+                        </li>
+                        <li class="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/50">
+                            <span class="font-medium text-slate-200">🇧🇳 Brunei & 🇸🇬 Singapura</span>
+                            <span class="font-bold text-pink-400">7%</span>
+                        </li>
+                        <li class="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/50">
+                            <span class="font-medium text-slate-200">🌍 Lain-lain</span>
+                            <span class="font-bold text-slate-400">3%</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pakej Tajaan & Kolaborasi -->
+    <section id="pakej" class="py-16 bg-slate-900/40 border-t border-slate-800/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="text-3xl font-bold text-white mb-3">Pakej Kerjasama & Tajaan</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Pilihan integrasi jenama yang direka khas untuk memaksimumkan pulangan pelaburan (ROI) kempen anda.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Pakej 1 -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Pakej Asas</span>
+                        <h3 class="text-2xl font-bold text-white mt-1 mb-2">Shoutout & Integrasi</h3>
+                        <p class="text-slate-400 text-sm mb-6">Sesuai untuk kesedaran jenama pantas dan promosi aplikasi/produk.</p>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> Segmen tajaan 15–30 saat dalam video Recap / Game T2</li>
+                            <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> Pautan produk di ruangan deskripsi & komen tersemat</li>
+                            <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> Paparan logo jenama pada skrin</li>
+                        </ul>
+                    </div>
+                    <a href="#hubungi" class="block text-center w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition">
+                        Minta Sebut Harga
+                    </a>
+                </div>
+
+                <!-- Pakej 2 (Popular) -->
+                <div class="glass-card rounded-2xl p-6 border-sky-500/50 relative flex flex-col justify-between shadow-lg shadow-sky-950/40">
+                    <span class="absolute -top-3 right-6 bg-gradient-to-r from-sky-500 to-indigo-500 text-white text-[11px] font-bold uppercase px-3 py-1 rounded-full">
+                        Paling Popular
+                    </span>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Pakej Eksklusif</span>
+                        <h3 class="text-2xl font-bold text-white mt-1 mb-2">Video Dedikasi Khas</h3>
+                        <p class="text-slate-400 text-sm mb-6">Kandungan penuh yang dibina khusus mengikut jalan cerita jenama anda.</p>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-start gap-2"><span class="text-indigo-400">✓</span> 1 Video penuh (Kartun 3D Khas / Ulasan Game T2)</li>
+                            <li class="flex items-start gap-2"><span class="text-indigo-400">✓</span> Siaran silang (cross-post) di YouTube, TikTok & Reels</li>
+                            <li class="flex items-start gap-2"><span class="text-indigo-400">✓</span> Pautan bio & kod promo eksklusif selama 30 hari</li>
+                            <li class="flex items-start gap-2"><span class="text-indigo-400">✓</span> Laporan analitik penuh selepas 14 hari</li>
+                        </ul>
+                    </div>
+                    <a href="#hubungi" class="block text-center w-full py-2.5 rounded-xl glow-button text-white font-bold text-sm transition">
+                        Tempah Slot Kempen
+                    </a>
+                </div>
+
+                <!-- Pakej 3 -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-pink-400">Pakej Korporat</span>
+                        <h3 class="text-2xl font-bold text-white mt-1 mb-2">Duta & Kempen Siri</h3>
+                        <p class="text-slate-400 text-sm mb-6">Kerjasama jangka panjang untuk impak berterusan dan kesetiaan pengguna.</p>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-start gap-2"><span class="text-pink-400">✓</span> 3–4 Video bersiri bertema (Kartun 3D + Recap + Game)</li>
+                            <li class="flex items-start gap-2"><span class="text-pink-400">✓</span> Watak maskot/produk dimasukkan ke dalam dunia 3D</li>
+                            <li class="flex items-start gap-2"><span class="text-pink-400">✓</span> Hak penggunaan klip untuk iklan berbayar (Spark Ads)</li>
+                        </ul>
+                    </div>
+                    <a href="#hubungi" class="block text-center w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition">
+                        Bincang Kempen
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hubungi Kami -->
+    <section id="hubungi" class="py-20 border-t border-slate-800/60">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="glass-card rounded-3xl p-8 sm:p-12">
+                <h2 class="text-3xl font-bold text-white mb-4">Sedia Untuk Bekerjasama?</h2>
+                <p class="text-slate-400 max-w-xl mx-auto mb-8 text-sm sm:text-base">
+                    Hubungi pasukan pengurusan kami untuk mendapatkan kadar harga terkini, jadual slot kandungan, dan cadangan konsep kreatif untuk jenama anda.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="mailto:kerjasama@kartun3drecap.my" class="w-full sm:w-auto px-6 py-3.5 rounded-xl glow-button text-white font-bold text-sm transition">
+                        ✉ kerjasama@kartun3drecap.my
+                    </a>
+                    <a href="https://wa.me/60123456789" target="_blank" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
+                        💬 WhatsApp Pengurusan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-800/80 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>© 2026 Kartun 3D, Recap & Game T2. Hak Cipta Terpelihara.</p>
+        </div>
     </footer>
-  </main>
 
-  <!-- Modal 1: Pendaftaran Profil Murid -->
-  <div class="modal-backdrop hidden" id="student-modal" role="dialog" aria-modal="true" aria-labelledby="student-modal-title">
-    <div class="modal-card">
-      <p class="kicker-pill" style="width: fit-content;">🦊 KAD PENDAFTARAN PENJELAJAH</p>
-      <h2 class="panel-title" id="student-modal-title">Masukkan Maklumat Anda</h2>
-      <p class="mission-subtitle">
-        Maklumat ini akan dipaparkan pada sijil & <strong>Laporan Keputusan PDF</strong> untuk dihantar kepada guru anda.
-      </p>
-      <form class="pin-form" id="student-register-form" onsubmit="saveStudentProfile(event)">
-        <div class="input-group">
-          <label class="input-label" for="input-student-name">Nama Penuh Murid</label>
-          <input type="text" id="input-student-name" class="text-input" placeholder="Contoh: Nurul Aina binti Zulkifli" autocomplete="off" required>
-        </div>
-        <div class="input-group">
-          <label class="input-label" for="input-student-class">Kelas</label>
-          <input type="text" id="input-student-class" class="text-input" placeholder="Contoh: 2 Bestari" autocomplete="off" required>
-        </div>
-        <div class="input-group">
-          <label class="input-label" for="input-teacher-name">Nama Guru Matematik</label>
-          <input type="text" id="input-teacher-name" class="text-input" placeholder="Contoh: Cikgu Amirul" autocomplete="off" required>
-        </div>
-        <div class="input-group">
-          <label class="input-label" for="input-start-level">Pilih Aras Permulaan</label>
-          <select id="input-start-level" class="text-input">
-            <option value="0">🌿 Aras Asas — Taman Kuantum (10 Soalan)</option>
-            <option value="1">🌸 Aras Sederhana — Lembah Vektor (10 Soalan)</option>
-            <option value="2">🔮 Aras Tinggi — Menara Matriks (10 Soalan)</option>
-          </select>
-        </div>
-        <div class="header-actions" style="justify-content: flex-end; margin-top: 0.25rem;">
-          <button type="button" class="btn-pastel hidden" id="btn-cancel-profile" onclick="closeStudentModal()">Batal</button>
-          <button type="submit" class="btn-pastel is-mint">🚀 Mula Misi Sekarang</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal 2: Paparan Selesai & Muat Turun Laporan PDF -->
-  <div class="modal-backdrop hidden" id="pdf-ready-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
-    <div class="modal-card">
-      <p class="kicker-pill" style="width: fit-content; background: var(--pastel-mint-bg); color: var(--pastel-mint-dark); border-color: #9be0cf;">
-        🎉 REKOD KEPUTUSAN SEDIA UNTUK PDF
-      </p>
-      <h2 class="panel-title" id="pdf-modal-title">Laporan Keputusan Penuh Anda</h2>
-      <p class="mission-subtitle" id="pdf-modal-summary">
-        Klik butang <strong>"Simpan Sebagai PDF Sekarang"</strong> di bawah. Pada tetingkap yang muncul, pilih <strong>Save as PDF / Simpan sebagai PDF</strong> untuk menyimpan fail dan hantar kepada guru anda!
-      </p>
-      <div class="report-stats" id="pdf-modal-stats"></div>
-      <div class="header-actions" style="justify-content: flex-end; margin-top: 0.5rem;">
-        <button type="button" class="btn-pastel" onclick="closePdfModal()">
-          Tutup
-        </button>
-        <button type="button" class="btn-pastel is-yellow hidden" id="btn-modal-next-level" onclick="proceedToNextLevel()">
-          Aras Seterusnya →
-        </button>
-        <button type="button" class="btn-pastel is-mint" onclick="triggerBrowserPdfSave()">
-          🖨️ Simpan Sebagai PDF Sekarang
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Halaman Tersembunyi Yang Diformat Khas Untuk Eksport PDF Penuh -->
-  <section id="pdf-print-sheet" aria-hidden="true"></section>
-
-  <script>
-    // =========================================================================
-    // 1. SISTEM BUNYI SINTESIS (WEB AUDIO API — BERFUNGSI TANPA INTERNET)
-    // =========================================================================
-    const SoundFX = {
-      ctx: null,
-      muted: false,
-      ensureCtx: function () {
-        if (!this.ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) this.ctx = new AudioCtx();
-        }
-        if (this.ctx && this.ctx.state === "suspended") {
-          this.ctx.resume().catch(function () {});
-        }
-        return this.ctx;
-      },
-      playTone: function (freq, type, duration, delay, gainPeak) {
-        if (this.muted) return;
-        const ctx = this.ensureCtx();
-        if (!ctx) return;
-        const startTime = ctx.currentTime + (delay || 0);
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type || "sine";
-        osc.frequency.setValueAtTime(freq, startTime);
-        gain.gain.setValueAtTime(0.0001, startTime);
-        gain.gain.exponentialRampToValueAtTime(gainPeak || 0.14, startTime + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(startTime);
-        osc.stop(startTime + duration + 0.02);
-      },
-      click: function () {
-        this.playTone(760, "sine", 0.05, 0, 0.07);
-      },
-      hint: function () {
-        this.playTone(587.33, "triangle", 0.12, 0, 0.10);
-        this.playTone(783.99, "triangle", 0.16, 0.09, 0.10);
-      },
-      success: function () {
-        // Melodi kejayaan ceria (C5 - E5 - G5 - C6)
-        this.playTone(523.25, "triangle", 0.13, 0.00, 0.16);
-        this.playTone(659.25, "triangle", 0.13, 0.08, 0.16);
-        this.playTone(783.99, "triangle", 0.15, 0.16, 0.16);
-        this.playTone(1046.50, "sine", 0.32, 0.24, 0.20);
-      },
-      error: function () {
-        // Bunyi amaran lembut
-        this.playTone(240, "triangle", 0.14, 0.00, 0.11);
-        this.playTone(190, "triangle", 0.20, 0.12, 0.11);
-      },
-      levelComplete: function () {
-        const notes = [523.25, 659.25, 783.99, 1046.5, 880.0, 1046.5];
-        notes.forEach((f, idx) => {
-          this.playTone(f, "triangle", idx === notes.length - 1 ? 0.42 : 0.12, idx * 0.085, 0.18);
-        });
-      }
-    };
-
-    function toggleSoundMute() {
-      SoundFX.muted = !SoundFX.muted;
-      const btn = document.getElementById("btn-toggle-sound");
-      if (btn) {
-        btn.textContent = SoundFX.muted ? "🔇 Bunyi: SENYAP" : "🔊 Bunyi: AKTIF";
-      }
-      if (!SoundFX.muted) SoundFX.click();
-    }
-
-    // =========================================================================
-    // 2. BANK 30 SOALAN DENGAN VISUAL HALANGAN PADA SATAH CARTES
-    // =========================================================================
-    const LEVELS = [
-      {
-        id: `kuantum`,
-        name: `Taman Kuantum`,
-        label: `Aras Asas`,
-        gridMin: 0,
-        gridMax: 14,
-        showQuadrants: false,
-        questions: [
-          {
-            id: `A1`,
-            title: `Isyarat Mengufuk Stesen Kawalan`,
-            scenario: `Isyarat dihantar dari stesen A(2, 4) ke panel suis B(9, 4) pada aras mengufuk yang sama. Kira jarak mengufuk AB (dalam unit).`,
-            coords: [`A(2, 4)`, `B(9, 4)`],
-            points: [{ label: `A`, x: 2, y: 4, role: `start`, icon: `📡` }, { label: `B`, x: 9, y: 4, role: `target`, icon: `⚡` }],
-            obstacle: { type: `beam`, x1: 2, y1: 4, x2: 9, y2: 4, label: `SALURAN ISYARAT` },
-            hintVisual: { type: `horizontal`, x1: 2, y1: 4, x2: 9, y2: 4 },
-            hintText: `Kedua-dua titik mempunyai koordinat-y yang sama (y = 4). Kira |x₂ − x₁| = |9 − 2|.`,
-            answer: 7,
-            tolerance: 0.01,
-            inputNote: `Masukkan jawapan integer tepat (unit).`,
-            solutionSteps: [
-              `Koordinat-y adalah sama (<code>y = 4</code>), maka garis AB selari dengan paksi-x.`,
-              `Jarak AB = <code>|9 − 2| = 7 unit</code>.`
-            ]
-          },
-          {
-            id: `A2`,
-            title: `Terowong Kecemasan Segitiga (Pythagoras Asas)`,
-            scenario: `Robot penyelamat A(1, 2) menggunakan terowong condong terpendek ke B(4, 6) bagi mengelak zon runtuhan batu. Gunakan Teorem Pythagoras untuk mencari jarak AB.`,
-            coords: [`A(1, 2)`, `B(4, 6)`],
-            points: [{ label: `A`, x: 1, y: 2, role: `start`, icon: `🤖` }, { label: `B`, x: 4, y: 6, role: `target`, icon: `🚪` }],
-            obstacle: { type: `hazard-zone`, x1: 3.1, y1: 1.5, x2: 4.9, y2: 3.3, label: `Zon Runtuhan`, tunnel: { x1: 1, y1: 2, x2: 4, y2: 6 } },
-            hintVisual: { type: `triangle`, x1: 1, y1: 2, x2: 4, y2: 6, cx: 4, cy: 2 },
-            hintText: `Jarak mengufuk a = 4 − 1 = 3 unit, jarak mencancang b = 6 − 2 = 4 unit. Kira √(3² + 4²).`,
-            answer: 5,
-            tolerance: 0.01,
-            inputNote: `Masukkan jawapan integer tepat (unit).`,
-            solutionSteps: [
-              `Jarak mengufuk: <code>a = 4 − 1 = 3 unit</code>; jarak mencancang: <code>b = 6 − 2 = 4 unit</code>.`,
-              `Teorem Pythagoras: <code>AB = √(3² + 4²) = √(9 + 16) = √25 = 5 unit</code>.`
-            ]
-          },
-          {
-            id: `A3`,
-            title: `Sensor Pengesan Aras Mencancang`,
-            scenario: `Pintu laser memerlukan ketinggian tegak dari nod bawah P(6, 2) ke pengesan atas Q(6, 11). Tentukan jarak PQ.`,
-            coords: [`P(6, 2)`, `Q(6, 11)`],
-            points: [{ label: `P`, x: 6, y: 2, role: `start`, icon: `🔋` }, { label: `Q`, x: 6, y: 11, role: `target`, icon: `🚨` }],
-            obstacle: { type: `laser`, x1: 6, y1: 2, x2: 6, y2: 11, label: `PANCARAN LASER` },
-            hintVisual: { type: `vertical`, x1: 6, y1: 2, x2: 6, y2: 11 },
-            hintText: `Koordinat-x adalah sama (x = 6). Kira jarak mencancang |y₂ − y₁| = |11 − 2|.`,
-            answer: 9,
-            tolerance: 0.01,
-            inputNote: `Masukkan jawapan integer tepat (unit).`,
-            solutionSteps: [
-              `Koordinat-x adalah sama (<code>x = 6</code>), maka garis PQ selari dengan paksi-y.`,
-              `Jarak PQ = <code>|11 − 2| = 9 unit</code>.`
-            ]
-          },
-          {
-            id: `A4`,
-            title: `Kabel Kuasa dari Titik Asalan`,
-            scenario: `Kabel kuasa ditarik terus merentasi taman dari titik asalan O(0, 0) ke terminal utama N(6, 8). Kira panjang kabel ON.`,
-            coords: [`O(0, 0)`, `N(6, 8)`],
-            points: [{ label: `O`, x: 0, y: 0, role: `start`, icon: `⚡` }, { label: `N`, x: 6, y: 8, role: `target`, icon: `🔌` }],
-            obstacle: { type: `tunnel`, x1: 0, y1: 0, x2: 6, y2: 8, label: `KABEL UTAMA` },
-            hintVisual: { type: `triangle`, x1: 0, y1: 0, x2: 6, y2: 8, cx: 6, cy: 0 },
-            hintText: `Dari asalan (0, 0), tapak a = 6 unit dan tinggi b = 8 unit. Kira √(6² + 8²).`,
-            answer: 10,
-            tolerance: 0.01,
-            inputNote: `Masukkan jawapan integer tepat (unit).`,
-            solutionSteps: [
-              `Jarak mengufuk = <code>6 unit</code>, jarak mencancang = <code>8 unit</code>.`,
-              `<code>ON = √(6² + 8²) = √(36 + 64) = √100 = 10 unit</code>.`
-            ]
-          },
-          {
-            id: `A5`,
-            title: `Lintasan Dron Peninjau (Pythagoras Asas)`,
-            scenario: `Dron berlepas dari J(2, 1) menuju terus ke menara K(7, 13) melintasi zon kabus. Berapakah jarak penerbangan lurus JK?`,
-            coords: [`J(2, 1)`, `K(7, 13)`],
-            points: [{ label: `J`, x: 2, y: 1, role: `start`, icon: `🚁` }, { label: `K`, x: 7, y: 13, role: `target`, icon: `🗼` }],
-            obstacle: { type: `flight-path`, x1: 2, y1: 1, x2: 7, y2: 13, label: `LALUAN DRON` },
-            hintVisual: { type: `triangle`, x1: 2, y1: 1, x2: 7, y2: 13, cx: 7, cy: 1 },
-            hintText: `Cari beza x (7 − 2 = 5) dan beza y (13 − 1 = 12). Kira √(5² + 12²).`,
-            answer: 13,
-            tolerance: 0.01,
-            inputNote: `Masukkan jawapan integer tepat (unit).`,
-            solutionSteps: [
-              `Beza mengufuk: <code>7 − 2 = 5 unit</code>; beza mencancang: <code>13 − 1 = 12 unit</code>.`,
-              `<code>JK = √(5² + 12²) = √(25 + 144) = √169 = 13 unit</code>.`
-            ]
-          },
-          {
-            id: `A6`,
-            title: `Laluan Dua Peringkat L-Grid`,
-            scenario: `Dinding perisai menghalang laluan terus! Robot bergerak secara mengufuk dari M(1, 3) ke sudut C(8, 3), kemudian naik secara mencancang ke T(8, 10). Hitung jumlah jarak perjalanan robot.`,
-            coords: [`M(1, 3)`, `C(8, 3)`, `T(8, 10)`],
-            points: [{ label: `M`, x: 1, y: 3, role: `start`, icon: `🤖` }, { label: `C`, x: 8, y: 3, role: `helper`, icon: `🔄` }, { label: `T`, x: 8, y: 10, role: `target`, icon: `🏁` }],
-            obstacle: { type: `hazard-zone`, x1: 2.2, y1: 5.0, x2: 6.2, y2: 9.2, label: `Dinding Perisai`, lPath: [{ x: 1, y: 3 }, { x: 8, y: 3 }, { x: 8, y: 10 }] },
-            hintVisual: { type: `triangle`, x1: 1, y1: 3, x2: 8, y2: 10, cx: 8, cy: 3 },
-            hintText: `Jumlahkan jarak mengufuk MC (8 − 1) dan jarak mencancang CT (10 − 3).`,
-            answer: 14,
-            tolerance: 0.01,
-            inputNote: `Masukkan jumlah jarak dalam unit (integer).`,
-            solutionSteps: [
-              `Jarak mengufuk MC = <code>8 − 1 = 7 unit</code>.`,
-              `Jarak mencancang CT = <code>10 − 3 = 7 unit</code>.`,
-              `Jumlah jarak = <code>7 + 7 = 14 unit</code>.`
-            ]
-          },
-          {
-            id: `A7`,
-            title: `Pancaran Laser Menurun (Pythagoras Asas)`,
-            scenario: `Laser dipancarkan dari atas D(3, 10) ke pengesan bawah E(11, 4). Kira jarak condong DE.`,
-            coords: [`D(3, 10)`, `E(11, 4)`],
-            points: [{ label: `D`, x: 3, y: 10, role: `start`, icon: `🔫` }, { label: `E`, x: 11, y: 4, role: `target`, icon: `🎯` }],
-            obstacle: { type: `laser`, x1: 3, y1: 10, x2: 11, y2: 4, label: `PANCARAN LASER` },
-            hintVisual: { type: `triangle`, x1: 3, y1: 10, x2: 11, y2: 4, cx: 11, cy: 10 },
-            hintText: `Jarak mengufuk = 11 − 3 = 8 unit, jarak mencancang = 10 − 4 = 6 unit. Kira √(8² + 6²).`,
-            answer: 10,
-            tolerance: 0.01,
-            inputNote: `Masukkan jawapan integer tepat (unit).`,
-            solutionSteps: [
-              `Jarak mengufuk = <code>11 − 3 = 8 unit</code>; jarak mencancang = <code>|4 − 10| = 6 unit</code>.`,
-              `<code>DE = √(8² + 6²) = √(64 + 36) = √100 = 10 unit</code>.`
-            ]
-          },
-          {
-            id: `A8`,
-            title: `Menjejak Koordinat-x Pada Garis Mengufuk`,
-            scenario: `Titik R(3, 7) dan titik tersembunyi S(x, 7) berada pada aras mengufuk yang sama dengan jarak RS = 8 unit (x > 3). Cari nilai koordinat-x bagi S.`,
-            coords: [`R(3, 7)`, `S(x, 7)`, `Jarak RS = 8`],
-            points: [{ label: `R`, x: 3, y: 7, role: `start`, icon: `📡` }],
-            solvedPoints: [{ label: `S`, x: 11, y: 7, role: `target`, icon: `🔓` }],
-            obstacle: { type: `mystery-zone`, x1: 4, y1: 7, x2: 13, y2: 7, label: `SASARAN S(x, 7)` },
-            hintVisual: { type: `horizontal`, x1: 3, y1: 7, x2: 11, y2: 7 },
-            hintText: `Oleh sebab y sama (y = 7) dan x > 3, tambahkan 8 unit ke kanan dari x = 3: x = 3 + 8.`,
-            answer: 11,
-            tolerance: 0.01,
-            inputNote: `Masukkan nilai koordinat-x (integer).`,
-            solutionSteps: [
-              `Garis RS mengufuk pada <code>y = 7</code>.`,
-              `<code>x − 3 = 8</code> → <code>x = 3 + 8 = 11</code>.`
-            ]
-          },
-          {
-            id: `A9`,
-            title: `Jambatan Tenaga Segitiga Kecil`,
-            scenario: `Jambatan tenaga dibina merentasi sungai menghubungkan P(5, 3) ke Q(8, 7). Hitung panjang jambatan PQ menggunakan Teorem Pythagoras.`,
-            coords: [`P(5, 3)`, `Q(8, 7)`],
-            points: [{ label: `P`, x: 5, y: 3, role: `start`, icon: `🌉` }, { label: `Q`, x: 8, y: 7, role: `target`, icon: `🔋` }],
-            obstacle: { type: `tunnel`, x1: 5, y1: 3, x2: 8, y2: 7, label: `JAMBATAN TENAGA` },
-            hintVisual: { type: `triangle`, x1: 5, y1: 3, x2: 8, y2: 7, cx: 8, cy: 3 },
-            hintText: `Beza x = 8 − 5 = 3 dan beza y = 7 − 3 = 4. Kira √(3² + 4²).`,
-            answer: 5,
-            tolerance: 0.01,
-            inputNote: `Masukkan jawapan integer tepat (unit).`,
-            solutionSteps: [
-              `Beza x = <code>8 − 5 = 3 unit</code>; beza y = <code>7 − 3 = 4 unit</code>.`,
-              `<code>PQ = √(3² + 4²) = √25 = 5 unit</code>.`
-            ]
-          },
-          {
-            id: `A10`,
-            title: `Kunci Akhir Taman Kuantum`,
-            scenario: `Isyarat akhir dipancarkan dari titik asalan O(0, 0) ke menara utama W(9, 12). Tentukan jarak OW.`,
-            coords: [`O(0, 0)`, `W(9, 12)`],
-            points: [{ label: `O`, x: 0, y: 0, role: `start`, icon: `🛸` }, { label: `W`, x: 9, y: 12, role: `target`, icon: `🏰` }],
-            obstacle: { type: `beam`, x1: 0, y1: 0, x2: 9, y2: 12, label: `ISYARAT MENARA` },
-            hintVisual: { type: `triangle`, x1: 0, y1: 0, x2: 9, y2: 12, cx: 9, cy: 0 },
-            hintText: `Kira √(9² + 12²) = √(81 + 144) = √225.`,
-            answer: 15,
-            tolerance: 0.01,
-            inputNote: `Masukkan jawapan integer tepat (unit).`,
-            solutionSteps: [
-              `Jarak mengufuk = <code>9 unit</code>; jarak mencancang = <code>12 unit</code>.`,
-              `<code>OW = √(9² + 12²) = √(81 + 144) = √225 = 15 unit</code>.`
-            ]
-          }
-        ]
-      },
-      {
-        id: `vektor`,
-        name: `Lembah Vektor`,
-        label: `Aras Sederhana`,
-        gridMin: 0,
-        gridMax: 12,
-        showQuadrants: false,
-        questions: [
-          {
-            id: `S1`,
-            title: `Lintasan Laser Cermin Vektor`,
-            scenario: `Kira panjang lintasan laser antara cermin P(2, 3) dengan penerima Q(7, 6). Bundarkan jawapan kepada 2 tempat perpuluhan.`,
-            coords: [`P(2, 3)`, `Q(7, 6)`],
-            points: [{ label: `P`, x: 2, y: 3, role: `start`, icon: `🪞` }, { label: `Q`, x: 7, y: 6, role: `target`, icon: `🎯` }],
-            obstacle: { type: `laser`, x1: 2, y1: 3, x2: 7, y2: 6, label: `PANCARAN CERMIN` },
-            hintVisual: { type: `triangle`, x1: 2, y1: 3, x2: 7, y2: 6, cx: 7, cy: 3 },
-            hintText: `d = √[(7 − 2)² + (6 − 3)²] = √(5² + 3²) = √34. Bundarkan kepada 2 tempat perpuluhan.`,
-            answer: 5.83,
-            tolerance: 0.02,
-            inputNote: `Bundarkan kepada 2 tempat perpuluhan (cth: 5.83).`,
-            solutionSteps: [
-              `<code>PQ = √[(7 − 2)² + (6 − 3)²] = √(25 + 9) = √34</code>.`,
-              `<code>PQ ≈ 5.83 unit</code>.`
-            ]
-          },
-          {
-            id: `S2`,
-            title: `Laluan Kapsul Kecemasan`,
-            scenario: `Kapsul bergerak terus dari stesen A(3, 8) ke pintu keluar B(8, 6). Hitung jarak AB (2 tempat perpuluhan).`,
-            coords: [`A(3, 8)`, `B(8, 6)`],
-            points: [{ label: `A`, x: 3, y: 8, role: `start`, icon: `🛸` }, { label: `B`, x: 8, y: 6, role: `target`, icon: `🚪` }],
-            obstacle: { type: `flight-path`, x1: 3, y1: 8, x2: 8, y2: 6, label: `KAPSUL KECEMASAN` },
-            hintVisual: { type: `triangle`, x1: 3, y1: 8, x2: 8, y2: 6, cx: 8, cy: 8 },
-            hintText: `Beza x = 8 − 3 = 5, beza y = 6 − 8 = −2. Hitung √[5² + (−2)²] = √29.`,
-            answer: 5.39,
-            tolerance: 0.02,
-            inputNote: `Bundarkan kepada 2 tempat perpuluhan.`,
-            solutionSteps: [
-              `<code>AB = √[(8 − 3)² + (6 − 8)²] = √[5² + (−2)²] = √29</code>.`,
-              `<code>AB ≈ 5.39 unit</code>.`
-            ]
-          },
-          {
-            id: `S3`,
-            title: `Jarak Antara Dua Nod Tenaga`,
-            scenario: `Radar mengesan dua nod pada kedudukan R(1, 9) dan S(7, 3). Kira jarak RS (2 tempat perpuluhan).`,
-            coords: [`R(1, 9)`, `S(7, 3)`],
-            points: [{ label: `R`, x: 1, y: 9, role: `start`, icon: `⚛️` }, { label: `S`, x: 7, y: 3, role: `target`, icon: `⚛️` }],
-            obstacle: { type: `beam`, x1: 1, y1: 9, x2: 7, y2: 3, label: `MEDAN NOD` },
-            hintVisual: { type: `triangle`, x1: 1, y1: 9, x2: 7, y2: 3, cx: 7, cy: 9 },
-            hintText: `Hitung √[(7 − 1)² + (3 − 9)²] = √(36 + 36) = √72.`,
-            answer: 8.49,
-            tolerance: 0.02,
-            inputNote: `Bundarkan kepada 2 tempat perpuluhan.`,
-            solutionSteps: [
-              `<code>RS = √[6² + (−6)²] = √72</code>.`,
-              `<code>RS ≈ 8.49 unit</code>.`
-            ]
-          },
-          {
-            id: `S4`,
-            title: `Penjimatan Laluan Robot Penyelamat`,
-            scenario: `Robot boleh bergerak melalui sudut C(10, 2) dari T(2, 2) ke U(10, 8), atau bergerak terus secara condong dari T ke U selepas halangan dibuka. Berapakah penjimatan jarak apabila bergerak terus TU berbanding melalui C?`,
-            coords: [`T(2, 2)`, `C(10, 2)`, `U(10, 8)`],
-            points: [{ label: `T`, x: 2, y: 2, role: `start`, icon: `🤖` }, { label: `C`, x: 10, y: 2, role: `helper`, icon: `🚩` }, { label: `U`, x: 10, y: 8, role: `target`, icon: `🏁` }],
-            obstacle: { type: `hazard-zone`, x1: 6.2, y1: 2.8, x2: 9.2, y2: 5.2, label: `Zon Halangan`, lPath: [{ x: 2, y: 2 }, { x: 10, y: 2 }, { x: 10, y: 8 }], tunnel: { x1: 2, y1: 2, x2: 10, y2: 8 } },
-            hintVisual: { type: `triangle`, x1: 2, y1: 2, x2: 10, y2: 8, cx: 10, cy: 2 },
-            hintText: `Jarak melalui C = (10 − 2) + (8 − 2) = 14. Jarak terus TU = √(8² + 6²) = 10. Cari beza 14 − 10.`,
-            answer: 4,
-            tolerance: 0.01,
-            inputNote: `Masukkan beza jarak dalam unit (integer).`,
-            solutionSteps: [
-              `Melalui C: <code>8 + 6 = 14 unit</code>. Terus TU: <code>√(8² + 6²) = 10 unit</code>.`,
-              `Penjimatan jarak = <code>14 − 10 = 4 unit</code>.`
-            ]
-          },
-          {
-            id: `S5`,
-            title: `Pancaran Tenaga Teras Vektor`,
-            scenario: `Kira jarak antara teras tenaga X(1, 2) dengan penerima Y(9, 7) (2 tempat perpuluhan).`,
-            coords: [`X(1, 2)`, `Y(9, 7)`],
-            points: [{ label: `X`, x: 1, y: 2, role: `start`, icon: `🔮` }, { label: `Y`, x: 9, y: 7, role: `target`, icon: `📡` }],
-            obstacle: { type: `beam`, x1: 1, y1: 2, x2: 9, y2: 7, label: `PANCARAN VEKTOR` },
-            hintVisual: { type: `triangle`, x1: 1, y1: 2, x2: 9, y2: 7, cx: 9, cy: 2 },
-            hintText: `Hitung √[(9 − 1)² + (7 − 2)²] = √(64 + 25) = √89.`,
-            answer: 9.43,
-            tolerance: 0.02,
-            inputNote: `Bundarkan kepada 2 tempat perpuluhan.`,
-            solutionSteps: [
-              `<code>XY = √(8² + 5²) = √89</code>.`,
-              `<code>XY ≈ 9.43 unit</code>.`
-            ]
-          },
-          {
-            id: `S6`,
-            title: `Penerbangan Dron dari Titik Asalan`,
-            scenario: `Dron berlepas dari asalan O(0, 0) ke stesen tinjau G(4, 9). Kira jarak penerbangan OG (2 tempat perpuluhan).`,
-            coords: [`O(0, 0)`, `G(4, 9)`],
-            points: [{ label: `O`, x: 0, y: 0, role: `start`, icon: `🚁` }, { label: `G`, x: 4, y: 9, role: `target`, icon: `🛰️` }],
-            obstacle: { type: `flight-path`, x1: 0, y1: 0, x2: 4, y2: 9, label: `TRAJEKTORI DRON` },
-            hintVisual: { type: `triangle`, x1: 0, y1: 0, x2: 4, y2: 9, cx: 4, cy: 0 },
-            hintText: `Hitung √(4² + 9²) = √(16 + 81) = √97.`,
-            answer: 9.85,
-            tolerance: 0.02,
-            inputNote: `Bundarkan kepada 2 tempat perpuluhan.`,
-            solutionSteps: [
-              `<code>OG = √(4² + 9²) = √97</code>.`,
-              `<code>OG ≈ 9.85 unit</code>.`
-            ]
-          },
-          {
-            id: `S7`,
-            title: `Menjejak Koordinat-y Tidak Diketahui`,
-            scenario: `Jarak antara nod H(2, 3) dengan sasaran K(6, y) di garisan x = 6 ialah 5 unit (y > 3). Cari nilai koordinat-y bagi titik K.`,
-            coords: [`H(2, 3)`, `K(6, y)`, `Jarak HK = 5`],
-            points: [{ label: `H`, x: 2, y: 3, role: `start`, icon: `📡` }],
-            solvedPoints: [{ label: `K`, x: 6, y: 6, role: `target`, icon: `🔓` }],
-            obstacle: { type: `mystery-zone`, x1: 6, y1: 3.5, x2: 6, y2: 11, label: `SASARAN K(6, y)` },
-            hintVisual: { type: `locus-y`, fixedX: 2, fixedY: 3, targetX: 6 },
-            hintText: `5² = (6 − 2)² + (y − 3)² → 25 = 16 + (y − 3)² → (y − 3)² = 9. Oleh sebab y > 3, y − 3 = 3.`,
-            answer: 6,
-            tolerance: 0.01,
-            inputNote: `Masukkan nilai koordinat-y (integer).`,
-            solutionSteps: [
-              `<code>25 = 4² + (y − 3)²</code> → <code>(y − 3)² = 9</code>.`,
-              `<code>y − 3 = 3</code> → <code>y = 6</code>.`
-            ]
-          },
-          {
-            id: `S8`,
-            title: `Laluan Segitiga Penderia`,
-            scenario: `Kira jarak antara penderia L(2, 11) dan M(10, 5) pada grid keselamatan.`,
-            coords: [`L(2, 11)`, `M(10, 5)`],
-            points: [{ label: `L`, x: 2, y: 11, role: `start`, icon: `🛰️` }, { label: `M`, x: 10, y: 5, role: `target`, icon: `📡` }],
-            obstacle: { type: `laser`, x1: 2, y1: 11, x2: 10, y2: 5, label: `GARIS PENDERIA` },
-            hintVisual: { type: `triangle`, x1: 2, y1: 11, x2: 10, y2: 5, cx: 10, cy: 11 },
-            hintText: `Beza x = 10 − 2 = 8, beza y = 5 − 11 = −6. Kira √[8² + (−6)²].`,
-            answer: 10,
-            tolerance: 0.01,
-            inputNote: `Masukkan jawapan integer tepat (unit).`,
-            solutionSteps: [
-              `<code>LM = √[(10 − 2)² + (5 − 11)²] = √(64 + 36) = √100 = 10 unit</code>.`
-            ]
-          },
-          {
-            id: `S9`,
-            title: `Kabel Pemancar Condong`,
-            scenario: `Tentukan panjang kabel dari terminal N(4, 1) ke menara W(11, 5) (2 tempat perpuluhan).`,
-            coords: [`N(4, 1)`, `W(11, 5)`],
-            points: [{ label: `N`, x: 4, y: 1, role: `start`, icon: `🔌` }, { label: `W`, x: 11, y: 5, role: `target`, icon: `🗼` }],
-            obstacle: { type: `tunnel`, x1: 4, y1: 1, x2: 11, y2: 5, label: `KABEL PEMANCAR` },
-            hintVisual: { type: `triangle`, x1: 4, y1: 1, x2: 11, y2: 5, cx: 11, cy: 1 },
-            hintText: `Hitung √[(11 − 4)² + (5 − 1)²] = √(7² + 4²) = √65.`,
-            answer: 8.06,
-            tolerance: 0.02,
-            inputNote: `Bundarkan kepada 2 tempat perpuluhan.`,
-            solutionSteps: [
-              `<code>NW = √(7² + 4²) = √65 ≈ 8.06 unit</code>.`
-            ]
-          },
-          {
-            id: `S10`,
-            title: `Kunci Akhir Lembah Vektor`,
-            scenario: `Dua isyarat dipancarkan dari S(5, 5) ke A(1, 2) dan B(10, 5). Hitung jumlah kedua-dua jarak (SA + SB).`,
-            coords: [`S(5, 5)`, `A(1, 2)`, `B(10, 5)`],
-            points: [{ label: `S`, x: 5, y: 5, role: `start`, icon: `🛰️` }, { label: `A`, x: 1, y: 2, role: `helper`, icon: `📡` }, { label: `B`, x: 10, y: 5, role: `target`, icon: `📡` }],
-            obstacle: { type: `dual-beam`, origin: { x: 5, y: 5 }, p1: { x: 1, y: 2 }, p2: { x: 10, y: 5 }, label: `DWI-ISYARAT` },
-            hintVisual: { type: `triangle`, x1: 1, y1: 2, x2: 5, y2: 5, cx: 5, cy: 2 },
-            hintText: `Kira SA = √[(1 − 5)² + (2 − 5)²] = 5 unit, dan SB (mengufuk pada y = 5) = 10 − 5 = 5 unit. Jumlahkan SA + SB.`,
-            answer: 10,
-            tolerance: 0.01,
-            inputNote: `Masukkan jumlah jarak (integer).`,
-            solutionSteps: [
-              `<code>SA = √[(−4)² + (−3)²] = 5 unit</code>.`,
-              `<code>SB = |10 − 5| = 5 unit</code>.`,
-              `Jumlah jarak = <code>5 + 5 = 10 unit</code>.`
-            ]
-          }
-        ]
-      },
-      {
-        id: `matriks`,
-        name: `Menara Matriks`,
-        label: `Aras Tinggi`,
-        gridMin: -8,
-        gridMax: 8,
-        showQuadrants: true,
-        questions: [
-          {
-            id: `T1`,
-            title: `Isyarat Rentas Sukuan II ke Sukuan I`,
-            scenario: `Isyarat dipancarkan merentasi sempadan paksi-y dari P(−2, 6) di Sukuan II ke stesen Q(4, 1) di Sukuan I. Kira jarak PQ (2 tempat perpuluhan).`,
-            coords: [`P(−2, 6)`, `Q(4, 1)`],
-            points: [{ label: `P`, x: -2, y: 6, role: `start`, icon: `🛰️` }, { label: `Q`, x: 4, y: 1, role: `target`, icon: `📡` }],
-            obstacle: { type: `beam`, x1: -2, y1: 6, x2: 4, y2: 1, label: `RENTAS SUKUAN` },
-            hintVisual: { type: `triangle`, x1: -2, y1: 6, x2: 4, y2: 1, cx: 4, cy: 6 },
-            hintText: `Beza x = 4 − (−2) = 6; beza y = 1 − 6 = −5. Kira √[6² + (−5)²] = √61.`,
-            answer: 7.81,
-            tolerance: 0.02,
-            inputNote: `Bundarkan kepada 2 tempat perpuluhan.`,
-            solutionSteps: [
-              `<code>PQ = √[(4 − (−2))² + (1 − 6)²] = √[6² + (−5)²] = √61</code>.`,
-              `<code>PQ ≈ 7.81 unit</code>.`
-            ]
-          },
-          {
-            id: `T2`,
-            title: `Terowong Sukuan III ke Sukuan I`,
-            scenario: `Terowong matriks bawah tanah menghubungkan A(−4, −3) pada Sukuan III ke pintu keluar B(8, 2) pada Sukuan I. Kira panjang terowong AB.`,
-            coords: [`A(−4, −3)`, `B(8, 2)`],
-            points: [{ label: `A`, x: -4, y: -3, role: `start`, icon: `🚇` }, { label: `B`, x: 8, y: 2, role: `target`, icon: `🚪` }],
-            obstacle: { type: `tunnel`, x1: -4, y1: -3, x2: 8, y2: 2, label: `TEROWONG MATRIKS` },
-            hintVisual: { type: `triangle`, x1: -4, y1: -3, x2: 8, y2: 2, cx: 8, cy: -3 },
-            hintText: `Beza x = 8 − (−4) = 12; beza y = 2 − (−3) = 5. Kira √(12² + 5²).`,
-            answer: 13,
-            tolerance: 0.01,
-            inputNote: `Masukkan jawapan integer tepat (unit).`,
-            solutionSteps: [
-              `<code>AB = √[(8 − (−4))² + (2 − (−3))²] = √(12² + 5²) = √169 = 13 unit</code>.`
-            ]
-          },
-          {
-            id: `T3`,
-            title: `Menjejak Koordinat-x Tersembunyi`,
-            scenario: `Jarak antara kunci magnetik A(2, −3) dengan sasaran B(x, 5) ialah 10 unit. Titik B terletak di Sukuan I (x > 0). Cari nilai koordinat-x tersebut.`,
-            coords: [`A(2, −3)`, `B(x, 5)`, `Jarak AB = 10`],
-            points: [{ label: `A`, x: 2, y: -3, role: `start`, icon: `🧲` }],
-            solvedPoints: [{ label: `B`, x: 8, y: 5, role: `target`, icon: `🔓` }],
-            obstacle: { type: `mystery-zone`, x1: 0.5, y1: 5, x2: 8, y2: 5, label: `SASARAN B(x, 5)` },
-            hintVisual: { type: `locus-x`, fixedX: 2, fixedY: -3, targetY: 5 },
-            hintText: `10² = (x − 2)² + [5 − (−3)]² → 100 = (x − 2)² + 64 → (x − 2)² = 36. Pilih nilai x positif (Sukuan I).`,
-            answer: 8,
-            tolerance: 0.01,
-            inputNote: `Masukkan nilai koordinat-x (integer).`,
-            solutionSteps: [
-              `<code>100 = (x − 2)² + 8²</code> → <code>(x − 2)² = 36</code>.`,
-              `<code>x − 2 = ±6</code> → <code>x = 8</code> atau <code>x = −4</code>. Di Sukuan I, <code>x = 8</code>.`
-            ]
-          },
-          {
-            id: `T4`,
-            title: `Menjejak Koordinat-y Negatif (Sukuan IV)`,
-            scenario: `Penderia laser di K(−2, 1) berjarak tepat 10 unit dari nod keselamatan L(4, y) di Sukuan IV (y < 0). Masukkan nilai koordinat-y (termasuk tanda negatif).`,
-            coords: [`K(−2, 1)`, `L(4, y)`, `Jarak KL = 10`],
-            points: [{ label: `K`, x: -2, y: 1, role: `start`, icon: `🚨` }],
-            solvedPoints: [{ label: `L`, x: 4, y: -7, role: `target`, icon: `🔓` }],
-            obstacle: { type: `mystery-zone`, x1: 4, y1: -0.5, x2: 4, y2: -7.5, label: `NOD L(4, y)` },
-            hintVisual: { type: `locus-y`, fixedX: -2, fixedY: 1, targetX: 4 },
-            hintText: `10² = [4 − (−2)]² + (y − 1)² → 100 = 36 + (y − 1)² → (y − 1)² = 64. Pilih nilai y negatif.`,
-            answer: -7,
-            tolerance: 0.01,
-            inputNote: `Masukkan nilai integer negatif (gunakan butang −).`,
-            solutionSteps: [
-              `<code>100 = 6² + (y − 1)²</code> → <code>(y − 1)² = 64</code>.`,
-              `<code>y − 1 = ±8</code> → <code>y = 9</code> atau <code>y = −7</code>. Di Sukuan IV, <code>y = −7</code>.`
-            ]
-          },
-          {
-            id: `T5`,
-            title: `Jarak Mengufuk Rentas Paksi-y`,
-            scenario: `Dua pengawal keselamatan berada pada kedudukan M(−7, −4) di Sukuan III dan N(6, −4) di Sukuan IV. Kira jarak mengufuk MN.`,
-            coords: [`M(−7, −4)`, `N(6, −4)`],
-            points: [{ label: `M`, x: -7, y: -4, role: `start`, icon: `🛡️` }, { label: `N`, x: 6, y: -4, role: `target`, icon: `🛡️` }],
-            obstacle: { type: `beam`, x1: -7, y1: -4, x2: 6, y2: -4, label: `PERISAI MENGAWAL` },
-            hintVisual: { type: `horizontal`, x1: -7, y1: -4, x2: 6, y2: -4 },
-            hintText: `Koordinat-y adalah sama (y = −4). Kira |6 − (−7)| = 6 + 7.`,
-            answer: 13,
-            tolerance: 0.01,
-            inputNote: `Masukkan jawapan integer tepat (unit).`,
-            solutionSteps: [
-              `Jarak MN = <code>|6 − (−7)| = 6 + 7 = 13 unit</code>.`
-            ]
-          },
-          {
-            id: `T6`,
-            title: `Isyarat Sukuan II ke Sukuan IV`,
-            scenario: `Pancaran laser bergerak dari E(−5, 4) ke F(3, −2). Tentukan panjang pancaran EF.`,
-            coords: [`E(−5, 4)`, `F(3, −2)`],
-            points: [{ label: `E`, x: -5, y: 4, role: `start`, icon: `🔫` }, { label: `F`, x: 3, y: -2, role: `target`, icon: `🎯` }],
-            obstacle: { type: `laser`, x1: -5, y1: 4, x2: 3, y2: -2, label: `LASER SILANG` },
-            hintVisual: { type: `triangle`, x1: -5, y1: 4, x2: 3, y2: -2, cx: 3, cy: 4 },
-            hintText: `Beza x = 3 − (−5) = 8; beza y = −2 − 4 = −6. Kira √[8² + (−6)²].`,
-            answer: 10,
-            tolerance: 0.01,
-            inputNote: `Masukkan jawapan integer tepat (unit).`,
-            solutionSteps: [
-              `<code>EF = √[(3 − (−5))² + (−2 − 4)²] = √(8² + (−6)²) = √100 = 10 unit</code>.`
-            ]
-          },
-          {
-            id: `T7`,
-            title: `Menjejak Koordinat-x Negatif (Sukuan II)`,
-            scenario: `Jarak antara titik P(x, 4) di Sukuan II (x < 0) dengan titik Q(1, −4) ialah 10 unit. Cari nilai koordinat-x bagi P.`,
-            coords: [`P(x, 4)`, `Q(1, −4)`, `Jarak PQ = 10`],
-            points: [{ label: `Q`, x: 1, y: -4, role: `start`, icon: `📡` }],
-            solvedPoints: [{ label: `P`, x: -5, y: 4, role: `target`, icon: `🔓` }],
-            obstacle: { type: `mystery-zone`, x1: -0.5, y1: 4, x2: -7.5, y2: 4, label: `SASARAN P(x, 4)` },
-            hintVisual: { type: `locus-x`, fixedX: 1, fixedY: -4, targetY: 4 },
-            hintText: `10² = (1 − x)² + (−4 − 4)² → 100 = (1 − x)² + 64 → (1 − x)² = 36. Pilih nilai x negatif.`,
-            answer: -5,
-            tolerance: 0.01,
-            inputNote: `Masukkan nilai integer negatif (gunakan butang −).`,
-            solutionSteps: [
-              `<code>100 = (1 − x)² + (−8)²</code> → <code>(1 − x)² = 36</code>.`,
-              `<code>1 − x = ±6</code> → <code>x = −5</code> atau <code>x = 7</code>. Di Sukuan II, <code>x = −5</code>.`
-            ]
-          },
-          {
-            id: `T8`,
-            title: `Jarak Mencancang Rentas Paksi-x`,
-            scenario: `Kabel tegak dipasang dari R(−3, −6) di Sukuan III ke S(−3, 7) di Sukuan II. Kira panjang kabel RS.`,
-            coords: [`R(−3, −6)`, `S(−3, 7)`],
-            points: [{ label: `R`, x: -3, y: -6, role: `start`, icon: `🔌` }, { label: `S`, x: -3, y: 7, role: `target`, icon: `🔋` }],
-            obstacle: { type: `tunnel`, x1: -3, y1: -6, x2: -3, y2: 7, label: `KABEL TEGAK` },
-            hintVisual: { type: `vertical`, x1: -3, y1: -6, x2: -3, y2: 7 },
-            hintText: `Koordinat-x adalah sama (x = −3). Kira |7 − (−6)| = 7 + 6.`,
-            answer: 13,
-            tolerance: 0.01,
-            inputNote: `Masukkan jawapan integer tepat (unit).`,
-            solutionSteps: [
-              `Jarak RS = <code>|7 − (−6)| = 7 + 6 = 13 unit</code>.`
-            ]
-          },
-          {
-            id: `T9`,
-            title: `Lintasan Pepenjuru Sukuan III ke Sukuan IV`,
-            scenario: `Kira jarak antara stesen bawah tanah U(−6, −2) dan V(2, −7) (bundarkan kepada 2 tempat perpuluhan).`,
-            coords: [`U(−6, −2)`, `V(2, −7)`],
-            points: [{ label: `U`, x: -6, y: -2, role: `start`, icon: `🚇` }, { label: `V`, x: 2, y: -7, role: `target`, icon: `🛰️` }],
-            obstacle: { type: `flight-path`, x1: -6, y1: -2, x2: 2, y2: -7, label: `LALUAN PEPENJURU` },
-            hintVisual: { type: `triangle`, x1: -6, y1: -2, x2: 2, y2: -7, cx: 2, cy: -2 },
-            hintText: `Beza x = 2 − (−6) = 8; beza y = −7 − (−2) = −5. Kira √[8² + (−5)²] = √89.`,
-            answer: 9.43,
-            tolerance: 0.02,
-            inputNote: `Bundarkan kepada 2 tempat perpuluhan.`,
-            solutionSteps: [
-              `<code>UV = √[(2 − (−6))² + (−7 − (−2))²] = √(8² + (−5)²) = √89 ≈ 9.43 unit</code>.`
-            ]
-          },
-          {
-            id: `T10`,
-            title: `Misi Akhir: Kapsul Penyelamat Terdekat`,
-            scenario: `Pintu Utama terletak di asalan O(0, 0). Dua kapsul penyelamat dikesan di P(−6, 8) dan Q(3, −8). Kira jarak dari O ke kapsul yang lebih dekat (2 tempat perpuluhan).`,
-            coords: [`O(0, 0)`, `P(−6, 8)`, `Q(3, −8)`],
-            points: [{ label: `O`, x: 0, y: 0, role: `start`, icon: `🏠` }, { label: `P`, x: -6, y: 8, role: `helper`, icon: `🛸` }, { label: `Q`, x: 3, y: -8, role: `target`, icon: `🛸` }],
-            obstacle: { type: `dual-beam`, origin: { x: 0, y: 0 }, p1: { x: -6, y: 8 }, p2: { x: 3, y: -8 }, label: `IMBASAN KAPSUL` },
-            hintVisual: { type: `dual-origin`, p1: { x: -6, y: 8 }, p2: { x: 3, y: -8 } },
-            hintText: `Kira OP = √[(−6)² + 8²] = 10 unit dan OQ = √[3² + (−8)²] = √73 ≈ 8.54 unit. Pilih jarak yang lebih dekat.`,
-            answer: 8.54,
-            tolerance: 0.02,
-            inputNote: `Bundarkan jarak terdekat kepada 2 tempat perpuluhan.`,
-            solutionSteps: [
-              `<code>OP = √(36 + 64) = 10 unit</code>; <code>OQ = √(9 + 64) = √73 ≈ 8.54 unit</code>.`,
-              `Kapsul Q lebih dekat dengan jarak <code>8.54 unit</code>.`
-            ]
-          }
-        ]
-      }
-    ];
-
-    // =========================================================================
-    // 3. PENGURUSAN KEADAAN & AUTO-SIMPAN TEMPATAN (LOCALSTORAGE)
-    // =========================================================================
-    const STORAGE_KEY = "pastel_grid_escape_state_v1";
-
-    const appState = {
-      studentName: ``,
-      studentClass: ``,
-      teacherName: ``,
-      currentLevel: 0,
-      currentQ: 0,
-      solved: {},
-      hintsUsed: {},
-      attempts: {},
-      studentAnswers: {},
-      score: 0,
-      elapsedSeconds: 0,
-      hintVisible: false,
-      formulaVisible: false,
-      cursorCoord: null
-    };
-
-    let timerInterval = null;
-
-    function autoSaveState() {
-      try {
-        const dataToSave = {
-          studentName: appState.studentName,
-          studentClass: appState.studentClass,
-          teacherName: appState.teacherName,
-          currentLevel: appState.currentLevel,
-          currentQ: appState.currentQ,
-          solved: appState.solved,
-          hintsUsed: appState.hintsUsed,
-          attempts: appState.attempts,
-          studentAnswers: appState.studentAnswers,
-          score: appState.score,
-          elapsedSeconds: appState.elapsedSeconds
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
-      } catch (e) {}
-    }
-
-    function loadSavedState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return false;
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.studentName) {
-          Object.assign(appState, parsed);
-          return true;
-        }
-      } catch (e) {}
-      return false;
-    }
-
-    function getQuestionKey(levelIdx, qIdx) {
-      return `${levelIdx}-${qIdx}`;
-    }
-
-    function getCurrentLevel() {
-      return LEVELS[appState.currentLevel];
-    }
-
-    function getCurrentQuestion() {
-      return LEVELS[appState.currentLevel].questions[appState.currentQ];
-    }
-
-    function formatTime(totalSec) {
-      const mins = Math.floor(totalSec / 60);
-      const secs = totalSec % 60;
-      return `${String(mins).padStart(2, `0`)}:${String(secs).padStart(2, `0`)}`;
-    }
-
-    function startTimer() {
-      if (timerInterval) clearInterval(timerInterval);
-      timerInterval = setInterval(function () {
-        if (!appState.studentName) return;
-        appState.elapsedSeconds += 1;
-        const timerEl = document.getElementById(`hud-timer`);
-        if (timerEl) timerEl.textContent = formatTime(appState.elapsedSeconds);
-        if (appState.elapsedSeconds % 5 === 0) autoSaveState();
-      }, 1000);
-    }
-
-    function getTotalSolvedCount() {
-      let count = 0;
-      LEVELS.forEach(function (lvl, lIdx) {
-        lvl.questions.forEach(function (_, qIdx) {
-          if (appState.solved[getQuestionKey(lIdx, qIdx)]) count += 1;
-        });
-      });
-      return count;
-    }
-
-    function getLevelSolvedCount(lIdx) {
-      let count = 0;
-      LEVELS[lIdx].questions.forEach(function (_, qIdx) {
-        if (appState.solved[getQuestionKey(lIdx, qIdx)]) count += 1;
-      });
-      return count;
-    }
-
-    // =========================================================================
-    // 4. AUTO-JANA & MUAT TURUN LAPORAN KEPUTUSAN PENUH DALAM PDF
-    // =========================================================================
-    function escapeHtml(str) {
-      return String(str || ``)
-        .replace(/&/g, `&`)
-        .replace(/</g, `<`)
-        .replace(/>/g, `>`)
-        .replace(/"/g, `"`);
-    }
-
-    function buildPrintablePdfDocument() {
-      const sheet = document.getElementById(`pdf-print-sheet`);
-      if (!sheet) return;
-
-      const lvlIdx = appState.currentLevel;
-      const lvlObj = LEVELS[lvlIdx];
-      const solvedInLvl = getLevelSolvedCount(lvlIdx);
-      const totalSolved = getTotalSolvedCount();
-      const dateStr = new Date().toLocaleString(`ms-MY`, {
-        day: `2-digit`, month: `long`, year: `numeric`, hour: `2-digit`, minute: `2-digit`
-      });
-
-      const rowsHtml = lvlObj.questions.map(function (q, idx) {
-        const key = getQuestionKey(lvlIdx, idx);
-        const isSolved = Boolean(appState.solved[key]);
-        const usedHint = Boolean(appState.hintsUsed[key]);
-        const studentAns = appState.studentAnswers[key] !== undefined ? appState.studentAnswers[key] : `—`;
-        const marks = isSolved ? (usedHint ? `80` : `100`) : `0`;
-        const statusText = isSolved ? `✓ Lulus` : `Belum Selesai`;
-
-        return `
-          <tr>
-            <td><strong>PIN ${String(idx + 1).padStart(2, `0`)} (${q.id})</strong></td>
-            <td>${escapeHtml(q.title)}</td>
-            <td><code>${escapeHtml(q.coords.join(`, `))}</code></td>
-            <td><strong>${escapeHtml(String(studentAns))}</strong></td>
-            <td>${escapeHtml(String(q.answer))}</td>
-            <td>${usedHint ? `Ya` : `Tidak`}</td>
-            <td><strong>${statusText} (${marks} m)</strong></td>
-          </tr>
-        `;
-      }).join(``);
-
-      sheet.innerHTML = `
-        <div class="pdf-header-box">
-          <h1>LAPORAN KEPUTUSAN ESCAPE ROOM DIGITAL: MISI MENYELAMAT GRID</h1>
-          <p>Kurikulum Standard Sekolah Menengah (KSSM) — Matematik Tingkatan 2 (Bab 7: Koordinat)</p>
-        </div>
-
-        <div class="pdf-meta-grid">
-          <div><strong>Nama Murid:</strong> ${escapeHtml(appState.studentName)}</div>
-          <div><strong>Kelas:</strong> ${escapeHtml(appState.studentClass)}</div>
-          <div><strong>Nama Guru:</strong> ${escapeHtml(appState.teacherName)}</div>
-          <div><strong>Aras Laporan:</strong> ${escapeHtml(lvlObj.label)} (${escapeHtml(lvlObj.name)})</div>
-          <div><strong>Tarikh & Masa Jana:</strong> ${escapeHtml(dateStr)}</div>
-          <div><strong>Tempoh Misi:</strong> ${escapeHtml(formatTime(appState.elapsedSeconds))}</div>
-        </div>
-
-        <div class="pdf-summary-row">
-          <div class="pdf-kpi">
-            <span>Skor Keseluruhan</span>
-            <strong>${appState.score} Mata</strong>
-          </div>
-          <div class="pdf-kpi">
-            <span>PIN Aras Ini</span>
-            <strong>${solvedInLvl} / 10</strong>
-          </div>
-          <div class="pdf-kpi">
-            <span>Jumlah Semua Aras</span>
-            <strong>${totalSolved} / 30</strong>
-          </div>
-          <div class="pdf-kpi">
-            <span>Status Pengesahan</span>
-            <strong>${solvedInLvl === 10 ? `LENGKAP 100%` : `DALAM PROSES`}</strong>
-          </div>
-        </div>
-
-        <table class="pdf-table">
-          <thead>
-            <tr>
-              <th>Kod</th>
-              <th>Tajuk Tugasan</th>
-              <th>Koordinat Diberi</th>
-              <th>Jawapan Murid</th>
-              <th>Jawapan Sebenar</th>
-              <th>Petunjuk</th>
-              <th>Status & Markah</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rowsHtml}
-          </tbody>
-        </table>
-
-        <div class="pdf-footer-note">
-          <span>Dijana secara automatik oleh Aplikasi Escape Room Digital Matematik Tingkatan 2.</span>
-          <span>Sila hantar fail PDF ini kepada ${escapeHtml(appState.teacherName)}.</span>
-        </div>
-      `;
-    }
-
-    function openPdfPreviewAndSave(isAutoCompleted) {
-      if (!appState.studentName) {
-        openStudentModal(false);
-        return;
-      }
-      if (isAutoCompleted) {
-        SoundFX.levelComplete();
-      } else {
-        SoundFX.click();
-      }
-
-      const lvlIdx = appState.currentLevel;
-      const lvlObj = LEVELS[lvlIdx];
-      const solvedInLvl = getLevelSolvedCount(lvlIdx);
-
-      const modal = document.getElementById(`pdf-ready-modal`);
-      const titleEl = document.getElementById(`pdf-modal-title`);
-      const summaryEl = document.getElementById(`pdf-modal-summary`);
-      const statsEl = document.getElementById(`pdf-modal-stats`);
-      const nextBtn = document.getElementById(`btn-modal-next-level`);
-
-      if (titleEl) {
-        titleEl.textContent = isAutoCompleted
-          ? `Tahniah! Semua 10 PIN ${lvlObj.label} Selesai!`
-          : `Laporan PDF — ${lvlObj.label} (${lvlObj.name})`;
-      }
-      if (summaryEl) {
-        summaryEl.innerHTML = `Rekod keputusan lengkap untuk <strong>${escapeHtml(appState.studentName)} (${escapeHtml(appState.studentClass)})</strong> telah disusun. Tekan butang <strong>"Simpan Sebagai PDF Sekarang"</strong> di bawah, pilih <em>Save as PDF</em>, dan hantar fail PDF tersebut kepada <strong>${escapeHtml(appState.teacherName)}</strong>.`;
-      }
-      if (statsEl) {
-        statsEl.innerHTML = `
-          <div class="hud-tile is-mint">
-            <span class="hud-label">PIN Selesai (${lvlObj.label})</span>
-            <span class="hud-value is-mint">${solvedInLvl} / 10</span>
-            <span class="hud-caption">${lvlObj.name}</span>
-          </div>
-          <div class="hud-tile is-pink">
-            <span class="hud-label">Skor Bintang</span>
-            <span class="hud-value is-pink">${appState.score}</span>
-            <span class="hud-caption">Masa: ${formatTime(appState.elapsedSeconds)}</span>
-          </div>
-        `;
-      }
-      if (nextBtn) {
-        if (lvlIdx < 2) {
-          nextBtn.textContent = `Ke ${LEVELS[lvlIdx + 1].label} →`;
-          nextBtn.classList.remove(`hidden`);
-        } else {
-          nextBtn.classList.add(`hidden`);
-        }
-      }
-
-      buildPrintablePdfDocument();
-      if (modal) modal.classList.remove(`hidden`);
-    }
-
-    function triggerBrowserPdfSave() {
-      SoundFX.click();
-      buildPrintablePdfDocument();
-      const origTitle = document.title;
-      const safeName = (appState.studentName || `Murid`).replace(/[^a-zA-Z0-9_-]+/g, `_`);
-      const safeClass = (appState.studentClass || `Kelas`).replace(/[^a-zA-Z0-9_-]+/g, `_`);
-      const lvlName = LEVELS[appState.currentLevel].name.replace(/\s+/g, `_`);
-      document.title = `Laporan_Grid_${safeName}_${safeClass}_${lvlName}`;
-      window.print();
-      setTimeout(function () {
-        document.title = origTitle;
-      }, 1000);
-    }
-
-    function closePdfModal() {
-      SoundFX.click();
-      const modal = document.getElementById(`pdf-ready-modal`);
-      if (modal) modal.classList.add(`hidden`);
-    }
-
-    function proceedToNextLevel() {
-      closePdfModal();
-      if (appState.currentLevel < 2) {
-        selectLevel(appState.currentLevel + 1);
-      }
-    }
-
-    // =========================================================================
-    // 5. PENGURUSAN PROFIL MURID
-    // =========================================================================
-    function updateStudentHeaderBar() {
-      const nameEl = document.getElementById(`display-student-name`);
-      const classEl = document.getElementById(`display-student-class`);
-      const teacherEl = document.getElementById(`display-teacher-name`);
-      if (nameEl) nameEl.textContent = appState.studentName || `Belum Ditetapkan`;
-      if (classEl) classEl.textContent = appState.studentClass || `—`;
-      if (teacherEl) teacherEl.textContent = appState.teacherName || `—`;
-    }
-
-    function openStudentModal(allowCancel) {
-      const modal = document.getElementById(`student-modal`);
-      const nameInput = document.getElementById(`input-student-name`);
-      const classInput = document.getElementById(`input-student-class`);
-      const teacherInput = document.getElementById(`input-teacher-name`);
-      const levelSelect = document.getElementById(`input-start-level`);
-      const cancelBtn = document.getElementById(`btn-cancel-profile`);
-      if (!modal) return;
-
-      if (nameInput) nameInput.value = appState.studentName || ``;
-      if (classInput) classInput.value = appState.studentClass || ``;
-      if (teacherInput) teacherInput.value = appState.teacherName || ``;
-      if (levelSelect) levelSelect.value = String(appState.currentLevel || 0);
-      if (cancelBtn) cancelBtn.classList.toggle(`hidden`, !allowCancel);
-
-      modal.classList.remove(`hidden`);
-      if (nameInput) nameInput.focus();
-    }
-
-    function closeStudentModal() {
-      const modal = document.getElementById(`student-modal`);
-      if (modal) modal.classList.add(`hidden`);
-    }
-
-    function saveStudentProfile(evt) {
-      evt.preventDefault();
-      SoundFX.ensureCtx();
-      SoundFX.hint();
-
-      const nameInput = document.getElementById(`input-student-name`);
-      const classInput = document.getElementById(`input-student-class`);
-      const teacherInput = document.getElementById(`input-teacher-name`);
-      const levelSelect = document.getElementById(`input-start-level`);
-
-      const newName = nameInput.value.trim();
-      const newClass = classInput.value.trim();
-      const newTeacher = teacherInput.value.trim();
-      const chosenLevel = levelSelect ? Number(levelSelect.value) : 0;
-
-      if (!newName || !newClass || !newTeacher) return;
-
-      appState.studentName = newName;
-      appState.studentClass = newClass;
-      appState.teacherName = newTeacher;
-      appState.currentLevel = chosenLevel;
-      appState.currentQ = 0;
-
-      autoSaveState();
-      refreshAll();
-      closeStudentModal();
-    }
-
-    // =========================================================================
-    // 6. KAWALAN PERMAINAN & VISUAL HALANGAN PADA SATAH CARTES
-    // =========================================================================
-    function updateHud() {
-      const totalSolved = getTotalSolvedCount();
-      const lvlIdx = appState.currentLevel;
-      const lvlObj = LEVELS[lvlIdx];
-      const levelSolved = getLevelSolvedCount(lvlIdx);
-
-      const timerEl = document.getElementById(`hud-timer`);
-      if (timerEl) timerEl.textContent = formatTime(appState.elapsedSeconds);
-
-      const scoreEl = document.getElementById(`hud-score`);
-      if (scoreEl) scoreEl.textContent = String(appState.score);
-
-      const lvlProgEl = document.getElementById(`hud-level-progress`);
-      if (lvlProgEl) lvlProgEl.textContent = `${levelSolved} / 10`;
-
-      const progBarEl = document.getElementById(`hud-progress-bar`);
-      if (progBarEl) progBarEl.style.width = `${(levelSolved / 10) * 100}%`;
-
-      const progEl = document.getElementById(`hud-progress`);
-      if (progEl) progEl.textContent = `Jumlah semua aras: ${totalSolved} / 30`;
-
-      const doorEl = document.getElementById(`hud-door-status`);
-      const doorCapEl = document.getElementById(`hud-door-caption`);
-      if (doorEl && doorCapEl) {
-        if (levelSolved === 10) {
-          doorEl.textContent = `LENGKAP!`;
-          doorEl.className = `hud-value is-mint`;
-          doorCapEl.textContent = `Sedia untuk muat turun PDF penuh`;
-        } else {
-          doorEl.textContent = `${levelSolved}/10 PIN`;
-          doorEl.className = `hud-value is-yellow`;
-          doorCapEl.textContent = `${10 - levelSolved} soalan lagi dalam ${lvlObj.label}`;
-        }
-      }
-
-      const pdfTitleEl = document.getElementById(`pdf-bar-title`);
-      if (pdfTitleEl) {
-        pdfTitleEl.textContent = `📑 LAPORAN KEPUTUSAN ${lvlObj.label.toUpperCase()} (${levelSolved}/10 SELESAI) — AUTO-SIMPAN KE PDF`;
-      }
-
-      LEVELS.forEach(function (lvl, idx) {
-        const metaEl = document.getElementById(`meta-level-${idx}`);
-        const solvedInLvl = getLevelSolvedCount(idx);
-        const descriptions = [
-          `Jarak & Pythagoras asas`,
-          `Nilai perpuluhan & laluan`,
-          `4 sukuan & koordinat`
-        ];
-        if (metaEl) {
-          metaEl.textContent = `${solvedInLvl}/10 PIN — ${descriptions[idx]}`;
-        }
-
-        const tabBtn = document.getElementById(`tab-level-${idx}`);
-        const doneBadge = document.getElementById(`badge-done-${idx}`);
-        if (tabBtn) {
-          const active = idx === appState.currentLevel;
-          tabBtn.classList.toggle(`is-active`, active);
-          tabBtn.classList.toggle(`is-completed`, solvedInLvl === 10);
-          tabBtn.setAttribute(`aria-selected`, active ? `true` : `false`);
-        }
-        if (doneBadge) {
-          doneBadge.classList.toggle(`hidden`, solvedInLvl < 10);
-        }
-      });
-    }
-
-    function renderPinNodes() {
-      const container = document.getElementById(`pin-nodes-container`);
-      const sectorLabel = document.getElementById(`sector-label`);
-      const lvl = getCurrentLevel();
-      if (sectorLabel) {
-        sectorLabel.textContent = `NOD KUNCI ${lvl.name.toUpperCase()} (1–10):`;
-      }
-      if (!container) return;
-      container.innerHTML = ``;
-
-      lvl.questions.forEach(function (q, idx) {
-        const key = getQuestionKey(appState.currentLevel, idx);
-        const isSolved = Boolean(appState.solved[key]);
-        const isCurrent = idx === appState.currentQ;
-
-        const btn = document.createElement(`button`);
-        btn.type = `button`;
-        btn.className = `pin-node` + (isCurrent ? ` is-current` : ``) + (isSolved ? ` is-solved` : ``);
-        btn.onclick = function () {
-          SoundFX.click();
-          selectQuestion(idx);
-        };
-        const statusIcon = isSolved ? `🔓` : `🔒`;
-        btn.innerHTML = `<span aria-hidden="true">${statusIcon}</span> <span>PIN ${idx + 1}</span>`;
-        btn.setAttribute(`aria-label`, `Soalan ${idx + 1}: ${q.title}${isSolved ? ` (Selesai)` : ``}`);
-        container.appendChild(btn);
-      });
-    }
-
-    function renderQuestionPanel() {
-      const lvl = getCurrentLevel();
-      const q = getCurrentQuestion();
-      const key = getQuestionKey(appState.currentLevel, appState.currentQ);
-      const isSolved = Boolean(appState.solved[key]);
-
-      const codeBadge = document.getElementById(`question-code-badge`);
-      if (codeBadge) codeBadge.textContent = `${lvl.name.toUpperCase()} // PIN ${String(appState.currentQ + 1).padStart(2, `0`)}`;
-
-      const statusBadge = document.getElementById(`question-status-badge`);
-      if (statusBadge) {
-        if (isSolved) {
-          statusBadge.textContent = `🔓 TERBUKA`;
-          statusBadge.className = `badge-tag`;
-        } else {
-          statusBadge.textContent = `🔒 TERKUNCI`;
-          statusBadge.className = `badge-tag is-yellow`;
-        }
-      }
-
-      const titleEl = document.getElementById(`question-title`);
-      if (titleEl) titleEl.textContent = q.title;
-
-      const textEl = document.getElementById(`question-text`);
-      if (textEl) textEl.textContent = q.scenario;
-
-      const chipsEl = document.getElementById(`coords-chips`);
-      if (chipsEl) {
-        chipsEl.innerHTML = q.coords.map(function (c) {
-          return `<span class="coord-chip"><strong>DATA:</strong> ${c}</span>`;
-        }).join(``);
-      }
-
-      const hintTextEl = document.getElementById(`hint-text`);
-      if (hintTextEl) hintTextEl.textContent = q.hintText;
-
-      const hintPanel = document.getElementById(`hint-panel`);
-      const hintBtnLabel = document.getElementById(`btn-hint-label`);
-      if (hintPanel && hintBtnLabel) {
-        if (appState.hintVisible) {
-          hintPanel.classList.remove(`hidden`);
-          hintBtnLabel.textContent = `Sembunyikan Petunjuk`;
-        } else {
-          hintPanel.classList.add(`hidden`);
-          hintBtnLabel.textContent = `Tunjuk Petunjuk (Hint)`;
-        }
-      }
-
-      const noteEl = document.getElementById(`input-format-note`);
-      if (noteEl) noteEl.textContent = q.inputNote;
-
-      const pinInput = document.getElementById(`pin-input`);
-      if (pinInput) {
-        pinInput.value = isSolved ? String(q.answer) : ``;
-        pinInput.disabled = isSolved;
-      }
-
-      const verifyBtn = document.getElementById(`btn-verify-pin`);
-      if (verifyBtn) verifyBtn.disabled = isSolved;
-
-      const feedbackBanner = document.getElementById(`feedback-banner`);
-      const solutionCard = document.getElementById(`solution-card`);
-      const solutionSteps = document.getElementById(`solution-steps`);
-
-      if (isSolved) {
-        if (feedbackBanner) {
-          feedbackBanner.className = `feedback-banner is-success`;
-          const fh = document.getElementById(`feedback-heading`);
-          const fm = document.getElementById(`feedback-message`);
-          if (fh) fh.textContent = `🎉 KUNCI TERBUKA // KOD PIN ${q.answer} TEPAT!`;
-          if (fm) fm.textContent = `Hebat! Semak langkah penyelesaian di bawah dan teruskan ke PIN seterusnya.`;
-        }
-        if (solutionCard && solutionSteps) {
-          solutionSteps.innerHTML = q.solutionSteps.map(function (s) {
-            return `<li>${s}</li>`;
-          }).join(``);
-          solutionCard.classList.remove(`hidden`);
-        }
-      } else {
-        if (feedbackBanner) feedbackBanner.classList.add(`hidden`);
-        if (solutionCard) solutionCard.classList.add(`hidden`);
-      }
-
-      const prevBtn = document.getElementById(`btn-prev-q`);
-      const nextBtn = document.getElementById(`btn-next-q`);
-      if (prevBtn) prevBtn.disabled = (appState.currentQ === 0);
-      if (nextBtn) nextBtn.disabled = (appState.currentQ === 9);
-    }
-
-    const SVG_W = 560;
-    const SVG_H = 440;
-    const PAD_L = 48;
-    const PAD_R = 28;
-    const PAD_T = 26;
-    const PAD_B = 42;
-
-    function getPlotBounds() {
-      const lvl = getCurrentLevel();
-      const plotW = SVG_W - PAD_L - PAD_R;
-      const plotH = SVG_H - PAD_T - PAD_B;
-      const units = lvl.gridMax - lvl.gridMin;
-      const size = Math.min(plotW, plotH);
-      const offsetX = PAD_L + (plotW - size) / 2;
-      const offsetY = PAD_T + (plotH - size) / 2;
-      const unitPx = size / units;
-      return { min: lvl.gridMin, max: lvl.gridMax, offsetX: offsetX, offsetY: offsetY, size: size, unitPx: unitPx };
-    }
-
-    function toSvgX(x, b) { return b.offsetX + (x - b.min) * b.unitPx; }
-    function toSvgY(y, b) { return b.offsetY + (b.max - y) * b.unitPx; }
-
-    function svgEl(tag, attrs) {
-      const el = document.createElementNS(`http://www.w3.org/2000/svg`, tag);
-      Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
-      return el;
-    }
-
-    function renderObstacleLayer(obsLayer, q, b, isSolved) {
-      if (!q.obstacle) return;
-      const obs = q.obstacle;
-
-      // 1. Zon Halangan Berbahaya (Kotak Berjalur Pastel Merah Jambu + Laluan L-Grid / Terowong)
-      if (obs.type === `hazard-zone`) {
-        const rx = toSvgX(Math.min(obs.x1, obs.x2), b);
-        const ry = toSvgY(Math.max(obs.y1, obs.y2), b);
-        const rw = Math.abs(obs.x2 - obs.x1) * b.unitPx;
-        const rh = Math.abs(obs.y2 - obs.y1) * b.unitPx;
-
-        obsLayer.appendChild(svgEl(`rect`, {
-          x: rx, y: ry, width: rw, height: rh, rx: `8`,
-          fill: `url(#pastel-hazard-stripe)`, stroke: `#e85d75`, 'stroke-width': `2`, 'stroke-dasharray': `5 3`
-        }));
-
-        const hzLbl = svgEl(`text`, {
-          x: rx + rw / 2, y: ry + rh / 2 + 4,
-          fill: `#b82942`, 'font-family': `var(--font-mono)`, 'font-size': `10`, 'font-weight': `700`, 'text-anchor': `middle`
-        });
-        hzLbl.textContent = `⚠️ ${obs.label}`;
-        obsLayer.appendChild(hzLbl);
-
-        if (obs.lPath && obs.lPath.length >= 3) {
-          const ptsStr = obs.lPath.map(p => `${toSvgX(p.x, b)},${toSvgY(p.y, b)}`).join(` `);
-          obsLayer.appendChild(svgEl(`polyline`, {
-            points: ptsStr, fill: `none`, stroke: `#f4a236`,
-            'stroke-width': `3`, 'stroke-dasharray': `6 4`, 'class': `svg-dash-flow`
-          }));
-        }
-
-        if (obs.tunnel) {
-          obsLayer.appendChild(svgEl(`line`, {
-            x1: toSvgX(obs.tunnel.x1, b), y1: toSvgY(obs.tunnel.y1, b),
-            x2: toSvgX(obs.tunnel.x2, b), y2: toSvgY(obs.tunnel.y2, b),
-            stroke: `rgba(56, 178, 152, 0.25)`, 'stroke-width': `11`, 'stroke-linecap': `round`
-          }));
-          obsLayer.appendChild(svgEl(`line`, {
-            x1: toSvgX(obs.tunnel.x1, b), y1: toSvgY(obs.tunnel.y1, b),
-            x2: toSvgX(obs.tunnel.x2, b), y2: toSvgY(obs.tunnel.y2, b),
-            stroke: `#1f7a67`, 'stroke-width': `2.2`, 'stroke-dasharray': `5 4`
-          }));
-        }
-      }
-
-      // 2. Pancaran Laser / Medan Tenaga / Terowong / Laluan Dron
-      if (obs.type === `laser` || obs.type === `beam` || obs.type === `tunnel` || obs.type === `flight-path`) {
-        const sx1 = toSvgX(obs.x1, b), sy1 = toSvgY(obs.y1, b);
-        const sx2 = toSvgX(obs.x2, b), sy2 = toSvgY(obs.y2, b);
-
-        const outerColor = obs.type === `laser` ? `rgba(255, 122, 162, 0.28)` :
-                           obs.type === `tunnel` ? `rgba(139, 120, 230, 0.25)` :
-                           `rgba(56, 178, 152, 0.24)`;
-        const coreColor = obs.type === `laser` ? `#d64572` :
-                          obs.type === `tunnel` ? `#5b46c2` :
-                          `#1f7a67`;
-
-        obsLayer.appendChild(svgEl(`line`, {
-          x1: sx1, y1: sy1, x2: sx2, y2: sy2,
-          stroke: outerColor, 'stroke-width': obs.type === `tunnel` ? `13` : `9`, 'stroke-linecap': `round`
-        }));
-
-        obsLayer.appendChild(svgEl(`line`, {
-          x1: sx1, y1: sy1, x2: sx2, y2: sy2,
-          stroke: coreColor, 'stroke-width': `2.2`,
-          'stroke-dasharray': obs.type === `flight-path` ? `6 5` : `8 4`,
-          'class': `svg-dash-flow`
-        }));
-
-        const midX = (sx1 + sx2) / 2;
-        const midY = (sy1 + sy2) / 2 - 9;
-        const tag = svgEl(`text`, {
-          x: midX, y: midY, fill: coreColor,
-          'font-family': `var(--font-mono)`, 'font-size': `9.5`, 'font-weight': `700`, 'text-anchor': `middle`
-        });
-        tag.textContent = obs.label;
-        obsLayer.appendChild(tag);
-      }
-
-      // 3. Dwi-Isyarat
-      if (obs.type === `dual-beam`) {
-        const ox = toSvgX(obs.origin.x, b), oy = toSvgY(obs.origin.y, b);
-        [obs.p1, obs.p2].forEach(function (pt, idx) {
-          const px = toSvgX(pt.x, b), py = toSvgY(pt.y, b);
-          obsLayer.appendChild(svgEl(`line`, {
-            x1: ox, y1: oy, x2: px, y2: py,
-            stroke: idx === 0 ? `rgba(244, 162, 54, 0.28)` : `rgba(255, 122, 162, 0.28)`,
-            'stroke-width': `8`, 'stroke-linecap': `round`
-          }));
-          obsLayer.appendChild(svgEl(`line`, {
-            x1: ox, y1: oy, x2: px, y2: py,
-            stroke: idx === 0 ? `#b86f0e` : `#d64572`,
-            'stroke-width': `2.2`, 'stroke-dasharray': `5 4`, 'class': `svg-dash-flow`
-          }));
-        });
-      }
-
-      // 4. Zon Sasaran Misteri (?)
-      if (obs.type === `mystery-zone` && !isSolved) {
-        const sx1 = toSvgX(obs.x1, b), sy1 = toSvgY(obs.y1, b);
-        const sx2 = toSvgX(obs.x2, b), sy2 = toSvgY(obs.y2, b);
-
-        obsLayer.appendChild(svgEl(`line`, {
-          x1: sx1, y1: sy1, x2: sx2, y2: sy2,
-          stroke: `#f4a236`, 'stroke-width': `2.5`, 'stroke-dasharray': `4 4`, 'class': `svg-dash-flow`
-        }));
-
-        const mx = (sx1 + sx2) / 2;
-        const my = (sy1 + sy2) / 2;
-        obsLayer.appendChild(svgEl(`circle`, {
-          cx: mx, cy: my, r: `13`,
-          fill: `#fff8e7`, stroke: `#f4a236`, 'stroke-width': `2`, 'stroke-dasharray': `3 2`
-        }));
-        const qMark = svgEl(`text`, {
-          x: mx, y: my + 4.5, fill: `#b86f0e`,
-          'font-family': `var(--font-mono)`, 'font-size': `13`, 'font-weight': `700`, 'text-anchor': `middle`
-        });
-        qMark.textContent = `?`;
-        obsLayer.appendChild(qMark);
-      }
-    }
-
-    function renderCartesianPlane() {
-      const lvl = getCurrentLevel();
-      const q = getCurrentQuestion();
-      const key = getQuestionKey(appState.currentLevel, appState.currentQ);
-      const isSolved = Boolean(appState.solved[key]);
-      const b = getPlotBounds();
-
-      const gridLayer = document.getElementById(`svg-grid-layer`);
-      const axesLayer = document.getElementById(`svg-axes-layer`);
-      const obsLayer = document.getElementById(`svg-obstacle-layer`);
-      const hintLayer = document.getElementById(`svg-hint-layer`);
-      const solLayer = document.getElementById(`svg-solution-layer`);
-      const ptsLayer = document.getElementById(`svg-points-layer`);
-
-      if (!gridLayer || !axesLayer || !obsLayer || !hintLayer || !solLayer || !ptsLayer) return;
-
-      gridLayer.innerHTML = ``;
-      axesLayer.innerHTML = ``;
-      obsLayer.innerHTML = ``;
-      hintLayer.innerHTML = ``;
-      solLayer.innerHTML = ``;
-      ptsLayer.innerHTML = ``;
-
-      const rangeBadge = document.getElementById(`grid-range-badge`);
-      if (rangeBadge) {
-        rangeBadge.textContent = lvl.showQuadrants
-          ? `4 SUKUAN (${lvl.gridMin} HINGGA +${lvl.gridMax})`
-          : `SUKUAN I (0 HINGGA ${lvl.gridMax})`;
-      }
-
-      for (let v = b.min; v <= b.max; v += 1) {
-        const sx = toSvgX(v, b);
-        const sy = toSvgY(v, b);
-
-        gridLayer.appendChild(svgEl(`line`, {
-          x1: sx, y1: b.offsetY, x2: sx, y2: b.offsetY + b.size,
-          stroke: `#e6e2f5`, 'stroke-width': v === 0 ? `0` : `1.2`
-        }));
-        gridLayer.appendChild(svgEl(`line`, {
-          x1: b.offsetX, y1: sy, x2: b.offsetX + b.size, y2: sy,
-          stroke: `#e6e2f5`, 'stroke-width': v === 0 ? `0` : `1.2`
-        }));
-
-        if (v % 2 === 0) {
-          const xAxisY = toSvgY(0, b);
-          const xTickLbl = svgEl(`text`, {
-            x: sx, y: xAxisY + 15, fill: `#646a87`,
-            'font-family': `var(--font-mono)`, 'font-size': `10`, 'font-weight': `700`, 'text-anchor': `middle`
-          });
-          xTickLbl.textContent = String(v);
-          axesLayer.appendChild(xTickLbl);
-
-          if (v !== 0) {
-            const yAxisX = toSvgX(0, b);
-            const yTickLbl = svgEl(`text`, {
-              x: yAxisX - 8, y: sy + 3.5, fill: `#646a87`,
-              'font-family': `var(--font-mono)`, 'font-size': `10`, 'font-weight': `700`, 'text-anchor': `end`
-            });
-            yTickLbl.textContent = String(v);
-            axesLayer.appendChild(yTickLbl);
-          }
-        }
-      }
-
-      const axisX0 = toSvgX(0, b);
-      const axisY0 = toSvgY(0, b);
-
-      axesLayer.appendChild(svgEl(`line`, {
-        x1: b.offsetX, y1: axisY0, x2: b.offsetX + b.size, y2: axisY0,
-        stroke: `#8b78e6`, 'stroke-width': `2.2`
-      }));
-      axesLayer.appendChild(svgEl(`line`, {
-        x1: axisX0, y1: b.offsetY, x2: axisX0, y2: b.offsetY + b.size,
-        stroke: `#8b78e6`, 'stroke-width': `2.2`
-      }));
-
-      const xLabel = svgEl(`text`, {
-        x: b.offsetX + b.size + 12, y: axisY0 + 4, fill: `#5b46c2`,
-        'font-family': `var(--font-mono)`, 'font-size': `12`, 'font-weight': `700`
-      });
-      xLabel.textContent = `x`;
-      axesLayer.appendChild(xLabel);
-
-      const yLabel = svgEl(`text`, {
-        x: axisX0, y: b.offsetY - 10, fill: `#5b46c2`,
-        'font-family': `var(--font-mono)`, 'font-size': `12`, 'font-weight': `700`, 'text-anchor': `middle`
-      });
-      yLabel.textContent = `y`;
-      axesLayer.appendChild(yLabel);
-
-      if (lvl.showQuadrants) {
-        const quads = [
-          { txt: `SUKUAN I (+,+)`, x: b.offsetX + b.size * 0.76, y: b.offsetY + 18 },
-          { txt: `SUKUAN II (−,+)`, x: b.offsetX + b.size * 0.24, y: b.offsetY + 18 },
-          { txt: `SUKUAN III (−,−)`, x: b.offsetX + b.size * 0.24, y: b.offsetY + b.size - 10 },
-          { txt: `SUKUAN IV (+,−)`, x: b.offsetX + b.size * 0.76, y: b.offsetY + b.size - 10 }
-        ];
-        quads.forEach(function (qd) {
-          const qt = svgEl(`text`, {
-            x: qd.x, y: qd.y, fill: `#a098c9`,
-            'font-family': `var(--font-mono)`, 'font-size': `10`, 'font-weight': `700`, 'text-anchor': `middle`
-          });
-          qt.textContent = qd.txt;
-          axesLayer.appendChild(qt);
-        });
-      }
-
-      renderObstacleLayer(obsLayer, q, b, isSolved);
-
-      if (appState.hintVisible || isSolved) {
-        const hv = q.hintVisual;
-        if (hv.type === `horizontal` || hv.type === `vertical`) {
-          hintLayer.appendChild(svgEl(`line`, {
-            x1: toSvgX(hv.x1, b), y1: toSvgY(hv.y1, b),
-            x2: toSvgX(hv.x2, b), y2: toSvgY(hv.y2, b),
-            stroke: `#f4a236`, 'stroke-width': `3.5`, 'stroke-dasharray': `6 4`
-          }));
-        } else if (hv.type === `triangle`) {
-          const sx1 = toSvgX(hv.x1, b), sy1 = toSvgY(hv.y1, b);
-          const sx2 = toSvgX(hv.x2, b), sy2 = toSvgY(hv.y2, b);
-          const scx = toSvgX(hv.cx, b), scy = toSvgY(hv.cy, b);
-
-          hintLayer.appendChild(svgEl(`line`, {
-            x1: sx1, y1: sy1, x2: scx, y2: scy,
-            stroke: `#f4a236`, 'stroke-width': `3`, 'stroke-dasharray': `5 4`
-          }));
-          hintLayer.appendChild(svgEl(`line`, {
-            x1: scx, y1: scy, x2: sx2, y2: sy2,
-            stroke: `#f4a236`, 'stroke-width': `3`, 'stroke-dasharray': `5 4`
-          }));
-          hintLayer.appendChild(svgEl(`circle`, { cx: scx, cy: scy, r: `5`, fill: `#f4a236` }));
-
-          const cLbl = svgEl(`text`, {
-            x: scx + 8, y: scy + (sy2 > scy ? -8 : 14),
-            fill: `#b86f0e`, 'font-family': `var(--font-mono)`, 'font-size': `11`, 'font-weight': `700`
-          });
-          cLbl.textContent = `C(${hv.cx}, ${hv.cy})`;
-          hintLayer.appendChild(cLbl);
-        } else if (hv.type === `locus-x`) {
-          const syTarget = toSvgY(hv.targetY, b);
-          hintLayer.appendChild(svgEl(`line`, {
-            x1: b.offsetX, y1: syTarget, x2: b.offsetX + b.size, y2: syTarget,
-            stroke: `#f4a236`, 'stroke-width': `2.2`, 'stroke-dasharray': `5 4`
-          }));
-        } else if (hv.type === `locus-y`) {
-          const sxTarget = toSvgX(hv.targetX, b);
-          hintLayer.appendChild(svgEl(`line`, {
-            x1: sxTarget, y1: b.offsetY, x2: sxTarget, y2: b.offsetY + b.size,
-            stroke: `#f4a236`, 'stroke-width': `2.2`, 'stroke-dasharray': `5 4`
-          }));
-        } else if (hv.type === `dual-origin`) {
-          const ox = toSvgX(0, b), oy = toSvgY(0, b);
-          [hv.p1, hv.p2].forEach(function (pt) {
-            hintLayer.appendChild(svgEl(`line`, {
-              x1: ox, y1: oy, x2: toSvgX(pt.x, b), y2: toSvgY(pt.y, b),
-              stroke: `#f4a236`, 'stroke-width': `2.5`, 'stroke-dasharray': `5 4`
-            }));
-          });
-        }
-      }
-
-      if (isSolved) {
-        const allPts = q.solvedPoints ? q.points.concat(q.solvedPoints) : q.points;
-        if (q.id === `T10`) {
-          solLayer.appendChild(svgEl(`line`, {
-            x1: toSvgX(0, b), y1: toSvgY(0, b), x2: toSvgX(3, b), y2: toSvgY(-8, b),
-            stroke: `#38b298`, 'stroke-width': `4`
-          }));
-        } else if (allPts.length >= 2) {
-          const pA = allPts[0], pB = allPts[allPts.length - 1];
-          solLayer.appendChild(svgEl(`line`, {
-            x1: toSvgX(pA.x, b), y1: toSvgY(pA.y, b),
-            x2: toSvgX(pB.x, b), y2: toSvgY(pB.y, b),
-            stroke: `#38b298`, 'stroke-width': `4`
-          }));
-        }
-      }
-
-      const pointsToRender = isSolved && q.solvedPoints ? q.points.concat(q.solvedPoints) : q.points;
-      pointsToRender.forEach(function (pt) {
-        const px = toSvgX(pt.x, b), py = toSvgY(pt.y, b);
-        const color = pt.role === `start` ? `#1f7a67` : (pt.role === `helper` ? `#b86f0e` : `#d64572`);
-        const fillRing = pt.role === `start` ? `#e6f8f3` : (pt.role === `helper` ? `#fff8e7` : `#fff0f5`);
-
-        if (pt.role === `target`) {
-          ptsLayer.appendChild(svgEl(`circle`, {
-            cx: px, cy: py, r: `12`,
-            fill: `none`, stroke: `#ff7aa2`, 'stroke-width': `2.2`, 'class': `svg-pulse-ring`
-          }));
-        }
-
-        ptsLayer.appendChild(svgEl(`circle`, {
-          cx: px, cy: py, r: `9.5`,
-          fill: fillRing, stroke: color, 'stroke-width': `2.5`
-        }));
-        ptsLayer.appendChild(svgEl(`circle`, { cx: px, cy: py, r: `3.5`, fill: color }));
-
-        const labelX = pt.x >= b.max - 2 ? px - 12 : px + 12;
-        const anchor = pt.x >= b.max - 2 ? `end` : `start`;
-        const labelY = pt.y >= b.max - 1 ? py + 18 : py - 11;
-
-        const txt = svgEl(`text`, {
-          x: labelX, y: labelY, fill: color,
-          'font-family': `var(--font-mono)`, 'font-size': `11.5`, 'font-weight': `700`, 'text-anchor': anchor
-        });
-        const iconPrefix = pt.icon ? `${pt.icon} ` : ``;
-        txt.textContent = `${iconPrefix}${pt.label}(${pt.x}, ${pt.y})`;
-        ptsLayer.appendChild(txt);
-      });
-
-      renderCursorMarker();
-    }
-
-    function renderCursorMarker() {
-      const cursorLayer = document.getElementById(`svg-cursor-layer`);
-      const readoutEl = document.getElementById(`scanner-coords`);
-      if (!cursorLayer || !readoutEl) return;
-      cursorLayer.innerHTML = ``;
-
-      if (!appState.cursorCoord) {
-        readoutEl.textContent = `(x, y) = —`;
-        return;
-      }
-
-      const b = getPlotBounds();
-      const cx = appState.cursorCoord.x, cy = appState.cursorCoord.y;
-      readoutEl.textContent = `(x, y) = (${cx}, ${cy})`;
-
-      cursorLayer.appendChild(svgEl(`circle`, {
-        cx: toSvgX(cx, b), cy: toSvgY(cy, b), r: `7.5`,
-        fill: `rgba(139, 120, 230, 0.16)`, stroke: `#8b78e6`, 'stroke-width': `1.8`, 'stroke-dasharray': `2 2`
-      }));
-    }
-
-    function handleGridPointer(evt) {
-      const svg = document.getElementById(`cartesian-svg`);
-      if (!svg) return;
-      const rect = svg.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-
-      const svgX = ((evt.clientX - rect.left) / rect.width) * SVG_W;
-      const svgY = ((evt.clientY - rect.top) / rect.height) * SVG_H;
-      const b = getPlotBounds();
-
-      const gridX = Math.round((svgX - b.offsetX) / b.unitPx + b.min);
-      const gridY = Math.round(b.max - (svgY - b.offsetY) / b.unitPx);
-
-      if (gridX >= b.min && gridX <= b.max && gridY >= b.min && gridY <= b.max) {
-        if (evt.type === `click`) SoundFX.click();
-        appState.cursorCoord = { x: gridX, y: gridY };
-        renderCursorMarker();
-      }
-    }
-
-    function selectLevel(levelIdx) {
-      SoundFX.click();
-      appState.currentLevel = levelIdx;
-      appState.currentQ = 0;
-      appState.hintVisible = false;
-      appState.cursorCoord = null;
-      autoSaveState();
-      refreshAll();
-    }
-
-    function selectQuestion(qIdx) {
-      appState.currentQ = qIdx;
-      appState.hintVisible = false;
-      appState.cursorCoord = null;
-      autoSaveState();
-      refreshAll();
-    }
-
-    function navigateQuestion(delta) {
-      const nextQ = appState.currentQ + delta;
-      if (nextQ >= 0 && nextQ <= 9) {
-        SoundFX.click();
-        appState.currentQ = nextQ;
-        appState.hintVisible = false;
-        appState.cursorCoord = null;
-        autoSaveState();
-        refreshAll();
-      }
-    }
-
-    function toggleHint() {
-      const key = getQuestionKey(appState.currentLevel, appState.currentQ);
-      appState.hintVisible = !appState.hintVisible;
-      if (appState.hintVisible) {
-        appState.hintsUsed[key] = true;
-        SoundFX.hint();
-        autoSaveState();
-      } else {
-        SoundFX.click();
-      }
-      renderQuestionPanel();
-      renderCartesianPlane();
-    }
-
-    function toggleFormulaDrawer() {
-      SoundFX.click();
-      appState.formulaVisible = !appState.formulaVisible;
-      const drawer = document.getElementById(`formula-drawer`);
-      if (drawer) drawer.classList.toggle(`hidden`, !appState.formulaVisible);
-    }
-
-    function pressKey(ch) {
-      const input = document.getElementById(`pin-input`);
-      if (!input || input.disabled) return;
-      SoundFX.click();
-      if (ch === `-`) {
-        input.value = input.value.startsWith(`-`) ? input.value.slice(1) : `-` + input.value;
-        return;
-      }
-      if (ch === `.` && input.value.includes(`.`)) return;
-      if (input.value.length >= 10) return;
-      input.value += ch;
-    }
-
-    function backspacePin() {
-      const input = document.getElementById(`pin-input`);
-      if (!input || input.disabled) return;
-      SoundFX.click();
-      input.value = input.value.slice(0, -1);
-    }
-
-    function clearPinInput() {
-      const input = document.getElementById(`pin-input`);
-      if (!input || input.disabled) return;
-      SoundFX.click();
-      input.value = ``;
-    }
-
-    function submitPinForm(evt) {
-      evt.preventDefault();
-      verifyCurrentPin();
-    }
-
-    function verifyCurrentPin() {
-      if (!appState.studentName) {
-        openStudentModal(false);
-        return;
-      }
-
-      const input = document.getElementById(`pin-input`);
-      const feedbackBanner = document.getElementById(`feedback-banner`);
-      const feedbackHeading = document.getElementById(`feedback-heading`);
-      const feedbackMsg = document.getElementById(`feedback-message`);
-      if (!input || !feedbackBanner || !feedbackHeading || !feedbackMsg) return;
-
-      const key = getQuestionKey(appState.currentLevel, appState.currentQ);
-      if (appState.solved[key]) return;
-
-      const raw = input.value.trim().replace(`,`, `.`);
-      if (!raw) {
-        SoundFX.error();
-        feedbackBanner.className = `feedback-banner is-error`;
-        feedbackHeading.textContent = `⚠️ INPUT KOSONG`;
-        feedbackMsg.textContent = `Sila masukkan nilai jawapan sebelum menyemak.`;
-        return;
-      }
-
-      const numVal = Number(raw);
-      if (Number.isNaN(numVal)) {
-        SoundFX.error();
-        feedbackBanner.className = `feedback-banner is-error`;
-        feedbackHeading.textContent = `⚠️ BUKAN NOMBOR SAH`;
-        feedbackMsg.textContent = `Pastikan kod PIN hanya mengandungi angka, tanda negatif (−), atau titik perpuluhan (.).`;
-        return;
-      }
-
-      const q = getCurrentQuestion();
-      appState.attempts[key] = (appState.attempts[key] || 0) + 1;
-      appState.studentAnswers[key] = numVal;
-
-      if (Math.abs(numVal - q.answer) <= q.tolerance) {
-        appState.solved[key] = true;
-        const usedHint = Boolean(appState.hintsUsed[key]);
-        const pointsEarned = usedHint ? 80 : 100;
-        appState.score += pointsEarned;
-
-        autoSaveState();
-        refreshAll();
-
-        const updatedHeading = document.getElementById(`feedback-heading`);
-        const updatedMsg = document.getElementById(`feedback-message`);
-        if (updatedHeading) updatedHeading.textContent = `🎉 JAWAPAN TEPAT // +${pointsEarned} MATA!`;
-        if (updatedMsg) {
-          updatedMsg.textContent = usedHint
-            ? `Kod PIN ${q.answer} betul (+80 mata kerana petunjuk digunakan). Rekod disimpan automatik!`
-            : `Kod PIN ${q.answer} betul (+100 mata penuh)! Rekod disimpan automatik!`;
-        }
-
-        // Jika semua 10 PIN dalam aras semasa telah selesai, paparkan tetingkap muat turun PDF automatik
-        if (getLevelSolvedCount(appState.currentLevel) === 10) {
-          setTimeout(function () {
-            openPdfPreviewAndSave(true);
-          }, 550);
-        } else {
-          SoundFX.success();
-        }
-      } else {
-        SoundFX.error();
-        autoSaveState();
-        feedbackBanner.className = `feedback-banner is-error`;
-        feedbackHeading.textContent = `❌ JAWAPAN "${raw}" KURANG TEPAT`;
-        let tip = `Semak semula pengiraan (x₂ − x₁)² dan (y₂ − y₁)².`;
-        if (q.answer < 0 && numVal > 0) {
-          tip = `Perhatian: soalan ini memerlukan nilai koordinat negatif. Pastikan anda menyertakan tanda negatif (−).`;
-        } else if (String(q.answer).includes(`.`) && Number.isInteger(numVal)) {
-          tip = `Jawapan memerlukan punca kuasa dua yang dibundarkan kepada 2 tempat perpuluhan.`;
-        }
-        feedbackMsg.textContent = `${tip} Tekan "Tunjuk Petunjuk" untuk melihat unjuran pada grid.`;
-      }
-    }
-
-    function handleResetClick(btn) {
-      if (!btn) return;
-      SoundFX.click();
-      if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        btn.textContent = `⚠️ Sahkan Mula Semula?`;
-        setTimeout(function () {
-          if (btn.dataset.armed === `true`) {
-            btn.dataset.armed = `false`;
-            btn.textContent = `🔄 Mula Semula`;
-          }
-        }, 4000);
-        return;
-      }
-      btn.dataset.armed = `false`;
-      btn.textContent = `🔄 Mula Semula`;
-      appState.currentQ = 0;
-      appState.solved = {};
-      appState.hintsUsed = {};
-      appState.attempts = {};
-      appState.studentAnswers = {};
-      appState.score = 0;
-      appState.elapsedSeconds = 0;
-      appState.hintVisible = false;
-      appState.cursorCoord = null;
-      autoSaveState();
-      refreshAll();
-    }
-
-    function refreshAll() {
-      updateStudentHeaderBar();
-      updateHud();
-      renderPinNodes();
-      renderQuestionPanel();
-      renderCartesianPlane();
-    }
-
-    function initApp() {
-      const hasProfile = loadSavedState();
-      refreshAll();
-
-      const svg = document.getElementById(`cartesian-svg`);
-      if (svg) {
-        svg.addEventListener(`pointermove`, handleGridPointer);
-        svg.addEventListener(`click`, handleGridPointer);
-      }
-
-      startTimer();
-
-      if (!hasProfile) {
-        openStudentModal(false);
-      }
-    }
-
-    document.addEventListener(`DOMContentLoaded`, initApp);
-  </script>
 </body>
 </html>
