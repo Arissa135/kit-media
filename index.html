@@ -1,359 +1,797 @@
 <!DOCTYPE html>
-<html lang="ms" class="scroll-smooth">
+<html lang="ms">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kit Media | Kartun 3D, Recap & Game T2</title>
+    <title>Misi Koordinat 3D | Matematik Tingkatan 2 (Bab 7.1.1 - 7.1.3)</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #090d16;
+            background-color: #0b1120;
             color: #f8fafc;
+            overflow-x: hidden;
         }
-        .glass-card {
-            background: rgba(15, 23, 42, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(56, 189, 248, 0.15);
+        h1, h2, h3, .font-cartoon {
+            font-family: 'Fredoka', sans-serif;
         }
-        .gradient-text {
-            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #f472b6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        /* 3D Flashcard Flip Animation */
+        .perspective-1000 {
+            perspective: 1000px;
         }
-        .glow-button {
-            background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
-            box-shadow: 0 4px 20px -2px rgba(56, 189, 248, 0.4);
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
         }
-        .glow-button:hover {
-            box-shadow: 0 6px 25px -2px rgba(99, 102, 241, 0.6);
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .is-flipped {
+            transform: rotateY(180deg);
+        }
+        /* Cartoon 3D Button Styling */
+        .btn-3d {
+            box-shadow: 0 5px 0 #1e3a8a;
+            transition: all 0.1s ease;
+        }
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #1e3a8a;
+        }
+        .btn-3d-emerald {
+            box-shadow: 0 5px 0 #065f46;
+            transition: all 0.1s ease;
+        }
+        .btn-3d-emerald:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #065f46;
+        }
+        .btn-3d-amber {
+            box-shadow: 0 5px 0 #92400e;
+            transition: all 0.1s ease;
+        }
+        .btn-3d-amber:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #92400e;
+        }
+        #canvas-container canvas {
+            border-radius: 1.5rem;
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-sky-500 selection:text-white">
+<body class="min-h-screen flex flex-col">
 
-    <!-- Navbar -->
-    <nav class="sticky top-0 z-50 glass-card border-b border-slate-800/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center font-extrabold text-white">K3D</span>
-                <span class="font-bold text-lg tracking-tight text-white">Kartun 3D, Recap & Game T2</span>
+    <!-- Top Navigation Bar -->
+    <header class="bg-slate-900/90 border-b border-slate-800 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-white font-cartoon font-bold text-xl shadow-lg">
+                    3D
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-white leading-none">Misi Koordinat 3D</h1>
+                    <p class="text-xs text-sky-400 font-medium mt-0.5">Matematik Tingkatan 2 • Bab 7 (7.1.1 – 7.1.3)</p>
+                </div>
             </div>
-            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-                <a href="#tentang" class="hover:text-sky-400 transition">Tentang Saluran</a>
-                <a href="#statistik" class="hover:text-sky-400 transition">Statistik</a>
-                <a href="#demografi" class="hover:text-sky-400 transition">Audiens</a>
-                <a href="#pakej" class="hover:text-sky-400 transition">Pakej Tajaan</a>
-                <a href="#hubungi" class="px-4 py-2 rounded-lg glow-button text-white font-semibold transition">Hubungi Kami</a>
-            </div>
-        </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <header class="relative overflow-hidden pt-16 pb-24 lg:pt-24 lg:pb-32">
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/30 via-slate-950 to-slate-950 -z-10"></div>
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span class="inline-block py-1 px-3 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-semibold uppercase tracking-wider mb-6">
-                Kit Media Rasmi • Edisi 2026
-            </span>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-                Hiburan Kreatif dalam <br class="hidden sm:inline" />
-                <span class="gradient-text">Kartun 3D, Recap & Game T2</span>
-            </h1>
-            <p class="max-w-2xl mx-auto text-lg text-slate-400 mb-10 leading-relaxed">
-                Menghubungkan jenama anda dengan komuniti peminat animasi 3D, ulasan ringkas (recap) filem/siri popular, serta kandungan permainan video (gaming) berimpak tinggi di Malaysia dan Nusantara.
-            </p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="#pakej" class="px-8 py-3.5 rounded-xl glow-button text-white font-bold text-sm sm:text-base transition transform hover:-translate-y-0.5">
-                    Lihat Pakej Kolaborasi
-                </a>
-                <a href="#statistik" class="px-8 py-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm sm:text-base transition">
-                    Semak Prestasi Saluran
-                </a>
+            <!-- Mode Switcher -->
+            <div class="flex bg-slate-800 p-1 rounded-2xl border border-slate-700">
+                <button id="tab-recap" onclick="switchMode('recap')" class="px-4 py-2 rounded-xl font-cartoon font-semibold text-sm bg-sky-500 text-white shadow transition">
+                    🗂️ Flashcard Recap (7.1.1 - 7.1.3)
+                </button>
+                <button id="tab-game" onclick="switchMode('game')" class="px-4 py-2 rounded-xl font-cartoon font-semibold text-sm text-slate-300 hover:text-white transition">
+                    🎮 Main Game 3D
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Tentang Saluran & 3 Teras Kandungan -->
-    <section id="tentang" class="py-16 border-t border-slate-800/60">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <h2 class="text-3xl font-bold text-white mb-3">3 Teras Utama Kandungan</h2>
-                <p class="text-slate-400 text-sm sm:text-base">Gabungan visual menarik, penceritaan pantas, dan interaksi komuniti yang aktif.</p>
-            </div>
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6">
 
-            <div class="grid md:grid-cols-3 gap-6">
-                <!-- Card 1 -->
-                <div class="glass-card rounded-2xl p-6 hover:border-sky-500/40 transition">
-                    <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center mb-5 text-2xl font-bold">
-                        3D
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Animasi & Kartun 3D</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Klip animasi 3D pendek berkonsepkan komedi situasi, parodi semasa, dan penceritaan visual kreatif yang mudah tular (viral) di pelbagai platform.
-                    </p>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="glass-card rounded-2xl p-6 hover:border-indigo-500/40 transition">
-                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-5 text-2xl font-bold">
-                        ▶
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Recap Filem & Siri</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Rumusan plot cerita yang padat, ulasan penceritaan (storytelling), dan kupasan terperinci dengan kadar pengekalan tontonan (retention rate) yang tinggi.
-                    </p>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="glass-card rounded-2xl p-6 hover:border-pink-500/40 transition">
-                    <div class="w-12 h-12 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center mb-5 text-2xl font-bold">
-                        T2
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Game T2 & Interaktif</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Sesi permainan video Tier-2 / kasual & kompetitif, cabaran bersama penonton, serta ulasan peranti dan aplikasi mudah alih.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Statistik Utama -->
-    <section id="statistik" class="py-16 bg-slate-900/40 border-t border-slate-800/60">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-                <div>
-                    <h2 class="text-3xl font-bold text-white mb-2">Statistik & Jangkauan</h2>
-                    <p class="text-slate-400 text-sm">Prestasi keseluruhan merentasi YouTube, TikTok, dan Reels (Kemas kini 2026).</p>
-                </div>
-                <span class="text-xs text-slate-500 bg-slate-800/70 px-3 py-1.5 rounded-lg border border-slate-700/60">
-                    *Sila kemas kini angka di bawah mengikut analitik semasa anda
+        <!-- ========================================== -->
+        <!-- SECTION 1: FLASHCARD RECAP (7.1.1 - 7.1.3) -->
+        <!-- ========================================== -->
+        <section id="section-recap" class="space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold uppercase tracking-wider mb-2">
+                    Ulang Kaji Pantas Sebelum Misi
                 </span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Kad Imbasan Interaktif: Jarak dalam Sistem Koordinat Cartes</h2>
+                <p class="text-slate-400 text-sm mt-1">Klik pada kad untuk menterbalikkan jawapan dan formula penting.</p>
             </div>
 
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                <div class="glass-card rounded-2xl p-6 text-center">
-                    <div class="text-3xl sm:text-4xl font-extrabold gradient-text mb-1">250K+</div>
-                    <div class="text-xs sm:text-sm font-medium text-slate-400">Jumlah Pengikut</div>
-                </div>
-                <div class="glass-card rounded-2xl p-6 text-center">
-                    <div class="text-3xl sm:text-4xl font-extrabold text-white mb-1">3.8M+</div>
-                    <div class="text-xs sm:text-sm font-medium text-slate-400">Tontonan Bulanan</div>
-                </div>
-                <div class="glass-card rounded-2xl p-6 text-center">
-                    <div class="text-3xl sm:text-4xl font-extrabold text-sky-400 mb-1">8.4%</div>
-                    <div class="text-xs sm:text-sm font-medium text-slate-400">Kadar Interaksi (ER)</div>
-                </div>
-                <div class="glass-card rounded-2xl p-6 text-center">
-                    <div class="text-3xl sm:text-4xl font-extrabold text-indigo-400 mb-1">68%</div>
-                    <div class="text-xs sm:text-sm font-medium text-slate-400">Purata Pengekalan Video</div>
-                </div>
+            <!-- Filter Standard Pembelajaran -->
+            <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="filterCards('all')" id="filter-all" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white">Semua (6 Kad)</button>
+                <button onclick="filterCards('7.1.1')" id="filter-7.1.1" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">7.1.1 Maksud Jarak</button>
+                <button onclick="filterCards('7.1.2')" id="filter-7.1.2" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">7.1.2 Rumus Jarak</button>
+                <button onclick="filterCards('7.1.3')" id="filter-7.1.3" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">7.1.3 Menentukan Jarak</button>
             </div>
-        </div>
-    </section>
 
-    <!-- Demografi Audiens -->
-    <section id="demografi" class="py-16 border-t border-slate-800/60">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-white mb-10 text-center">Profil Demografi Audiens</h2>
+            <!-- Flashcard Grid -->
+            <div id="flashcard-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards injected via JS -->
+            </div>
 
-            <div class="grid md:grid-cols-3 gap-6">
-                <!-- Umur -->
-                <div class="glass-card rounded-2xl p-6">
-                    <h3 class="text-lg font-bold text-white mb-5">Pecahan Umur</h3>
-                    <div class="space-y-4 text-sm">
-                        <div>
-                            <div class="flex justify-between text-slate-300 mb-1">
-                                <span>18 – 24 Tahun</span>
-                                <span class="font-bold text-sky-400">48%</span>
+            <!-- CTA to Game -->
+            <div class="bg-gradient-to-r from-indigo-900/60 to-sky-900/60 border border-sky-500/30 rounded-3xl p-6 text-center mt-8">
+                <h3 class="text-xl font-bold text-white mb-2">Sudah bersedia menguji kemahiran 7.1.1 – 7.1.3 anda?</h3>
+                <p class="text-slate-300 text-sm mb-4">Gerakkan robot 3D di atas satah Cartes dengan mengira jarak antara dua titik koordinat!</p>
+                <button onclick="switchMode('game')" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-cartoon font-bold text-base btn-3d-emerald">
+                    Mula Misi Game 3D Sekarang 🚀
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 2: 3D CARTOON COORDINATE GAME      -->
+        <!-- ========================================== -->
+        <section id="section-game" class="hidden">
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Left Column: 3D Cartoon Viewport (7 cols) -->
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="relative w-full h-[380px] sm:h-[460px] bg-slate-900 rounded-3xl border-2 border-slate-700/80 shadow-2xl overflow-hidden" id="canvas-container">
+                        <!-- HUD Overlay inside 3D Canvas -->
+                        <div class="absolute top-4 left-4 right-4 flex justify-between items-center pointer-events-none z-10">
+                            <div class="bg-slate-950/80 backdrop-blur-md px-3.5 py-1.5 rounded-2xl border border-slate-700 flex items-center gap-2">
+                                <span class="text-amber-400 text-lg">⭐</span>
+                                <span class="font-cartoon font-bold text-white text-sm">Markah: <span id="score-display" class="text-amber-400">0</span></span>
                             </div>
-                            <div class="w-full bg-slate-800 rounded-full h-2">
-                                <div class="bg-sky-400 h-2 rounded-full" style="width: 48%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-slate-300 mb-1">
-                                <span>25 – 34 Tahun</span>
-                                <span class="font-bold text-indigo-400">34%</span>
-                            </div>
-                            <div class="w-full bg-slate-800 rounded-full h-2">
-                                <div class="bg-indigo-400 h-2 rounded-full" style="width: 34%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-slate-300 mb-1">
-                                <span>13 – 17 Tahun</span>
-                                <span class="font-bold text-pink-400">12%</span>
-                            </div>
-                            <div class="w-full bg-slate-800 rounded-full h-2">
-                                <div class="bg-pink-400 h-2 rounded-full" style="width: 12%"></div>
+                            <div class="bg-slate-950/80 backdrop-blur-md px-3.5 py-1.5 rounded-2xl border border-slate-700">
+                                <span class="font-cartoon font-bold text-sky-400 text-sm">Soalan <span id="level-display">1</span> / 6</span>
                             </div>
                         </div>
-                        <div>
-                            <div class="flex justify-between text-slate-300 mb-1">
-                                <span>35+ Tahun</span>
-                                <span class="font-bold text-slate-400">6%</span>
+
+                        <!-- Legend Overlay Bottom -->
+                        <div class="absolute bottom-3 left-3 right-3 flex flex-wrap justify-between items-center gap-2 bg-slate-950/75 backdrop-blur-md px-4 py-2 rounded-2xl border border-slate-800 text-xs pointer-events-none z-10">
+                            <div class="flex items-center gap-3">
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span> Robot (Titik A)</span>
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> Permata (Titik B)</span>
                             </div>
-                            <div class="w-full bg-slate-800 rounded-full h-2">
-                                <div class="bg-slate-400 h-2 rounded-full" style="width: 6%"></div>
-                            </div>
+                            <span class="text-slate-400">Seret skrin untuk pusing kamera 3D</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Jantina -->
-                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                <!-- Right Column: Mission Control & Question Panel (5 cols) -->
+                <div class="lg:col-span-5 bg-slate-900/90 border-2 border-slate-800 rounded-3xl p-6 shadow-xl space-y-5">
+                    <div class="flex items-center justify-between">
+                        <span id="question-badge" class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/30 text-xs font-bold">
+                            Standard 7.1.1
+                        </span>
+                        <button onclick="resetCamera()" class="text-xs text-slate-400 hover:text-white underline">
+                            Reset Kamera 3D
+                        </button>
+                    </div>
+
                     <div>
-                        <h3 class="text-lg font-bold text-white mb-5">Taburan Jantina</h3>
-                        <div class="space-y-5 text-sm">
+                        <h3 id="question-title" class="text-xl font-bold text-white mb-2">Misi 1: Jarak Mengufuk</h3>
+                        <p id="question-desc" class="text-slate-300 text-sm leading-relaxed">
+                            Robot berada di titik <strong class="text-sky-400">A(1, 2)</strong> dan permata berada di titik <strong class="text-amber-400">B(5, 2)</strong>. Berapakah unit jarak antara A dan B?
+                        </p>
+                    </div>
+
+                    <!-- Coordinate Visual Box -->
+                    <div class="bg-slate-950 rounded-2xl p-4 border border-slate-800 flex items-center justify-around text-center">
+                        <div>
+                            <div class="text-xs text-slate-400 mb-1">🤖 Robot (A)</div>
+                            <div id="coord-a" class="font-cartoon font-bold text-lg text-sky-400">(1, 2)</div>
+                        </div>
+                        <div class="text-slate-600 font-bold">➔</div>
+                        <div>
+                            <div class="text-xs text-slate-400 mb-1">💎 Permata (B)</div>
+                            <div id="coord-b" class="font-cartoon font-bold text-lg text-amber-400">(5, 2)</div>
+                        </div>
+                    </div>
+
+                    <!-- Answer Options -->
+                    <div id="options-container" class="grid grid-cols-2 gap-3">
+                        <!-- Buttons injected via JS -->
+                    </div>
+
+                    <!-- Feedback Box -->
+                    <div id="feedback-box" class="hidden rounded-2xl p-4 text-sm">
+                        <p id="feedback-text" class="font-semibold mb-1"></p>
+                        <p id="feedback-explanation" class="text-xs opacity-90"></p>
+                    </div>
+
+                    <!-- Next Button -->
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-cartoon font-bold text-base btn-3d">
+                        Soalan Seterusnya ➔
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // ==========================================
+        // 1. DATA FLASHCARD RECAP (7.1.1 - 7.1.3)
+        // ==========================================
+        const flashcardsData = [
+            {
+                id: 1,
+                topic: "7.1.1",
+                badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+                title: "Maksud Jarak (Koordinat-y Sama)",
+                front: "Bagaimanakah cara menentukan jarak mengufuk jika dua titik mempunyai koordinat-y yang sama, contohnya A(x₁, y₁) dan B(x₂, y₁)?",
+                back: "Tolak koordinat-x yang lebih kecil daripada koordinat-x yang lebih besar:\n\nJarak = x₂ − x₁\n\nContoh: A(2, 3) dan B(7, 3)\nJarak = 7 − 2 = 5 unit."
+            },
+            {
+                id: 2,
+                topic: "7.1.1",
+                badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+                title: "Maksud Jarak (Koordinat-x Sama)",
+                front: "Bagaimanakah cara menentukan jarak mencancang jika dua titik mempunyai koordinat-x yang sama, contohnya C(x₁, y₁) dan D(x₁, y₂)?",
+                back: "Tolak koordinat-y yang lebih kecil daripada koordinat-y yang lebih besar:\n\nJarak = y₂ − y₁\n\nContoh: C(4, -1) dan D(4, 5)\nJarak = 5 − (-1) = 6 unit."
+            },
+            {
+                id: 3,
+                topic: "7.1.2",
+                badgeColor: "bg-indigo-500/20 text-indigo-400 border-indigo-500/30",
+                title: "Terbitan Rumus Jarak (Teorem Pythagoras)",
+                front: "Bagaimanakah rumus jarak antara dua titik A(x₁, y₁) dan B(x₂, y₂) diterbitkan pada satah Cartes?",
+                back: "Dengan membentuk segi tiga bersudut tegak!\n• Jarak mengufuk = (x₂ − x₁)\n• Jarak mencancang = (y₂ − y₁)\n• Menggunakan Teorem Pythagoras:\n\nJarak AB = √[(x₂ − x₁)² + (y₂ − y₁)²]"
+            },
+            {
+                id: 4,
+                topic: "7.1.2",
+                badgeColor: "bg-indigo-500/20 text-indigo-400 border-indigo-500/30",
+                title: "Rumus Jarak Dua Titik",
+                front: "Nyatakan rumus rasmi untuk mengira jarak antara titik P(x₁, y₁) dan Q(x₂, y₂).",
+                back: "Jarak PQ = √[(x₂ − x₁)² + (y₂ − y₁)²]\n\nTip: Kuasa dua sentiasa menghasilkan nilai positif, jadi tertib tolakan tidak mengubah jawapan akhir."
+            },
+            {
+                id: 5,
+                topic: "7.1.3",
+                badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+                title: "Contoh Pengiraan Jarak (7.1.3)",
+                front: "Hitung jarak di antara titik P(1, 2) dan Q(4, 6).",
+                back: "Langkah penyelesaian:\nJarak = √[(4 − 1)² + (6 − 2)²]\n= √[(3)² + (4)²]\n= √[9 + 16]\n= √25 = 5 unit."
+            },
+            {
+                id: 6,
+                topic: "7.1.3",
+                badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+                title: "Jarak Melibatkan Koordinat Negatif",
+                front: "Hitung jarak di antara titik M(-2, 1) dan N(4, -7).",
+                back: "Langkah penyelesaian:\nJarak = √[(4 − (-2))² + (-7 − 1)²]\n= √[(6)² + (-8)²]\n= √[36 + 64]\n= √100 = 10 unit."
+            }
+        ];
+
+        function renderFlashcards(filter = 'all') {
+            const grid = document.getElementById('flashcard-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? flashcardsData 
+                : flashcardsData.filter(c => c.topic === filter);
+
+            filtered.forEach(card => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'perspective-1000 h-64 cursor-pointer group';
+                wrapper.onclick = () => {
+                    wrapper.querySelector('.card-inner').classList.toggle('is-flipped');
+                };
+
+                wrapper.innerHTML = `
+                    <div class="card-inner relative w-full h-full transform-style-3d">
+                        <!-- Front -->
+                        <div class="absolute inset-0 backface-hidden bg-slate-900 border-2 border-slate-800 group-hover:border-sky-500/50 rounded-3xl p-6 flex flex-col justify-between shadow-lg">
+                            <div class="flex justify-between items-center">
+                                <span class="px-2.5 py-1 rounded-full border text-xs font-bold ${card.badgeColor}">
+                                    SK ${card.topic}
+                                </span>
+                                <span class="text-xs text-slate-500">Klik pusing ↻</span>
+                            </div>
                             <div>
-                                <div class="flex justify-between text-slate-300 mb-1.5">
-                                    <span>Lelaki</span>
-                                    <span class="font-bold text-sky-400">64%</span>
-                                </div>
-                                <div class="w-full bg-slate-800 rounded-full h-3">
-                                    <div class="bg-gradient-to-r from-sky-500 to-indigo-500 h-3 rounded-full" style="width: 64%"></div>
-                                </div>
+                                <h4 class="font-cartoon font-bold text-sky-300 text-sm mb-2">${card.title}</h4>
+                                <p class="text-white font-medium text-sm sm:text-base leading-snug">${card.front}</p>
                             </div>
-                            <div>
-                                <div class="flex justify-between text-slate-300 mb-1.5">
-                                    <span>Perempuan</span>
-                                    <span class="font-bold text-pink-400">36%</span>
-                                </div>
-                                <div class="w-full bg-slate-800 rounded-full h-3">
-                                    <div class="bg-gradient-to-r from-pink-500 to-rose-400 h-3 rounded-full" style="width: 36%"></div>
-                                </div>
+                            <div class="text-right text-xs text-sky-400 font-semibold">Lihat Jawapan →</div>
+                        </div>
+
+                        <!-- Back -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-slate-800 to-indigo-950 border-2 border-indigo-500/50 rounded-3xl p-6 flex flex-col justify-between shadow-xl">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Nota & Rumus</span>
+                                <span class="text-xs text-slate-400">Klik kembali ↺</span>
                             </div>
+                            <div class="text-slate-100 text-xs sm:text-sm whitespace-pre-line leading-relaxed font-medium">
+                                ${card.back}
+                            </div>
+                            <div class="text-right text-xs text-indigo-300">Bab 7 • Matematik T2</div>
                         </div>
                     </div>
-                    <p class="text-xs text-slate-400 mt-6 pt-4 border-t border-slate-800">
-                        Audiens utama terdiri daripada golongan belia dan dewasa muda yang celik digital serta gemar membeli-belah secara dalam talian.
-                    </p>
-                </div>
+                `;
+                grid.appendChild(wrapper);
+            });
+        }
 
-                <!-- Lokasi -->
-                <div class="glass-card rounded-2xl p-6">
-                    <h3 class="text-lg font-bold text-white mb-5">Lokasi Utama</h3>
-                    <ul class="space-y-3.5 text-sm">
-                        <li class="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/50">
-                            <span class="font-medium text-slate-200">🇲🇾 Malaysia</span>
-                            <span class="font-bold text-sky-400">78%</span>
-                        </li>
-                        <li class="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/50">
-                            <span class="font-medium text-slate-200">🇮🇩 Indonesia</span>
-                            <span class="font-bold text-indigo-400">12%</span>
-                        </li>
-                        <li class="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/50">
-                            <span class="font-medium text-slate-200">🇧🇳 Brunei & 🇸🇬 Singapura</span>
-                            <span class="font-bold text-pink-400">7%</span>
-                        </li>
-                        <li class="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/50">
-                            <span class="font-medium text-slate-200">🌍 Lain-lain</span>
-                            <span class="font-bold text-slate-400">3%</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+        function filterCards(topic) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+            const activeBtn = document.getElementById(`filter-${topic}`);
+            activeBtn.classList.remove('bg-slate-800', 'text-slate-300');
+            activeBtn.classList.add('bg-indigo-600', 'text-white');
+            renderFlashcards(topic);
+        }
 
-    <!-- Pakej Tajaan & Kolaborasi -->
-    <section id="pakej" class="py-16 bg-slate-900/40 border-t border-slate-800/60">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <h2 class="text-3xl font-bold text-white mb-3">Pakej Kerjasama & Tajaan</h2>
-                <p class="text-slate-400 text-sm sm:text-base">Pilihan integrasi jenama yang direka khas untuk memaksimumkan pulangan pelaburan (ROI) kempen anda.</p>
-            </div>
+        // ==========================================
+        // 2. DATA SOALAN GAME 3D (7.1.1 - 7.1.3)
+        // ==========================================
+        const questions = [
+            {
+                standard: "7.1.1 Maksud Jarak",
+                title: "Misi 1: Laluan Mengufuk",
+                desc: "Robot berada di titik A(-3, 2) dan Permata berada di titik B(4, 2). Kedua-duanya mempunyai koordinat-y yang sama. Berapakah jarak antara A dan B?",
+                ax: -3, ay: 2,
+                bx: 4, by: 2,
+                options: ["5 unit", "7 unit", "1 unit", "8 unit"],
+                correct: "7 unit",
+                explanation: "Kerana koordinat-y sama (2), Jarak = 4 − (-3) = 7 unit."
+            },
+            {
+                standard: "7.1.1 Maksud Jarak",
+                title: "Misi 2: Laluan Mencancang",
+                desc: "Robot bergerak dari titik A(2, -4) ke Permata di titik B(2, 3). Berapakah jarak mencancang yang perlu dilalui robot?",
+                ax: 2, ay: -4,
+                bx: 2, by: 3,
+                options: ["7 unit", "1 unit", "6 unit", "9 unit"],
+                correct: "7 unit",
+                explanation: "Kerana koordinat-x sama (2), Jarak = 3 − (-4) = 7 unit."
+            },
+            {
+                standard: "7.1.2 Rumus Jarak",
+                title: "Misi 3: Mengenal Pasti Rumus",
+                desc: "Robot di A(1, 1) ingin menuju ke B(4, 5) secara menyerong. Manakah pengiraan yang betul menggunakan rumus jarak?",
+                ax: 1, ay: 1,
+                bx: 4, by: 5,
+                options: ["√[(4-1)² + (5-1)²]", "√[(4+1)² + (5+1)²]", "(4-1) + (5-1)", "√[(4-1)² - (5-1)²]"],
+                correct: "√[(4-1)² + (5-1)²]",
+                explanation: "Rumus jarak ialah √[(x₂ − x₁)² + (y₂ − y₁)²] = √[(4-1)² + (5-1)²]."
+            },
+            {
+                standard: "7.1.3 Menentukan Jarak",
+                title: "Misi 4: Pintasan Segi Tiga 3-4-5",
+                desc: "Hitung jarak terpendek dari Robot A(1, 1) terus ke Permata B(4, 5).",
+                ax: 1, ay: 1,
+                bx: 4, by: 5,
+                options: ["5 unit", "7 unit", "25 unit", "6 unit"],
+                correct: "5 unit",
+                explanation: "Jarak = √[(4−1)² + (5−1)²] = √[3² + 4²] = √25 = 5 unit."
+            },
+            {
+                standard: "7.1.3 Menentukan Jarak",
+                title: "Misi 5: Merentas Asalan",
+                desc: "Robot berada di A(-3, -2) dan Permata berada di B(3, 6). Kira jarak antara kedua-dua titik ini.",
+                ax: -3, ay: -2,
+                bx: 3, by: 6,
+                options: ["10 unit", "8 unit", "14 unit", "100 unit"],
+                correct: "10 unit",
+                explanation: "Jarak = √[(3 − (-3))² + (6 − (-2))²] = √[6² + 8²] = √100 = 10 unit."
+            },
+            {
+                standard: "7.1.3 Menentukan Jarak",
+                title: "Misi 6: Cabaran Terakhir!",
+                desc: "Robot berada di A(-6, 4) dan Permata berada di B(6, -1). Berapakah jarak tepat antara Robot dan Permata?",
+                ax: -6, ay: 4,
+                bx: 6, by: -1,
+                options: ["13 unit", "17 unit", "12 unit", "15 unit"],
+                correct: "13 unit",
+                explanation: "Jarak = √[(6 − (-6))² + (-1 − 4)²] = √[12² + (-5)²] = √[144 + 25] = √169 = 13 unit."
+            }
+        ];
 
-            <div class="grid md:grid-cols-3 gap-6">
-                <!-- Pakej 1 -->
-                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Pakej Asas</span>
-                        <h3 class="text-2xl font-bold text-white mt-1 mb-2">Shoutout & Integrasi</h3>
-                        <p class="text-slate-400 text-sm mb-6">Sesuai untuk kesedaran jenama pantas dan promosi aplikasi/produk.</p>
-                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
-                            <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> Segmen tajaan 15–30 saat dalam video Recap / Game T2</li>
-                            <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> Pautan produk di ruangan deskripsi & komen tersemat</li>
-                            <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> Paparan logo jenama pada skrin</li>
-                        </ul>
-                    </div>
-                    <a href="#hubungi" class="block text-center w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition">
-                        Minta Sebut Harga
-                    </a>
-                </div>
+        let currentQIndex = 0;
+        let score = 0;
+        let answered = false;
 
-                <!-- Pakej 2 (Popular) -->
-                <div class="glass-card rounded-2xl p-6 border-sky-500/50 relative flex flex-col justify-between shadow-lg shadow-sky-950/40">
-                    <span class="absolute -top-3 right-6 bg-gradient-to-r from-sky-500 to-indigo-500 text-white text-[11px] font-bold uppercase px-3 py-1 rounded-full">
-                        Paling Popular
-                    </span>
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Pakej Eksklusif</span>
-                        <h3 class="text-2xl font-bold text-white mt-1 mb-2">Video Dedikasi Khas</h3>
-                        <p class="text-slate-400 text-sm mb-6">Kandungan penuh yang dibina khusus mengikut jalan cerita jenama anda.</p>
-                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
-                            <li class="flex items-start gap-2"><span class="text-indigo-400">✓</span> 1 Video penuh (Kartun 3D Khas / Ulasan Game T2)</li>
-                            <li class="flex items-start gap-2"><span class="text-indigo-400">✓</span> Siaran silang (cross-post) di YouTube, TikTok & Reels</li>
-                            <li class="flex items-start gap-2"><span class="text-indigo-400">✓</span> Pautan bio & kod promo eksklusif selama 30 hari</li>
-                            <li class="flex items-start gap-2"><span class="text-indigo-400">✓</span> Laporan analitik penuh selepas 14 hari</li>
-                        </ul>
-                    </div>
-                    <a href="#hubungi" class="block text-center w-full py-2.5 rounded-xl glow-button text-white font-bold text-sm transition">
-                        Tempah Slot Kempen
-                    </a>
-                </div>
+        // ==========================================
+        // 3. THREE.JS 3D CARTOON SCENE SETUP
+        // ==========================================
+        let scene, camera, renderer, robotGroup, gemMesh, pathLine, triangleLines;
+        let isDragging = false;
+        let prevMouse = { x: 0, y: 0 };
+        let cameraAngle = { theta: 0.4, phi: 0.85, radius: 18 };
+        let robotTargetPos = new THREE.Vector3(0, 0, 0);
+        let isMovingRobot = false;
 
-                <!-- Pakej 3 -->
-                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-pink-400">Pakej Korporat</span>
-                        <h3 class="text-2xl font-bold text-white mt-1 mb-2">Duta & Kempen Siri</h3>
-                        <p class="text-slate-400 text-sm mb-6">Kerjasama jangka panjang untuk impak berterusan dan kesetiaan pengguna.</p>
-                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
-                            <li class="flex items-start gap-2"><span class="text-pink-400">✓</span> 3–4 Video bersiri bertema (Kartun 3D + Recap + Game)</li>
-                            <li class="flex items-start gap-2"><span class="text-pink-400">✓</span> Watak maskot/produk dimasukkan ke dalam dunia 3D</li>
-                            <li class="flex items-start gap-2"><span class="text-pink-400">✓</span> Hak penggunaan klip untuk iklan berbayar (Spark Ads)</li>
-                        </ul>
-                    </div>
-                    <a href="#hubungi" class="block text-center w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition">
-                        Bincang Kempen
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+        function init3D() {
+            const container = document.getElementById('canvas-container');
+            if (!container || renderer) return;
 
-    <!-- Hubungi Kami -->
-    <section id="hubungi" class="py-20 border-t border-slate-800/60">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="glass-card rounded-3xl p-8 sm:p-12">
-                <h2 class="text-3xl font-bold text-white mb-4">Sedia Untuk Bekerjasama?</h2>
-                <p class="text-slate-400 max-w-xl mx-auto mb-8 text-sm sm:text-base">
-                    Hubungi pasukan pengurusan kami untuk mendapatkan kadar harga terkini, jadual slot kandungan, dan cadangan konsep kreatif untuk jenama anda.
-                </p>
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <a href="mailto:kerjasama@kartun3drecap.my" class="w-full sm:w-auto px-6 py-3.5 rounded-xl glow-button text-white font-bold text-sm transition">
-                        ✉ kerjasama@kartun3drecap.my
-                    </a>
-                    <a href="https://wa.me/60123456789" target="_blank" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
-                        💬 WhatsApp Pengurusan
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x0f172a);
+            scene.fog = new THREE.Fog(0x0f172a, 18, 42);
 
-    <!-- Footer -->
-    <footer class="py-8 border-t border-slate-800/80 text-center text-xs text-slate-500">
-        <div class="max-w-6xl mx-auto px-4">
-            <p>© 2026 Kartun 3D, Recap & Game T2. Hak Cipta Terpelihara.</p>
-        </div>
-    </footer>
+            camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+            updateCameraPosition();
 
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.shadowMap.enabled = true;
+            container.appendChild(renderer.domElement);
+
+            // Lights (Vibrant Cartoon Lighting)
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
+            scene.add(ambientLight);
+
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+            dirLight.position.set(10, 18, 12);
+            dirLight.castShadow = true;
+            scene.add(dirLight);
+
+            const rimLight = new THREE.PointLight(0x38bdf8, 0.8, 30);
+            rimLight.position.set(-10, 8, -10);
+            scene.add(rimLight);
+
+            // 3D Cartoon Island Board (Satah Cartes -8 hingga +8)
+            const boardGeo = new THREE.BoxGeometry(17, 0.8, 17);
+            const boardMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+            const board = new THREE.Mesh(boardGeo, boardMat);
+            board.position.y = -0.45;
+            board.receiveShadow = true;
+            scene.add(board);
+
+            // Grid Helper
+            const gridHelper = new THREE.GridHelper(16, 16, 0x475569, 0x334155);
+            gridHelper.position.y = 0.01;
+            scene.add(gridHelper);
+
+            // Paksi-X (Merah/Jambu) & Paksi-Y (Biru) dalam 3D (X = x, Z = -y)
+            const axisXGeo = new THREE.BoxGeometry(16.2, 0.08, 0.12);
+            const axisXMat = new THREE.MeshBasicMaterial({ color: 0xf43f5e });
+            const axisX = new THREE.Mesh(axisXGeo, axisXMat);
+            axisX.position.y = 0.03;
+            scene.add(axisX);
+
+            const axisYGeo = new THREE.BoxGeometry(0.12, 0.08, 16.2);
+            const axisYMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+            const axisY = new THREE.Mesh(axisYGeo, axisYMat);
+            axisY.position.y = 0.03;
+            scene.add(axisY);
+
+            // Build 3D Cute Cartoon Robot (Point A)
+            robotGroup = new THREE.Group();
+            
+            // Body
+            const bodyMesh = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.45, 0.55, 0.8, 16),
+                new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 })
+            );
+            bodyMesh.position.y = 0.5;
+            bodyMesh.castShadow = true;
+            robotGroup.add(bodyMesh);
+
+            // Head
+            const headMesh = new THREE.Mesh(
+                new THREE.BoxGeometry(0.75, 0.6, 0.65),
+                new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.2 })
+            );
+            headMesh.position.y = 1.25;
+            headMesh.castShadow = true;
+            robotGroup.add(headMesh);
+
+            // Visor / Eyes
+            const visorMesh = new THREE.Mesh(
+                new THREE.BoxGeometry(0.6, 0.22, 0.1),
+                new THREE.MeshBasicMaterial({ color: 0x0f172a })
+            );
+            visorMesh.position.set(0, 1.25, 0.32);
+            robotGroup.add(visorMesh);
+
+            const eyeLeft = new THREE.Mesh(
+                new THREE.SphereGeometry(0.06, 8, 8),
+                new THREE.MeshBasicMaterial({ color: 0x34d399 })
+            );
+            eyeLeft.position.set(-0.15, 1.25, 0.37);
+            robotGroup.add(eyeLeft);
+
+            const eyeRight = eyeLeft.clone();
+            eyeRight.position.set(0.15, 1.25, 0.37);
+            robotGroup.add(eyeRight);
+
+            // Antenna
+            const antenna = new THREE.Mesh(
+                new THREE.SphereGeometry(0.12, 12, 12),
+                new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 0.5 })
+            );
+            antenna.position.y = 1.75;
+            robotGroup.add(antenna);
+
+            scene.add(robotGroup);
+
+            // Build 3D Spinning Gem (Point B)
+            const gemGeo = new THREE.OctahedronGeometry(0.55, 0);
+            const gemMat = new THREE.MeshStandardMaterial({
+                color: 0xfbbf24,
+                emissive: 0xd97706,
+                emissiveIntensity: 0.4,
+                roughness: 0.15,
+                metalness: 0.3
+            });
+            gemMesh = new THREE.Mesh(gemGeo, gemMat);
+            gemMesh.position.y = 0.8;
+            gemMesh.castShadow = true;
+            scene.add(gemMesh);
+
+            // Mouse/Touch Camera Orbit Controls
+            const dom = renderer.domElement;
+            dom.addEventListener('mousedown', e => { isDragging = true; prevMouse = { x: e.clientX, y: e.clientY }; });
+            window.addEventListener('mouseup', () => { isDragging = false; });
+            window.addEventListener('mousemove', e => {
+                if (!isDragging) return;
+                const dx = e.clientX - prevMouse.x;
+                const dy = e.clientY - prevMouse.y;
+                cameraAngle.theta -= dx * 0.01;
+                cameraAngle.phi = Math.max(0.35, Math.min(1.4, cameraAngle.phi - dy * 0.01));
+                prevMouse = { x: e.clientX, y: e.clientY };
+                updateCameraPosition();
+            });
+
+            // Touch support
+            dom.addEventListener('touchstart', e => {
+                if (e.touches.length === 1) {
+                    isDragging = true;
+                    prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                }
+            });
+            window.addEventListener('touchend', () => { isDragging = false; });
+            window.addEventListener('touchmove', e => {
+                if (!isDragging || e.touches.length !== 1) return;
+                const dx = e.touches[0].clientX - prevMouse.x;
+                const dy = e.touches[0].clientY - prevMouse.y;
+                cameraAngle.theta -= dx * 0.01;
+                cameraAngle.phi = Math.max(0.35, Math.min(1.4, cameraAngle.phi - dy * 0.01));
+                prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                updateCameraPosition();
+            });
+
+            window.addEventListener('resize', () => {
+                if (!container) return;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            loadQuestion(0);
+            animate3D();
+        }
+
+        function updateCameraPosition() {
+            if (!camera) return;
+            camera.position.x = cameraAngle.radius * Math.sin(cameraAngle.phi) * Math.sin(cameraAngle.theta);
+            camera.position.y = cameraAngle.radius * Math.cos(cameraAngle.phi);
+            camera.position.z = cameraAngle.radius * Math.sin(cameraAngle.phi) * Math.cos(cameraAngle.theta);
+            camera.lookAt(0, 0.5, 0);
+        }
+
+        function resetCamera() {
+            cameraAngle = { theta: 0.4, phi: 0.85, radius: 18 };
+            updateCameraPosition();
+        }
+
+        function update3DObjects(ax, ay, bx, by) {
+            if (!scene) return;
+            // In 3D space: Cartes X -> Three X, Cartes Y -> Three -Z
+            const posA = new THREE.Vector3(ax, 0, -ay);
+            const posB = new THREE.Vector3(bx, 0, -by);
+
+            robotGroup.position.copy(posA);
+            robotTargetPos.copy(posA);
+            isMovingRobot = false;
+
+            // Face the gem
+            robotGroup.lookAt(posB.x, 0, posB.z);
+
+            gemMesh.position.set(posB.x, 0.85, posB.z);
+
+            // Remove old lines
+            if (pathLine) scene.remove(pathLine);
+            if (triangleLines) scene.remove(triangleLines);
+
+            // Direct Path Line (Hypotenuse / Distance)
+            const points = [
+                new THREE.Vector3(posA.x, 0.15, posA.z),
+                new THREE.Vector3(posB.x, 0.15, posB.z)
+            ];
+            const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
+            const lineMat = new THREE.LineBasicMaterial({ color: 0xfbbf24, linewidth: 3 });
+            pathLine = new THREE.Line(lineGeo, lineMat);
+            scene.add(pathLine);
+
+            // Right-Angle Helper Lines (Mengufuk & Mencancang) if diagonal
+            if (ax !== bx && ay !== by) {
+                const corner = new THREE.Vector3(posB.x, 0.12, posA.z);
+                const triPoints = [
+                    new THREE.Vector3(posA.x, 0.12, posA.z),
+                    corner,
+                    new THREE.Vector3(posB.x, 0.12, posB.z)
+                ];
+                const triGeo = new THREE.BufferGeometry().setFromPoints(triPoints);
+                const triMat = new THREE.LineDashedMaterial({ color: 0x38bdf8, dashSize: 0.3, gapSize: 0.2 });
+                triangleLines = new THREE.Line(triGeo, triMat);
+                triangleLines.computeLineDistances();
+                scene.add(triangleLines);
+            }
+        }
+
+        let clock = new THREE.Clock();
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            const elapsed = clock.getElapsedTime();
+
+            if (gemMesh) {
+                gemMesh.rotation.y = elapsed * 2;
+                gemMesh.position.y = 0.85 + Math.sin(elapsed * 3) * 0.15;
+            }
+
+            if (robotGroup) {
+                if (isMovingRobot) {
+                    robotGroup.position.lerp(robotTargetPos, 0.08);
+                    robotGroup.position.y = Math.abs(Math.sin(elapsed * 12)) * 0.3;
+                } else {
+                    robotGroup.position.y = Math.abs(Math.sin(elapsed * 3)) * 0.08;
+                }
+            }
+
+            if (renderer && scene && camera) {
+                renderer.render(scene, camera);
+            }
+        }
+
+        // ==========================================
+        // 4. GAME LOGIC & UI INTERACTION
+        // ==========================================
+        function loadQuestion(index) {
+            answered = false;
+            const q = questions[index];
+
+            document.getElementById('level-display').textContent = index + 1;
+            document.getElementById('question-badge').textContent = `Standard ${q.standard}`;
+            document.getElementById('question-title').textContent = q.title;
+            document.getElementById('question-desc').textContent = q.desc;
+            document.getElementById('coord-a').textContent = `(${q.ax}, ${q.ay})`;
+            document.getElementById('coord-b').textContent = `(${q.bx}, ${q.by})`;
+
+            const feedbackBox = document.getElementById('feedback-box');
+            feedbackBox.classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'p-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border-2 border-slate-700 text-white font-cartoon font-semibold text-sm sm:text-base transition text-center';
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(opt, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            update3DObjects(q.ax, q.ay, q.bx, q.by);
+        }
+
+        function checkAnswer(selected, btnElement) {
+            if (answered) return;
+            answered = true;
+
+            const q = questions[currentQIndex];
+            const isCorrect = selected === q.correct;
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackText = document.getElementById('feedback-text');
+            const feedbackExp = document.getElementById('feedback-explanation');
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-950/80', 'border-emerald-500', 'text-emerald-200', 'bg-rose-950/80', 'border-rose-500', 'text-rose-200');
+
+            if (isCorrect) {
+                score += 100;
+                document.getElementById('score-display').textContent = score;
+                btnElement.classList.remove('bg-slate-800', 'border-slate-700');
+                btnElement.classList.add('bg-emerald-600', 'border-emerald-400');
+
+                feedbackBox.classList.add('bg-emerald-950/80', 'border', 'border-emerald-500', 'text-emerald-200');
+                feedbackText.textContent = "🎉 Tepat Sekali! Robot berjaya mencapai Permata!";
+                
+                // Animate robot moving to Gem B
+                robotTargetPos.set(q.bx, 0, -q.by);
+                isMovingRobot = true;
+            } else {
+                btnElement.classList.remove('bg-slate-800', 'border-slate-700');
+                btnElement.classList.add('bg-rose-600', 'border-rose-400');
+
+                feedbackBox.classList.add('bg-rose-950/80', 'border', 'border-rose-500', 'text-rose-200');
+                feedbackText.textContent = `❌ Kurang Tepat! Jawapan sebenar ialah ${q.correct}.`;
+            }
+
+            feedbackExp.textContent = q.explanation;
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.textContent = currentQIndex < questions.length - 1 ? "Soalan Seterusnya ➔" : "Lihat Keputusan Akhir 🏆";
+        }
+
+        function nextQuestion() {
+            if (currentQIndex < questions.length - 1) {
+                currentQIndex++;
+                loadQuestion(currentQIndex);
+            } else {
+                // End of Game Summary
+                const container = document.getElementById('options-container');
+                document.getElementById('question-title').textContent = "Tahniah! Semua Misi Selesai!";
+                document.getElementById('question-desc').textContent = `Anda telah menamatkan semua cabaran jarak koordinat 7.1.1 – 7.1.3 dengan jumlah markah ${score} / ${questions.length * 100}!`;
+                container.innerHTML = `
+                    <button onclick="restartGame()" class="col-span-2 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-cartoon font-bold text-base btn-3d-amber">
+                        🔄 Main Semula Misi
+                    </button>
+                `;
+                document.getElementById('feedback-box').classList.add('hidden');
+                document.getElementById('next-btn').classList.add('hidden');
+            }
+        }
+
+        function restartGame() {
+            currentQIndex = 0;
+            score = 0;
+            document.getElementById('score-display').textContent = score;
+            loadQuestion(0);
+        }
+
+        // ==========================================
+        // 5. TAB SWITCHER (RECAP vs 3D GAME)
+        // ==========================================
+        function switchMode(mode) {
+            const secRecap = document.getElementById('section-recap');
+            const secGame = document.getElementById('section-game');
+            const tabRecap = document.getElementById('tab-recap');
+            const tabGame = document.getElementById('tab-game');
+
+            if (mode === 'recap') {
+                secRecap.classList.remove('hidden');
+                secGame.classList.add('hidden');
+                tabRecap.classList.add('bg-sky-500', 'text-white', 'shadow');
+                tabRecap.classList.remove('text-slate-300');
+                tabGame.classList.remove('bg-sky-500', 'text-white', 'shadow');
+                tabGame.classList.add('text-slate-300');
+            } else {
+                secRecap.classList.add('hidden');
+                secGame.classList.remove('hidden');
+                tabGame.classList.add('bg-sky-500', 'text-white', 'shadow');
+                tabGame.classList.remove('text-slate-300');
+                tabRecap.classList.remove('bg-sky-500', 'text-white', 'shadow');
+                tabRecap.classList.add('text-slate-300');
+
+                // Initialize 3D canvas after container becomes visible
+                setTimeout(() => {
+                    if (!renderer) {
+                        init3D();
+                    } else {
+                        const container = document.getElementById('canvas-container');
+                        camera.aspect = container.clientWidth / container.clientHeight;
+                        camera.updateProjectionMatrix();
+                        renderer.setSize(container.clientWidth, container.clientHeight);
+                    }
+                }, 50);
+            }
+        }
+
+        // Initialize Flashcards on load
+        renderFlashcards('all');
+    </script>
 </body>
 </html>
