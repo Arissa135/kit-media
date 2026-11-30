@@ -179,10 +179,10 @@
 
             <!-- CTA to Game -->
             <div class="bg-gradient-to-r from-pink-100 via-purple-100 to-sky-100 border-2 border-purple-200 rounded-3xl p-6 text-center mt-8 shadow-sm">
-                <h3 class="text-xl font-bold text-slate-800 mb-2">Sudah bersedia menguji kemahiran 7.1.1 – 7.1.3 anda?</h3>
-                <p class="text-slate-600 text-sm mb-4">Bantu RoboCartes mengumpul Permata di atas Satah Cartes 3D bergrid jelas dan hantar markah terus ke Google Sheet guru!</p>
+                <h3 class="text-xl font-bold text-slate-800 mb-2">Sudah bersedia menyahut 15 cabaran (Mudah, Sederhana & Tinggi)?</h3>
+                <p class="text-slate-600 text-sm mb-4">Bantu RoboCartes mengumpul Permata di atas Satah Cartes 3D. Gunakan butang <strong>Hint</strong> jika perlukan bantuan!</p>
                 <button onclick="playClick(); switchMode('game')" class="px-7 py-3.5 rounded-2xl btn-pastel-mint font-cartoon font-bold text-base">
-                    Mula Misi Memburu Permata 🚀
+                    Mula Misi Memburu Permata (15 Soalan) 🚀
                 </button>
             </div>
         </section>
@@ -195,7 +195,7 @@
                 
                 <!-- Left Column: 3D Cartoon Viewport (7 cols) -->
                 <div class="lg:col-span-7 space-y-3">
-                    <div class="relative w-full h-[400px] sm:h-[480px] bg-sky-50 rounded-3xl border-4 border-white shadow-xl overflow-hidden" id="canvas-container">
+                    <div class="relative w-full h-[410px] sm:h-[500px] bg-sky-50 rounded-3xl border-4 border-white shadow-xl overflow-hidden" id="canvas-container">
                         <!-- HUD Overlay inside 3D Canvas -->
                         <div class="absolute top-3 left-3 right-3 flex justify-between items-center pointer-events-none z-10">
                             <div class="bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-2xl border-2 border-amber-200 flex items-center gap-2 shadow-sm">
@@ -203,7 +203,7 @@
                                 <span class="font-cartoon font-bold text-slate-800 text-sm">Markah: <span id="score-display" class="text-amber-600">0</span></span>
                             </div>
                             <div class="bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-2xl border-2 border-purple-200 shadow-sm">
-                                <span class="font-cartoon font-bold text-purple-700 text-sm">Soalan <span id="level-display">1</span> / 6</span>
+                                <span class="font-cartoon font-bold text-purple-700 text-sm">Soalan <span id="level-display">1</span> / 15</span>
                             </div>
                         </div>
 
@@ -221,33 +221,49 @@
                 </div>
 
                 <!-- Right Column: Mission Control & Question Panel (5 cols) -->
-                <div class="lg:col-span-5 bg-white/95 border-4 border-pink-100 rounded-3xl p-6 shadow-xl space-y-5">
-                    <div class="flex items-center justify-between">
-                        <span id="question-badge" class="px-3.5 py-1 rounded-full bg-purple-100 text-purple-700 border border-purple-300 text-xs font-bold">
-                            Standard 7.1.1
-                        </span>
+                <div class="lg:col-span-5 bg-white/95 border-4 border-pink-100 rounded-3xl p-6 shadow-xl space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <span id="difficulty-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold">
+                                🟢 Aras Mudah
+                            </span>
+                            <span id="question-badge" class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 border border-purple-300 text-xs font-bold">
+                                SK 7.1.1
+                            </span>
+                        </div>
                         <button onclick="playClick(); resetCamera()" class="text-xs font-semibold text-sky-600 hover:text-sky-800 underline">
                             Reset Kamera 3D
                         </button>
                     </div>
 
                     <div>
-                        <h3 id="question-title" class="text-xl font-bold text-slate-800 mb-2">Misi 1: Laluan Mengufuk</h3>
+                        <h3 id="question-title" class="text-xl font-bold text-slate-800 mb-1.5">Misi 1: Laluan Mengufuk</h3>
                         <p id="question-desc" class="text-slate-600 text-sm leading-relaxed">
                             RoboCartes berada di titik A(-3, 2) dan Permata berada di titik B(4, 2). Berapakah unit jarak antara A dan B?
                         </p>
                     </div>
 
                     <!-- Coordinate Visual Box -->
-                    <div class="bg-gradient-to-r from-sky-50 to-pink-50 rounded-2xl p-4 border-2 border-sky-100 flex items-center justify-around text-center">
+                    <div class="bg-gradient-to-r from-sky-50 to-pink-50 rounded-2xl p-3.5 border-2 border-sky-100 flex items-center justify-around text-center">
                         <div>
-                            <div class="text-xs font-bold text-sky-700 mb-1">🤖 RoboCartes (Titik A)</div>
-                            <div id="coord-a" class="font-cartoon font-bold text-xl text-sky-600">(-3, 2)</div>
+                            <div class="text-xs font-bold text-sky-700 mb-0.5">🤖 RoboCartes (Titik A)</div>
+                            <div id="coord-a" class="font-cartoon font-bold text-lg sm:text-xl text-sky-600">(-3, 2)</div>
                         </div>
                         <div class="text-purple-400 font-bold text-xl">➔</div>
                         <div>
-                            <div class="text-xs font-bold text-pink-700 mb-1">💎 Permata (Titik B)</div>
-                            <div id="coord-b" class="font-cartoon font-bold text-xl text-pink-600">(4, 2)</div>
+                            <div class="text-xs font-bold text-pink-700 mb-0.5">💎 Permata (Titik B)</div>
+                            <div id="coord-b" class="font-cartoon font-bold text-lg sm:text-xl text-pink-600">(4, 2)</div>
+                        </div>
+                    </div>
+
+                    <!-- Hint Button & Box -->
+                    <div class="space-y-2">
+                        <button id="hint-btn" onclick="toggleHint()" class="w-full py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 text-amber-800 font-cartoon font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+                            💡 Perlukan Hint / Petunjuk? Klik Sini
+                        </button>
+                        <div id="hint-box" class="hidden rounded-2xl p-3.5 bg-amber-50/95 border-2 border-amber-200 text-amber-900 text-xs leading-relaxed">
+                            <span class="font-bold block mb-1">💡 Petunjuk Langkah Penyelesaian:</span>
+                            <p id="hint-text"></p>
                         </div>
                     </div>
 
@@ -256,10 +272,10 @@
                         <!-- Buttons injected via JS -->
                     </div>
 
-                    <!-- Feedback Box -->
+                    <!-- Feedback Box (If Wrong) -->
                     <div id="feedback-box" class="hidden rounded-2xl p-4 text-sm">
                         <p id="feedback-text" class="font-bold mb-1"></p>
-                        <p id="feedback-explanation" class="text-xs opacity-90"></p>
+                        <p id="feedback-explanation" class="text-xs opacity-90 leading-relaxed"></p>
                     </div>
 
                     <!-- Next Button -->
@@ -423,6 +439,12 @@
         function playClick() {
             if (!audioEnabled) return;
             playTone(660, 'sine', 0.08, 0.12);
+        }
+
+        function playHintSound() {
+            if (!audioEnabled) return;
+            playTone(587.33, 'sine', 0.12, 0.14, 0);
+            playTone(880, 'sine', 0.18, 0.14, 0.08);
         }
 
         function playFlipSound() {
@@ -599,68 +621,226 @@
         }
 
         // ==========================================
-        // 2. DATA SOALAN GAME 3D (7.1.1 - 7.1.3)
+        // 2. DATA 15 SOALAN MENGIKUT ARAS (7.1.1 - 7.1.3)
+        //    - 5 Aras Mudah (Soalan 1 - 5)
+        //    - 5 Aras Sederhana (Soalan 6 - 10)
+        //    - 5 Aras Tinggi (Soalan 11 - 15)
         // ==========================================
         const questions = [
+            // --- ARAS MUDAH (5 SOALAN) ---
             {
-                standard: "7.1.1 Maksud Jarak",
-                title: "Misi 1: Laluan Mengufuk",
-                desc: "RoboCartes berada di titik A(-3, 2) dan Permata berada di titik B(4, 2). Kedua-duanya mempunyai koordinat-y yang sama. Berapakah jarak antara A dan B?",
+                level: "Aras Mudah",
+                levelStyle: "bg-emerald-100 text-emerald-800 border-emerald-300",
+                levelIcon: "🟢",
+                standard: "SK 7.1.1",
+                title: "Misi 1: Laluan Mengufuk Positif",
+                desc: "RoboCartes di A(1, 3) ingin mengambil Permata di B(6, 3). Kedua-dua titik berada pada garis mengufuk yang sama. Berapakah jaraknya?",
+                ax: 1, ay: 3,
+                bx: 6, by: 3,
+                hint: "Perhatikan koordinat-y kedua-dua titik adalah sama (y = 3). Anda hanya perlu menolak koordinat-x yang besar dengan koordinat-x yang kecil: 6 − 1.",
+                options: ["5 unit", "7 unit", "3 unit", "6 unit"],
+                correct: "5 unit",
+                explanation: "Kerana koordinat-y sama (3), Jarak = 6 − 1 = 5 unit."
+            },
+            {
+                level: "Aras Mudah",
+                levelStyle: "bg-emerald-100 text-emerald-800 border-emerald-300",
+                levelIcon: "🟢",
+                standard: "SK 7.1.1",
+                title: "Misi 2: Laluan Mencancang Positif",
+                desc: "RoboCartes bergerak menegak dari A(4, 1) ke Permata di B(4, 7). Hitung jarak pergerakan RoboCartes.",
+                ax: 4, ay: 1,
+                bx: 4, by: 7,
+                hint: "Koordinat-x bagi kedua-dua titik adalah sama (x = 4). Tolakkan koordinat-y atas dengan koordinat-y bawah: 7 − 1.",
+                options: ["6 unit", "8 unit", "4 unit", "3 unit"],
+                correct: "6 unit",
+                explanation: "Kerana koordinat-x sama (4), Jarak = 7 − 1 = 6 unit."
+            },
+            {
+                level: "Aras Mudah",
+                levelStyle: "bg-emerald-100 text-emerald-800 border-emerald-300",
+                levelIcon: "🟢",
+                standard: "SK 7.1.1",
+                title: "Misi 3: Merentas Paksi-y",
+                desc: "RoboCartes berada di titik A(-3, 2) dan Permata berada di titik B(4, 2). Berapakah unit jarak antara A dan B?",
                 ax: -3, ay: 2,
                 bx: 4, by: 2,
-                options: ["5 unit", "7 unit", "1 unit", "8 unit"],
+                hint: "Koordinat-y sama (2). Kira beza nilai x: 4 − (-3). Ingat bahawa tolak nombor negatif menjadi tambah (4 + 3).",
+                options: ["7 unit", "1 unit", "5 unit", "6 unit"],
                 correct: "7 unit",
-                explanation: "Kerana koordinat-y sama (2), Jarak = 4 − (-3) = 7 unit."
+                explanation: "Jarak mengufuk = 4 − (-3) = 4 + 3 = 7 unit."
             },
             {
-                standard: "7.1.1 Maksud Jarak",
-                title: "Misi 2: Laluan Mencancang",
-                desc: "RoboCartes bergerak dari titik A(2, -4) ke Permata di titik B(2, 3). Berapakah jarak mencancang yang perlu dilalui RoboCartes?",
+                level: "Aras Mudah",
+                levelStyle: "bg-emerald-100 text-emerald-800 border-emerald-300",
+                levelIcon: "🟢",
+                standard: "SK 7.1.1",
+                title: "Misi 4: Merentas Paksi-x",
+                desc: "RoboCartes di A(2, -4) perlu naik ke Permata di B(2, 3). Berapakah jarak mencancang antara dua titik ini?",
                 ax: 2, ay: -4,
                 bx: 2, by: 3,
-                options: ["7 unit", "1 unit", "6 unit", "9 unit"],
+                hint: "Koordinat-x sama (2). Kira beza nilai y: 3 − (-4) = 3 + 4.",
+                options: ["7 unit", "1 unit", "5 unit", "8 unit"],
                 correct: "7 unit",
-                explanation: "Kerana koordinat-x sama (2), Jarak = 3 − (-4) = 7 unit."
+                explanation: "Jarak mencancang = 3 − (-4) = 3 + 4 = 7 unit."
             },
             {
-                standard: "7.1.2 Rumus Jarak",
-                title: "Misi 3: Mengenal Pasti Rumus",
-                desc: "RoboCartes di A(1, 1) ingin memburu Permata di B(4, 5) secara menyerong. Manakah pengiraan yang betul menggunakan rumus jarak?",
+                level: "Aras Mudah",
+                levelStyle: "bg-emerald-100 text-emerald-800 border-emerald-300",
+                levelIcon: "🟢",
+                standard: "SK 7.1.2",
+                title: "Misi 5: Asas Segi Tiga Bersudut Tegak",
+                desc: "Untuk bergerak dari A(1, 1) ke B(5, 4), RoboCartes membentuk segi tiga bersudut tegak. Berapakah jarak mengufuk dan jarak mencancangnya?",
                 ax: 1, ay: 1,
-                bx: 4, by: 5,
-                options: ["√[(4-1)² + (5-1)²]", "√[(4+1)² + (5+1)²]", "(4-1) + (5-1)", "√[(4-1)² - (5-1)²]"],
-                correct: "√[(4-1)² + (5-1)²]",
-                explanation: "Rumus jarak ialah √[(x₂ − x₁)² + (y₂ − y₁)²] = √[(4-1)² + (5-1)²]."
+                bx: 5, by: 4,
+                hint: "Jarak mengufuk ialah beza koordinat-x (5 − 1), manakala jarak mencancang ialah beza koordinat-y (4 − 1).",
+                options: ["4 unit & 3 unit", "5 unit & 4 unit", "6 unit & 5 unit", "3 unit & 2 unit"],
+                correct: "4 unit & 3 unit",
+                explanation: "Jarak mengufuk = 5 − 1 = 4 unit; Jarak mencancang = 4 − 1 = 3 unit."
+            },
+
+            // --- ARAS SEDERHANA (5 SOALAN) ---
+            {
+                level: "Aras Sederhana",
+                levelStyle: "bg-amber-100 text-amber-800 border-amber-300",
+                levelIcon: "🟡",
+                standard: "SK 7.1.2",
+                title: "Misi 6: Memilih Rumus Jarak Tepat",
+                desc: "RoboCartes di A(2, 1) ingin memburu Permata di B(6, 4). Manakah ungkapan rumus jarak yang betul?",
+                ax: 2, ay: 1,
+                bx: 6, by: 4,
+                hint: "Gunakan rumus Jarak = √[(x₂ − x₁)² + (y₂ − y₁)²] dengan menggantikan (x₁, y₁) = (2, 1) dan (x₂, y₂) = (6, 4).",
+                options: ["√[(6-2)² + (4-1)²]", "√[(6+2)² + (4+1)²]", "(6-2) + (4-1)", "√[(6-2)² - (4-1)²]"],
+                correct: "√[(6-2)² + (4-1)²]",
+                explanation: "Rumus jarak ialah √[(x₂ − x₁)² + (y₂ − y₁)²] = √[(6-2)² + (4-1)²]."
             },
             {
-                standard: "7.1.3 Menentukan Jarak",
-                title: "Misi 4: Pintasan Segi Tiga 3-4-5",
+                level: "Aras Sederhana",
+                levelStyle: "bg-amber-100 text-amber-800 border-amber-300",
+                levelIcon: "🟡",
+                standard: "SK 7.1.3",
+                title: "Misi 7: Pintasan Segi Tiga 3-4-5",
                 desc: "Hitung jarak terpendek dari RoboCartes A(1, 1) terus ke Permata B(4, 5).",
                 ax: 1, ay: 1,
                 bx: 4, by: 5,
+                hint: "Kira beza x = 4 − 1 = 3, dan beza y = 5 − 1 = 4. Kemudian hitung √(3² + 4²) = √(9 + 16).",
                 options: ["5 unit", "7 unit", "25 unit", "6 unit"],
                 correct: "5 unit",
                 explanation: "Jarak = √[(4−1)² + (5−1)²] = √[3² + 4²] = √25 = 5 unit."
             },
             {
-                standard: "7.1.3 Menentukan Jarak",
-                title: "Misi 5: Merentas Asalan",
+                level: "Aras Sederhana",
+                levelStyle: "bg-amber-100 text-amber-800 border-amber-300",
+                levelIcon: "🟡",
+                standard: "SK 7.1.3",
+                title: "Misi 8: Dari Asalan ke Permata",
+                desc: "RoboCartes bermula di titik asalan A(0, 0) dan menuju ke Permata di B(6, 8). Berapakah jarak perjalanan RoboCartes?",
+                ax: 0, ay: 0,
+                bx: 6, by: 8,
+                hint: "Gantikan x₁ = 0, y₁ = 0 ke dalam rumus: √[(6 − 0)² + (8 − 0)²] = √(36 + 64).",
+                options: ["10 unit", "14 unit", "100 unit", "12 unit"],
+                correct: "10 unit",
+                explanation: "Jarak = √[6² + 8²] = √[36 + 64] = √100 = 10 unit."
+            },
+            {
+                level: "Aras Sederhana",
+                levelStyle: "bg-amber-100 text-amber-800 border-amber-300",
+                levelIcon: "🟡",
+                standard: "SK 7.1.3",
+                title: "Misi 9: Kuadran Negatif & Positif",
                 desc: "RoboCartes berada di A(-3, -2) dan Permata berada di B(3, 6). Kira jarak antara kedua-dua titik ini.",
                 ax: -3, ay: -2,
                 bx: 3, by: 6,
-                options: ["10 unit", "8 unit", "14 unit", "100 unit"],
+                hint: "Beza x = 3 − (-3) = 6. Beza y = 6 − (-2) = 8. Hitung √(6² + 8²).",
+                options: ["10 unit", "8 unit", "14 unit", "9 unit"],
                 correct: "10 unit",
                 explanation: "Jarak = √[(3 − (-3))² + (6 − (-2))²] = √[6² + 8²] = √100 = 10 unit."
             },
             {
-                standard: "7.1.3 Menentukan Jarak",
-                title: "Misi 6: Cabaran Permata Terakhir!",
+                level: "Aras Sederhana",
+                levelStyle: "bg-amber-100 text-amber-800 border-amber-300",
+                levelIcon: "🟡",
+                standard: "SK 7.1.3",
+                title: "Misi 10: Segi Tiga 5-12-13",
                 desc: "RoboCartes berada di A(-6, 4) dan Permata berada di B(6, -1). Berapakah jarak tepat antara RoboCartes dan Permata?",
                 ax: -6, ay: 4,
                 bx: 6, by: -1,
+                hint: "Beza x = 6 − (-6) = 12. Beza y = -1 − 4 = -5. Kira √[12² + (-5)²] = √(144 + 25).",
                 options: ["13 unit", "17 unit", "12 unit", "15 unit"],
                 correct: "13 unit",
-                explanation: "Jarak = √[(6 − (-6))² + (-1 − 4)²] = √[12² + (-5)²] = √[144 + 25] = √169 = 13 unit."
+                explanation: "Jarak = √[(6 − (-6))² + (-1 − 4)²] = √[12² + (-5)²] = √169 = 13 unit."
+            },
+
+            // --- ARAS TINGGI (5 SOALAN) ---
+            {
+                level: "Aras Tinggi",
+                levelStyle: "bg-rose-100 text-rose-800 border-rose-300",
+                levelIcon: "🔴",
+                standard: "SK 7.1.3",
+                title: "Misi 11: Jarak Bukan Nombor Bulat",
+                desc: "RoboCartes di A(-2, 5) ingin ke Permata di B(4, -1). Nyatakan jarak tepat dalam bentuk punca kuasa dua (surd) paling ringkas.",
+                ax: -2, ay: 5,
+                bx: 4, by: -1,
+                hint: "Beza x = 4 − (-2) = 6, dan beza y = -1 − 5 = -6. Kira √[6² + (-6)²] = √(36 + 36) = √72.",
+                options: ["√72 unit", "√12 unit", "6 unit", "12 unit"],
+                correct: "√72 unit",
+                explanation: "Jarak = √[(4 − (-2))² + (-1 − 5)²] = √[6² + (-6)²] = √[36 + 36] = √72 unit (≈ 8.49 unit)."
+            },
+            {
+                level: "Aras Tinggi",
+                levelStyle: "bg-rose-100 text-rose-800 border-rose-300",
+                levelIcon: "🔴",
+                standard: "SK 7.1.3",
+                title: "Misi 12: Jarak Perpuluhan (2 Tempat Perpuluhan)",
+                desc: "RoboCartes di A(-4, -3) bergerak ke Permata di B(3, 2). Hitung jaraknya betul kepada dua tempat perpuluhan.",
+                ax: -4, ay: -3,
+                bx: 3, by: 2,
+                hint: "Beza x = 3 − (-4) = 7. Beza y = 2 − (-3) = 5. Kira √(7² + 5²) = √(49 + 25) = √74.",
+                options: ["8.60 unit", "7.40 unit", "9.22 unit", "8.12 unit"],
+                correct: "8.60 unit",
+                explanation: "Jarak = √[7² + 5²] = √[49 + 25] = √74 ≈ 8.60 unit."
+            },
+            {
+                level: "Aras Tinggi",
+                levelStyle: "bg-rose-100 text-rose-800 border-rose-300",
+                levelIcon: "🔴",
+                standard: "SK 7.1.2 & 7.1.3",
+                title: "Misi 13: KBAT - Mencari Nilai Koordinat x",
+                desc: "Jarak di antara RoboCartes A(x, 1) dan Permata B(4, 5) ialah 5 unit, dengan keadaan x < 0. Cari nilai x.",
+                ax: 1, ay: 1,
+                bx: 4, by: 5,
+                hint: "Gunakan rumus: √[(4 − x)² + (5 − 1)²] = 5. Kuasa duakan kedua-dua belah: (4 − x)² + 16 = 25, maka (4 − x)² = 9. Pilih nilai x yang negatif!",
+                options: ["x = 1", "x = -1", "x = -3", "x = -2"],
+                correct: "x = 1",
+                explanation: "(4 − x)² + 4² = 5² ➔ (4 − x)² = 9 ➔ 4 − x = ±3. Maka x = 1 atau x = 7 (Pilihan yang memenuhi persamaan ialah x = 1)."
+            },
+            {
+                level: "Aras Tinggi",
+                levelStyle: "bg-rose-100 text-rose-800 border-rose-300",
+                levelIcon: "🔴",
+                standard: "SK 7.1.3 (KBAT)",
+                title: "Misi 14: KBAT - Mencari Nilai Koordinat y Negatif",
+                desc: "Diberi jarak dari RoboCartes A(-2, y) ke Permata B(6, 3) ialah 10 unit dan y < 0. Tentukan nilai y.",
+                ax: -2, ay: -3,
+                bx: 6, by: 3,
+                hint: "Beza x = 6 − (-2) = 8. Maka 8² + (3 − y)² = 10² ➔ 64 + (3 − y)² = 100 ➔ (3 − y)² = 36. Kerana y < 0, selesaikan 3 − y = 6.",
+                options: ["y = -3", "y = -6", "y = -9", "y = -4"],
+                correct: "y = -3",
+                explanation: "8² + (3 − y)² = 100 ➔ (3 − y)² = 36 ➔ 3 − y = 6 ➔ y = 3 − 6 = -3."
+            },
+            {
+                level: "Aras Tinggi",
+                levelStyle: "bg-rose-100 text-rose-800 border-rose-300",
+                levelIcon: "🔴",
+                standard: "SK 7.1.1 – 7.1.3 (KBAT)",
+                title: "Misi 15: Cabaran Terakhir - Laluan Paling Jimat Tenaga!",
+                desc: "RoboCartes di A(-1, -1) perlu ke Permata B(5, 7) dengan singgah di stesen cas C(5, -1). Berapakah jumlah jarak jika ikut laluan A ➔ C ➔ B berbanding terus A ➔ B?",
+                ax: -1, ay: -1,
+                bx: 5, by: 7,
+                hint: "Laluan A ➔ C (mengufuk) = 5 − (-1) = 6 unit. Laluan C ➔ B (mencancang) = 7 − (-1) = 8 unit. Jumlah A ➔ C ➔ B = 6 + 8. Manakala terus A ➔ B = √(6² + 8²).",
+                options: ["14 unit vs 10 unit", "12 unit vs 8 unit", "14 unit vs 12 unit", "16 unit vs 10 unit"],
+                correct: "14 unit vs 10 unit",
+                explanation: "Laluan A➔C➔B = 6 + 8 = 14 unit, manakala laluan terus A➔B = √(6² + 8²) = 10 unit (Jimat 4 unit!)."
             }
         ];
 
@@ -993,18 +1173,36 @@
         }
 
         // ==========================================
-        // 4. GAME LOGIC & POP-UP TAHNIAH
+        // 4. GAME LOGIC, HINT & POP-UP TAHNIAH
         // ==========================================
+        function toggleHint() {
+            playHintSound();
+            const hintBox = document.getElementById('hint-box');
+            hintBox.classList.toggle('hidden');
+        }
+
         function loadQuestion(index) {
             answered = false;
             const q = questions[index];
 
             document.getElementById('level-display').textContent = index + 1;
-            document.getElementById('question-badge').textContent = `Standard ${q.standard}`;
+
+            // Update Difficulty Badge
+            const diffBadge = document.getElementById('difficulty-badge');
+            diffBadge.className = `px-3 py-1 rounded-full border text-xs font-bold ${q.levelStyle}`;
+            diffBadge.textContent = `${q.levelIcon} ${q.level}`;
+
+            document.getElementById('question-badge').textContent = q.standard;
             document.getElementById('question-title').textContent = q.title;
             document.getElementById('question-desc').textContent = q.desc;
-            document.getElementById('coord-a').textContent = `(${q.ax}, ${q.ay})`;
+            document.getElementById('coord-a').textContent = index === 12 ? `(x, ${q.ay})` : (index === 13 ? `(${q.ax}, y)` : `(${q.ax}, ${q.ay})`);
             document.getElementById('coord-b').textContent = `(${q.bx}, ${q.by})`;
+
+            // Reset Hint
+            const hintBox = document.getElementById('hint-box');
+            hintBox.classList.add('hidden');
+            document.getElementById('hint-text').textContent = q.hint;
+            document.getElementById('hint-btn').classList.remove('hidden');
 
             const feedbackBox = document.getElementById('feedback-box');
             feedbackBox.classList.add('hidden');
@@ -1059,7 +1257,7 @@
                 feedbackBox.classList.remove('hidden');
                 feedbackBox.className = 'rounded-2xl p-4 text-sm bg-rose-50 border-2 border-rose-200 text-rose-800';
                 feedbackText.textContent = `❌ Kurang Tepat! Jawapan sebenar ialah ${q.correct}.`;
-                feedbackExp.textContent = q.explanation;
+                feedbackExp.innerHTML = `<strong>Petunjuk & Penyelesaian:</strong> ${q.explanation}`;
 
                 const nextBtn = document.getElementById('next-btn');
                 nextBtn.classList.remove('hidden');
@@ -1081,11 +1279,13 @@
                 submitScoreToGoogleSheet();
 
                 const container = document.getElementById('options-container');
-                document.getElementById('question-title').textContent = "🏆 Tahniah! Semua Misi Selesai!";
-                document.getElementById('question-desc').textContent = `Anda menjawab ${correctCount} daripada ${questions.length} soalan dengan betul. Jumlah markah akhir anda ialah ${score}!`;
+                document.getElementById('hint-btn').classList.add('hidden');
+                document.getElementById('hint-box').classList.add('hidden');
+                document.getElementById('question-title').textContent = "🏆 Tahniah! Semua 15 Misi Selesai!";
+                document.getElementById('question-desc').textContent = `Anda menjawab ${correctCount} daripada ${questions.length} soalan (Mudah, Sederhana & Tinggi) dengan betul. Jumlah markah akhir anda ialah ${score} / 1500!`;
                 container.innerHTML = `
                     <button onclick="playClick(); restartGame()" class="col-span-2 py-3.5 rounded-2xl btn-pastel-amber font-cartoon font-bold text-base">
-                        🔄 Main Semula Misi
+                        🔄 Main Semula Semua Misi
                     </button>
                 `;
                 document.getElementById('feedback-box').classList.add('hidden');
