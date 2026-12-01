@@ -138,12 +138,15 @@
                 <span>🎒 Profil Murid:</span>
                 <span id="student-badge" class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 font-bold">Tetamu (Belum diisi)</span>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2.5">
                 <span id="sheet-status-pill" class="text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">
                     🟢 Google Sheet Guru: Aktif
                 </span>
                 <button onclick="playClick(); openStudentModal()" class="text-xs font-cartoon font-bold text-purple-600 hover:text-purple-800 underline">
-                    Isi Nama & Kelas ✎
+                    Isi / Tukar Nama ✎
+                </button>
+                <button id="logout-btn" onclick="playClick(); logoutStudent()" class="hidden px-2.5 py-1 rounded-xl bg-rose-100 hover:bg-rose-200 border border-rose-300 text-rose-700 font-cartoon font-bold text-xs transition" title="Log keluar profil murid semasa">
+                    🚪 Log Out
                 </button>
             </div>
         </div>
@@ -1275,7 +1278,6 @@
             document.getElementById('feedback-box').classList.add('hidden');
             document.getElementById('wrong-action-group').classList.add('hidden');
 
-            // Kekalkan pilihan salah yang sudah ditekan supaya murid memilih daripada baki pilihan lain
             document.querySelectorAll('.option-btn').forEach(btn => {
                 if (btn.dataset.wrong === "true") {
                     btn.disabled = true;
@@ -1321,7 +1323,7 @@
         }
 
         // ==========================================
-        // 5. INTEGRASI GOOGLE SHEET GURU & PROFIL MURID
+        // 5. INTEGRASI GOOGLE SHEET GURU, PROFIL MURID & LOG OUT
         // ==========================================
         const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyNXLPtXK5Btx2x_x56xgiQaSKxyzeGQg_Q3wTb1LAqHCvSSPY2dxn6eiaokXsKhmQaIw/exec';
         let studentName = localStorage.getItem('k3d_student_name') || '';
@@ -1331,10 +1333,13 @@
 
         function updateProfileUI() {
             const badge = document.getElementById('student-badge');
+            const logoutBtn = document.getElementById('logout-btn');
             if (studentName) {
                 badge.textContent = `${studentName} (${studentClass || 'Tiada Kelas'})`;
+                logoutBtn.classList.remove('hidden');
             } else {
                 badge.textContent = 'Tetamu (Klik Isi Nama)';
+                logoutBtn.classList.add('hidden');
             }
 
             const pill = document.getElementById('sheet-status-pill');
@@ -1363,6 +1368,21 @@
             localStorage.setItem('k3d_student_class', studentClass);
             updateProfileUI();
             closeStudentModal();
+        }
+
+        function logoutStudent() {
+            const confirmLogout = confirm(`Log keluar profil "${studentName}" dan tetapkan semula permainan untuk murid seterusnya?`);
+            if (!confirmLogout) return;
+
+            studentName = '';
+            studentClass = '';
+            localStorage.removeItem('k3d_student_name');
+            localStorage.removeItem('k3d_student_class');
+
+            updateProfileUI();
+            restartGame();
+            switchMode('recap');
+            openStudentModal();
         }
 
         function openSheetModal() {
