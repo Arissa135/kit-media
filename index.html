@@ -278,10 +278,15 @@
                         <p id="feedback-explanation" class="text-xs opacity-90 leading-relaxed"></p>
                     </div>
 
-                    <!-- Next Button -->
-                    <button id="next-btn" onclick="playClick(); nextQuestion()" class="hidden w-full py-3.5 rounded-2xl btn-pastel-sky font-cartoon font-bold text-base">
-                        Soalan Seterusnya ➔
-                    </button>
+                    <!-- Action Buttons After Wrong Answer (Retry or Next) -->
+                    <div id="wrong-action-group" class="hidden grid grid-cols-2 gap-3">
+                        <button id="retry-btn" onclick="playClick(); retryQuestion()" class="w-full py-3 rounded-2xl btn-pastel-amber font-cartoon font-bold text-sm sm:text-base">
+                            🔄 Cuba Lagi
+                        </button>
+                        <button id="next-btn" onclick="playClick(); nextQuestion()" class="w-full py-3 rounded-2xl btn-pastel-sky font-cartoon font-bold text-sm sm:text-base">
+                            Seterusnya ➔
+                        </button>
+                    </div>
                 </div>
 
             </div>
@@ -619,9 +624,6 @@
 
         // ==========================================
         // 2. DATA 15 SOALAN MENGIKUT ARAS (7.1.1 - 7.1.3)
-        //    - 5 Aras Mudah (Soalan 1 - 5)
-        //    - 5 Aras Sederhana (Soalan 6 - 10)
-        //    - 5 Aras Tinggi (Soalan 11 - 15)
         // ==========================================
         const questions = [
             // --- ARAS MUDAH (5 SOALAN) ---
@@ -1170,7 +1172,7 @@
         }
 
         // ==========================================
-        // 4. GAME LOGIC, HINT & POP-UP TAHNIAH
+        // 4. GAME LOGIC, HINT, RETRY & POP-UP TAHNIAH
         // ==========================================
         function toggleHint() {
             playHintSound();
@@ -1203,14 +1205,14 @@
 
             const feedbackBox = document.getElementById('feedback-box');
             feedbackBox.classList.add('hidden');
-            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('wrong-action-group').classList.add('hidden');
 
             const optionsContainer = document.getElementById('options-container');
             optionsContainer.innerHTML = '';
 
             q.options.forEach(opt => {
                 const btn = document.createElement('button');
-                btn.className = 'p-3.5 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 text-slate-800 font-cartoon font-bold text-sm sm:text-base transition text-center shadow-sm';
+                btn.className = 'option-btn p-3.5 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 text-slate-800 font-cartoon font-bold text-sm sm:text-base transition text-center shadow-sm';
                 btn.textContent = opt;
                 btn.onclick = () => checkAnswer(opt, btn);
                 optionsContainer.appendChild(btn);
@@ -1236,6 +1238,9 @@
                 btnElement.classList.remove('bg-sky-50', 'border-sky-200');
                 btnElement.classList.add('bg-emerald-200', 'border-emerald-500', 'text-emerald-900');
 
+                feedbackBox.classList.add('hidden');
+                document.getElementById('wrong-action-group').classList.add('hidden');
+
                 playMoveSound();
                 robotTargetPos.set(q.bx, 0, -q.by);
                 isMovingRobot = true;
@@ -1248,18 +1253,35 @@
 
             } else {
                 playWrongSound();
-                btnElement.classList.remove('bg-sky-50', 'border-sky-200');
-                btnElement.classList.add('bg-rose-200', 'border-rose-500', 'text-rose-900');
+                btnElement.classList.remove('bg-sky-50', 'hover:bg-sky-100', 'border-sky-200');
+                btnElement.classList.add('bg-rose-200', 'border-rose-500', 'text-rose-900', 'opacity-75');
+                btnElement.dataset.wrong = "true";
 
                 feedbackBox.classList.remove('hidden');
                 feedbackBox.className = 'rounded-2xl p-4 text-sm bg-rose-50 border-2 border-rose-200 text-rose-800';
-                feedbackText.textContent = `❌ Kurang Tepat! Jawapan sebenar ialah ${q.correct}.`;
-                feedbackExp.innerHTML = `<strong>Petunjuk & Penyelesaian:</strong> ${q.explanation}`;
+                feedbackText.textContent = `❌ Kurang Tepat! Jawapan "${selected}" bukan jarak yang betul.`;
+                feedbackExp.innerHTML = `Anda boleh menekan <strong>🔄 Cuba Lagi</strong> (klik butang <em>Hint</em> di atas jika perlukan panduan) atau terus ke soalan seterusnya.`;
+
+                const actionGroup = document.getElementById('wrong-action-group');
+                actionGroup.classList.remove('hidden');
 
                 const nextBtn = document.getElementById('next-btn');
-                nextBtn.classList.remove('hidden');
-                nextBtn.textContent = currentQIndex < questions.length - 1 ? "Soalan Seterusnya ➔" : "Lihat Keputusan & Hantar Ke Sheet 🏆";
+                nextBtn.textContent = currentQIndex < questions.length - 1 ? "Seterusnya ➔" : "Tamat & Hantar 🏆";
             }
+        }
+
+        function retryQuestion() {
+            answered = false;
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('wrong-action-group').classList.add('hidden');
+
+            // Kekalkan pilihan salah yang sudah ditekan supaya murid memilih daripada baki pilihan lain
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                if (btn.dataset.wrong === "true") {
+                    btn.disabled = true;
+                    btn.classList.add('cursor-not-allowed', 'line-through');
+                }
+            });
         }
 
         function closeCongratsModal() {
@@ -1278,6 +1300,7 @@
                 const container = document.getElementById('options-container');
                 document.getElementById('hint-btn').classList.add('hidden');
                 document.getElementById('hint-box').classList.add('hidden');
+                document.getElementById('wrong-action-group').classList.add('hidden');
                 document.getElementById('question-title').textContent = "🏆 Tahniah! Semua 15 Misi Selesai!";
                 document.getElementById('question-desc').textContent = `Anda menjawab ${correctCount} daripada ${questions.length} soalan (Mudah, Sederhana & Tinggi) dengan betul. Jumlah markah akhir anda ialah ${score} / 1500!`;
                 container.innerHTML = `
@@ -1286,7 +1309,6 @@
                     </button>
                 `;
                 document.getElementById('feedback-box').classList.add('hidden');
-                document.getElementById('next-btn').classList.add('hidden');
             }
         }
 
